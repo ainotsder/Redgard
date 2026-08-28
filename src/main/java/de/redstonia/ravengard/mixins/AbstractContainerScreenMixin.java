@@ -36,7 +36,7 @@ public class AbstractContainerScreenMixin<T extends AbstractContainerMenu> {
         });
     }
 
-    @Inject(method = "extractSlots", at = @At("HEAD"))
+    @Inject(method = "extractSlots", at = @At("RETURN"))
     protected void redgard$extractSlots(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, CallbackInfo info) {
         try {
             if (!Redgard.isInsideDungeon())

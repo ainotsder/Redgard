@@ -10,6 +10,12 @@ public record SlotHighlight(int slotId, Color color) {
         var slot = menu.getSlot(slotId);
         int x = slot.x;
         int y = slot.y;
-        graphics.fill(x, y, x + 16, y + 16, color.getRGB());
+        int rgb = color.getRGB();
+
+        graphics.horizontalLine(x, x+16, y, rgb);
+        graphics.horizontalLine(x, x+16, y+16, rgb);
+
+        graphics.verticalLine(x, y, y+16, rgb);
+        graphics.verticalLine(x+16, y, y+16, rgb);
     }
 }
