@@ -1,5 +1,6 @@
 package de.redstonia.ravengard;
 
+import de.redstonia.ravengard.commands.ForceSelectClassCommand;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
 import de.redstonia.ravengard.item.tag.RavengardClass;
 import org.slf4j.Logger;
@@ -37,6 +38,7 @@ public class Redgard implements ClientModInitializer {
 
 	private void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
 		DevTestCommand.register(dispatcher, registryAccess);
+		ForceSelectClassCommand.register(dispatcher, registryAccess);
 	}
 	public static void forceSetSelectedClass(RavengardClass clazz) {
 		forcedClass = clazz;
