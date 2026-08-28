@@ -20,9 +20,11 @@ public class Redgard implements ClientModInitializer {
 
 	public static final Logger LOGGER = LoggerFactory.getLogger("redgard");
 	public static final Minecraft CLIENT = Minecraft.getInstance();
-	
+	private static RavengardClass forcedClass = null;
+
 	@Override
 	public void onInitializeClient() {
+		LOGGER.info("Starting");
 		CustomKeys.init();
 		SlotHighlighterManager.init();
 
@@ -30,13 +32,18 @@ public class Redgard implements ClientModInitializer {
 			CustomKeys.tick();
 		});
 		ClientCommandRegistrationCallback.EVENT.register(this::registerCommands);
+		LOGGER.info("Started");
 	}
 
 	private void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
 		DevTestCommand.register(dispatcher, registryAccess);
 	}
-
+	public static void forceSetSelectedClass(RavengardClass clazz) {
+		forcedClass = clazz;
+	}
 	public static RavengardClass getSelectedClass() {
+		if(forcedClass != null)
+			return forcedClass;
 		return RavengardClass.ASSASSIN; //TODO
 	}
 	
