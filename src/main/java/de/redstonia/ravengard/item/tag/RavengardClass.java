@@ -23,15 +23,21 @@ public enum RavengardClass {
 	}
 
 	public static final Set<RavengardClass> setOfAllClasses;
-	private static final Map<Character, RavengardClass> prefixToAttributeMap = new HashMap<>();
+	private static final Map<Character, RavengardClass> itemTagToRavengardClass = new HashMap<>();
+	private static final Map<Character, RavengardClass> playerPrefixToRavengardClass = new HashMap<>();
 	static {
-		for(var clazz : values())
-			prefixToAttributeMap.put(clazz.itemTagSymbol, clazz);
+		for(var clazz : values()) {
+			itemTagToRavengardClass.put(clazz.itemTagSymbol, clazz);
+			playerPrefixToRavengardClass.put(clazz.playerPrefix, clazz);
+		}
 		setOfAllClasses = ImmutableSet.copyOf(values());
 	}
-	
-	
+
+
 	public static RavengardClass getFromItemTagSymbol(char itemTagSymbol) {
-		return prefixToAttributeMap.get(itemTagSymbol);
+		return itemTagToRavengardClass.get(itemTagSymbol);
+	}
+	public static RavengardClass getFromPlayerPrefixSymbol(char playerPrefixSymbol) {
+		return playerPrefixToRavengardClass.get(playerPrefixSymbol);
 	}
 }

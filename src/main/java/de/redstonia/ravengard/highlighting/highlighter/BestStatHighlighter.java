@@ -11,6 +11,7 @@ import de.redstonia.ravengard.item.tag.ItemCategory;
 import de.redstonia.ravengard.item.tag.ItemType;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -106,11 +107,16 @@ public class BestStatHighlighter implements SlotHighlighter {
 
         private final BiFunction<RavengardItem, RavengardItem, Boolean> itemComparator;
 
-        public BestItemHandler(ItemCategory category, ItemType type, @NotNull BiFunction<RavengardItem, RavengardItem, Boolean> itemComparator, int defaultSlotId, RavengardItem defaultStack) {
+        public BestItemHandler(
+                @Nullable ItemCategory category,
+                @Nullable ItemType type,
+                @NotNull BiFunction<RavengardItem, RavengardItem, Boolean> itemComparator,
+                int defaultSlotId,
+                @NotNull RavengardItem defaultStack) {
             this.category = category;
             this.type = type;
             this.itemComparator = itemComparator;
-            if(!defaultStack.isDummy() && validateTypeAndCategory(defaultStack)) {
+            if(!defaultStack.isDummy() && validateTypeAndCategory(defaultStack) && defaultStack.isFor(Redgard.getSelectedClass())) {
                 this.bestItemId = defaultSlotId;
                 this.bestItem = defaultStack;
             }else {

@@ -19,45 +19,55 @@ import net.minecraft.world.item.Items;
 
 public class Redgard implements ClientModInitializer {
 
-	public static final Logger LOGGER = LoggerFactory.getLogger("redgard");
-	public static final Minecraft CLIENT = Minecraft.getInstance();
-	private static RavengardClass forcedClass = null;
+    public static final Logger LOGGER = LoggerFactory.getLogger("redgard");
+    public static final Minecraft CLIENT = Minecraft.getInstance();
+    private static RavengardClass forcedClass = null;
 
-	@Override
-	public void onInitializeClient() {
-		LOGGER.info("Starting");
-		CustomKeys.init();
-		SlotHighlighterManager.init();
+    @Override
+    public void onInitializeClient() {
+        LOGGER.info("Starting");
+        CustomKeys.init();
+        SlotHighlighterManager.init();
 
-		ClientTickEvents.END_LEVEL_TICK.register(_ -> {
-			CustomKeys.tick();
-		});
-		ClientCommandRegistrationCallback.EVENT.register(this::registerCommands);
-		LOGGER.info("Started");
-	}
+        ClientTickEvents.END_LEVEL_TICK.register(_ -> {
+            CustomKeys.tick();
+        });
+        ClientCommandRegistrationCallback.EVENT.register(this::registerCommands);
+        LOGGER.info("Started");
+    }
 
-	private void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
-		DevTestCommand.register(dispatcher, registryAccess);
-		ForceSelectClassCommand.register(dispatcher, registryAccess);
-	}
-	public static void forceSetSelectedClass(RavengardClass clazz) {
-		forcedClass = clazz;
-	}
-	public static RavengardClass getSelectedClass() {
-		if(forcedClass != null)
-			return forcedClass;
-		return RavengardClass.ASSASSIN; //TODO
-	}
-	
-	@SuppressWarnings("unused")
-	public static boolean isInsideDungeon() {
-		if(CLIENT.player == null)
-			return false;
-		//TODO: REMOVE here because of dev testing
-		if(true)
-			return true;
-		var fixedHelperItem = CLIENT.player.inventoryMenu.getSlot(44).getItem();
-		return (fixedHelperItem.is(Items.COMPASS) || fixedHelperItem.is(Items.ARROW));
-	}
+    private void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
+        DevTestCommand.register(dispatcher, registryAccess);
+        ForceSelectClassCommand.register(dispatcher, registryAccess);
+    }
+
+    public static void forceSetSelectedClass(RavengardClass clazz) {
+        forcedClass = clazz;
+    }
+
+    private static RavengardClass getSelectedClassThroughPrefix() {
+        if (CLIENT.player == null)
+            return null;
+        var team = CLIENT.player.getTeam();
+        if (team == null)
+            return null;
+		var teamPrefix = team.getPlayerPrefix().getString().strip();
+		if(teamPrefix.isEmpty())
+			return null;
+		return RavengardClass.getFromPlayerPrefixSymbol(teamPrefix.charAt(0));
+    }
+
+    public static RavengardClass getSelectedClass() {
+        var selected = getSelectedClassThroughPrefix();
+        if (forcedClass != null)
+            return forcedClass;
+        if (selected != null)
+            return selected;
+        return RavengardClass.ASSASSIN;
+    }
+
+    public static boolean isInsideRavengard() {
+		return getSelectedClassThroughPrefix() != null;
+    }
 
 }
