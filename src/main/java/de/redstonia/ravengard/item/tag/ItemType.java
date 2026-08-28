@@ -1,0 +1,58 @@
+package de.redstonia.ravengard.item.tag;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public enum ItemType {
+	CONSUMABLE(ItemCategory.CONSUMABLES, '\ue205'),
+	
+	BOOK(ItemCategory.CODEX, '\0'),
+	
+	MISC(ItemCategory.MISC, '\ue224'),
+	
+	TRINKET(ItemCategory.GAMEPLAY, '\ue21b'),
+	
+	HELMET(ItemCategory.ARMOR, '\ue20f'),
+	CHESTPLATE(ItemCategory.ARMOR, '\ue202'),
+	LEGGINGS(ItemCategory.ARMOR, '\ue212'),
+	BOOTS(ItemCategory.ARMOR, '\ue209'),
+	
+	BELT(ItemCategory.ACCESSORIES, '\ue22c'),
+	EARRING(ItemCategory.ACCESSORIES, '\ue22b'),
+	NECKLACE(ItemCategory.ACCESSORIES, '\ue216'),
+	RING(ItemCategory.ACCESSORIES, '\ue22d'),
+	
+	BOW(ItemCategory.WEAPONS, '\ue201'),
+	CLAWS(ItemCategory.WEAPONS, '\0'),
+	CROSSBOW(ItemCategory.WEAPONS, '\ue206'),
+	DAGGER(ItemCategory.WEAPONS, '\ue207'),
+	GREATAXE(ItemCategory.WEAPONS, '\ue20b'),
+	GREATSWORD(ItemCategory.WEAPONS, '\ue20c'),
+	HALBERD(ItemCategory.WEAPONS, '\ue20d'),
+	HAMMER(ItemCategory.WEAPONS, '\ue20e'),
+	KNIFE(ItemCategory.WEAPONS, '\ue222'),
+	MACE(ItemCategory.WEAPONS, '\ue213'),
+	MAGIC_SWORD(ItemCategory.WEAPONS, '\uf233'),
+	ORB(ItemCategory.WEAPONS, '\uf234'),
+	SCEPTER(ItemCategory.WEAPONS, '\0'),
+	SHIELD(ItemCategory.WEAPONS, '\ue219'), //Ig this is a weapon now
+	STAFF(ItemCategory.WEAPONS, '\0'),
+	SWORD(ItemCategory.WEAPONS, '\ue21a');	
+	
+	public final ItemCategory category;
+	public final char texturepackSymbol;
+	ItemType(ItemCategory category, char texturepackSymbol) {
+		this.category = category;
+		this.texturepackSymbol = texturepackSymbol;
+	}
+	
+	private static final Map<Character, ItemType> prefixToAttributeMap = new HashMap<>();
+	static {
+		for(var type : values())
+			prefixToAttributeMap.put(type.texturepackSymbol, type);
+	}
+	
+	public static ItemType getFromTexturepackSymbol(char texturepackSymbol) {
+		return prefixToAttributeMap.get(texturepackSymbol);
+	}
+}

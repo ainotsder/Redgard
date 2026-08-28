@@ -1,0 +1,141 @@
+package de.redstonia.ravengard.highlighting.highlighter;
+
+import de.redstonia.ravengard.Redgard;
+import de.redstonia.ravengard.config.RedgardConfig;
+import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
+import de.redstonia.ravengard.highlighting.SlotHighlight;
+import de.redstonia.ravengard.highlighting.SlotHighlighter;
+import de.redstonia.ravengard.item.RavengardItem;
+import de.redstonia.ravengard.item.attribute.RavengardAttribute;
+import de.redstonia.ravengard.item.tag.ItemCategory;
+import de.redstonia.ravengard.item.tag.ItemType;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiFunction;
+
+public class BestStatHighlighter implements SlotHighlighter {
+
+    @Override
+    public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
+        final var selectedClass = Redgard.getSelectedClass();
+        var bestItems = getBestItemHandlers(menu);
+
+        for (int slotId = menu.size() - 1; slotId >= 0; slotId--) {
+            var item = menu.getItem(slotId);
+            if (item.isDummy())
+                continue;
+            if (!item.isFor(selectedClass))
+                continue;
+            for (var bestItem : bestItems)
+                bestItem.updateBestItem(slotId, item);
+        }
+
+        bestItems.forEach(handler -> {
+            if (handler.getBestItemId() == -1)
+                return;
+            highlights.add(new SlotHighlight(handler.getBestItemId(), RedgardConfig.bestStatHighlightColor));
+        });
+    }
+
+    private List<BestItemHandler> getBestItemHandlers(RavengardContainerMenu menu) {
+        List<BestItemHandler> bestItemHandlers = new ArrayList<>(9);
+
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.WEAPONS, null, this::bestWeaponComparator, menu.getMainWeaponSlotId(), menu.getMainWeaponItem()));
+
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.HELMET, this::bestArmorComparator, menu.getHelmetSlotId(), menu.getHelmetItem()));
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.CHESTPLATE, this::bestArmorComparator, menu.getChestplateSlotId(), menu.getChestplateItem()));
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.LEGGINGS, this::bestArmorComparator, menu.getLeggingsSlotId(), menu.getLeggingsItem()));
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.BOOTS, this::bestArmorComparator, menu.getBootsSlotId(), menu.getBootsItem()));
+
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.ACCESSORIES, ItemType.EARRING,
+                (newItem, bestItem) ->
+                        this.bestAccessoryComparator(newItem, bestItem, RavengardAttribute.ABILITY_COOLDOWN_REDUCTION),
+                menu.getEarringSlotId(), menu.getEarringItem()));
+
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.ACCESSORIES, ItemType.NECKLACE,
+                (newItem, bestItem) ->
+                        this.bestAccessoryComparator(newItem, bestItem, RavengardAttribute.STAMINA_REGEN),
+                menu.getNecklaceSlotId(), menu.getNecklaceItem()));
+
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.ACCESSORIES, ItemType.BELT,
+                (newItem, bestItem) ->
+                        this.bestAccessoryComparator(newItem, bestItem, RavengardAttribute.DEFENSE),
+                menu.getBeltSlotId(), menu.getBeltItem()));
+
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.ACCESSORIES, ItemType.RING,
+                (newItem, bestItem) ->
+                        this.bestAccessoryComparator(newItem, bestItem, RavengardAttribute.ATTACK_DAMAGE),
+                menu.getRingSlotId(), menu.getRingItem()));
+
+        return bestItemHandlers;
+    }
+
+    private boolean bestAccessoryComparator(RavengardItem item, RavengardItem bestItem, RavengardAttribute attribute) {
+        if (bestItem.isDummy())
+            return true;
+
+        var attributeInstance = item.attributes.get(attribute);
+        if (attributeInstance == null)
+            return false;
+
+        return attributeInstance.value() > bestItem.attributes.get(attribute).value();
+    }
+
+    private boolean bestArmorComparator(RavengardItem newItem, RavengardItem bestItem) {
+        if (bestItem.isDummy())
+            return true;
+        return newItem.getDefense() > bestItem.getDefense();
+    }
+
+    private boolean bestWeaponComparator(RavengardItem newItem, RavengardItem bestItem) {
+        if (bestItem.isDummy())
+            return true;
+        return newItem.getDps() > bestItem.getDps();
+    }
+
+
+    //Find better names for class and methods
+    private static class BestItemHandler {
+        private final ItemCategory category;
+        private final ItemType type;
+        private int bestItemId;
+        private RavengardItem bestItem;
+
+        private final BiFunction<RavengardItem, RavengardItem, Boolean> itemComparator;
+
+        public BestItemHandler(ItemCategory category, ItemType type, @NotNull BiFunction<RavengardItem, RavengardItem, Boolean> itemComparator, int defaultSlotId, RavengardItem defaultStack) {
+            this.category = category;
+            this.type = type;
+            this.itemComparator = itemComparator;
+            if(!defaultStack.isDummy() && validateTypeAndCategory(defaultStack)) {
+                this.bestItemId = defaultSlotId;
+                this.bestItem = defaultStack;
+            }else {
+                this.bestItemId = -1;
+                this.bestItem = RavengardItem.getOfOrDummy(ItemStack.EMPTY);
+            }
+
+        }
+
+        private boolean validateTypeAndCategory(RavengardItem item) {
+            return (category == null || item.isOf(category)) && (type == null || item.isOf(type));
+        }
+
+        public void updateBestItem(int newItemId, RavengardItem newItem) {
+            if(!validateTypeAndCategory(newItem))
+                return;
+
+            if (this.itemComparator.apply(newItem, this.bestItem)) {
+                this.bestItemId = newItemId;
+                this.bestItem = newItem;
+            }
+        }
+
+        public int getBestItemId() {
+            return bestItemId;
+        }
+    }
+}
