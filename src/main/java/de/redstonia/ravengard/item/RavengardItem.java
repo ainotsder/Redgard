@@ -198,6 +198,8 @@ public class RavengardItem {
 
     public float getDamage() {
         var damage = attributes.get(RavengardAttribute.ATTACK_DAMAGE);
+        if(damage == null)
+            return 0;
         if (attributes.containsKey(RavengardAttribute.ATTACK_DAMAGE_RANGED)) {
             var rangedDamage = attributes.get(RavengardAttribute.ATTACK_DAMAGE_RANGED);
             if (damage.operation().equals(RavengardAttributeOperation.PERCENTAGE))
