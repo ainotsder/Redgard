@@ -2,8 +2,10 @@ package de.redstonia.ravengard.highlighting;
 
 import de.redstonia.ravengard.highlighting.highlighter.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -19,8 +21,8 @@ public class SlotHighlighterManager {
         highlighters.add(new ZeroCrownHighlighter());
     }
 
-    public static void render(GuiGraphicsExtractor graphics, AbstractContainerMenu menu) {
-        var ravengardMenu = new RavengardContainerMenu(menu);
+    public static void render(GuiGraphicsExtractor graphics, AbstractContainerMenu menu, Component title) {
+        var ravengardMenu = new RavengardContainerMenu(menu, title);
         List<SlotHighlight> highlights = new LinkedList<>();
         for(var highlighter : highlighters)
             highlighter.appendHighlights(ravengardMenu, highlights);

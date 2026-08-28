@@ -1,6 +1,7 @@
 package de.redstonia.ravengard.highlighting;
 
 import de.redstonia.ravengard.item.RavengardItem;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
@@ -19,6 +20,7 @@ public class RavengardContainerMenu {
     private final RavengardSlot[] slots;
 
     private boolean isShopGUI = false;
+    private boolean isLockBoxGUI = false;
 
     private int mainWeaponSlotId = -1;
 
@@ -32,7 +34,7 @@ public class RavengardContainerMenu {
     private int leggingsSlotId = -1;
     private int bootsSlotId = -1;
 
-    public RavengardContainerMenu(@NotNull AbstractContainerMenu underlyingMenu) {
+    public RavengardContainerMenu(@NotNull AbstractContainerMenu underlyingMenu, @NotNull Component titlc) {
         assert CLIENT.player != null;
         this.playerInv = CLIENT.player.getInventory();
         this.underlyingMenu = underlyingMenu;
@@ -45,6 +47,7 @@ public class RavengardContainerMenu {
             slots[i] = new RavengardSlot(this, i, items[i]);
             i++;
         }
+        this.isLockBoxGUI = titlc.getString().endsWith("Lock Box");
     }
 
     private void handleSpecializedSlots(Slot slot) {
@@ -187,4 +190,7 @@ public class RavengardContainerMenu {
         return this.getBootsSlotId() != -1 ? this.getItem(this.getBootsSlotId()) : RavengardItem.getOfOrDummy(playerInv.getItem(36));
     }
 
+    public boolean isLockBoxGUI() {
+        return this.isLockBoxGUI;
+    }
 }

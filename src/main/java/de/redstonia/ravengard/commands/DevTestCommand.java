@@ -17,7 +17,6 @@ public class DevTestCommand {
 
 	public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
 		dispatcher.register(ClientCommands.literal("redgarddevtest").executes(context -> {
-			context.getSource().sendFeedback(Component.literal(Redgard.getSelectedClass().toString()));
 			return 0;
 		}));
 	}
