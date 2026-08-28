@@ -15,7 +15,7 @@ import static de.redstonia.ravengard.Redgard.LOGGER;
 import static de.redstonia.ravengard.Redgard.CLIENT;
 
 public class RedgardConfigManager {
-    public static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("redgard.json5");
+    public static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("redgard.json");
     protected static ConfigClassHandler<RedgardConfig> HANDLER = ConfigClassHandler.createBuilder(RedgardConfig.class)
             .serializer(config -> GsonConfigSerializerBuilder.create(config)
                     .setPath(PATH)
