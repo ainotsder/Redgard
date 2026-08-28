@@ -14,10 +14,18 @@ public class HealingHighlighter implements SlotHighlighter {
     @Override
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
         var healingSlots = getHealingSlots(menu);
+        if(healingSlots.isEmpty())
+            return;
+        if(menu.isShopGUI()) {
+            highlights.add(new SlotHighlight(healingSlots.getFirst(), RedgardConfig.bestHealColor));
+            return;
+        }
         for(int i = 0; i < healingSlots.size(); i++) {
+            var healingSlot = healingSlots.get(i);
             if(i < 3)
-                highlights.add(new SlotHighlight(i, RedgardConfig.bestHealColor));
-            highlights.add(new SlotHighlight(i, RedgardConfig.healColor));
+                highlights.add(new SlotHighlight(healingSlot, RedgardConfig.bestHealColor));
+            else
+                highlights.add(new SlotHighlight(healingSlot, RedgardConfig.healColor));
         }
     }
 

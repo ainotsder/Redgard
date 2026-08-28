@@ -18,6 +18,8 @@ public class RavengardContainerMenu {
     private final RavengardItem[] items;
     private final RavengardSlot[] slots;
 
+    private boolean isShopGUI = false;
+
     private int mainWeaponSlotId = -1;
 
     private int necklaceSlotId = -1;
@@ -48,8 +50,11 @@ public class RavengardContainerMenu {
     private void handleSpecializedSlots(Slot slot) {
         if (CLIENT.player == null)
             return;
-        if (!CLIENT.player.getInventory().equals(slot.container))
+        if (!CLIENT.player.getInventory().equals(slot.container)) {
+            if(slot.getContainerSlot() == 36 && slot.getItem().getHoverName().getString().endsWith("Sell"))
+                this.isShopGUI = true;
             return;
+        }
         final var slotId = slot.index;
         switch (slot.getContainerSlot()) {
             case 0: //Might add a config specifically for this slot bc main weapons slot might differ between people
@@ -102,6 +107,13 @@ public class RavengardContainerMenu {
         return List.of(this.slots);
     }
 
+    public int size() {
+        return items.length;
+    }
+
+    public boolean isShopGUI() {
+        return this.isShopGUI;
+    }
 
     public int getMainWeaponSlotId() {
         return mainWeaponSlotId;
@@ -175,7 +187,4 @@ public class RavengardContainerMenu {
         return this.getBootsSlotId() != -1 ? this.getItem(this.getBootsSlotId()) : RavengardItem.getOfOrDummy(playerInv.getItem(36));
     }
 
-    public int size() {
-        return items.length;
-    }
 }

@@ -87,15 +87,15 @@ public class RavengardItem {
     }
 
     private Rarity parseRarity(List<Component> lore) {
-        var typeTagLine = lore.get(0).getString();
+        var typeTagLine = lore.getFirst().getString();
         if (typeTagLine.isEmpty())
             return null;
         return Rarity.getFromTexturepackSymbol(typeTagLine.charAt(0));
     }
 
     private ItemType parseType(List<Component> lore) {
-        var typeTagLine = lore.get(0).getString();
-        if (typeTagLine.isEmpty() || typeTagLine.length() < 3)
+        var typeTagLine = lore.getFirst().getString();
+        if (typeTagLine.length() < 3)
             return null;
         return ItemType.getFromTexturepackSymbol(typeTagLine.charAt(2));
     }
@@ -113,7 +113,7 @@ public class RavengardItem {
 
     private HealingStats parseHealing(List<Component> lore) {
         for (var loreLine : lore) {
-            var healingLine = loreLine.toString();
+            var healingLine = loreLine.getString().strip();
             if (healingLine.startsWith("Heals")) {
                 var healingLineSplit = healingLine.split(" ");
                 if (healingLineSplit.length != 6)
