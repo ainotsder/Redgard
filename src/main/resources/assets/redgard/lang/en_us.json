@@ -1,0 +1,7 @@
+{
+  "redgard.config.title": "Redgard",
+  "redgard.config.general": "General",
+  "redgard.config.general.test": "Test Group",
+  "redgard.config.general.test.setting": "Test Setting",
+  "redgard.config.general.test.setting.description": "Test description"
+}

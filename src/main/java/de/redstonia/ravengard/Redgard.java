@@ -1,6 +1,7 @@
 package de.redstonia.ravengard;
 
 import de.redstonia.ravengard.commands.ForceSelectClassCommand;
+import de.redstonia.ravengard.config.RedgardConfigManager;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
 import de.redstonia.ravengard.item.tag.RavengardClass;
 import org.slf4j.Logger;
@@ -28,6 +29,7 @@ public class Redgard implements ClientModInitializer {
         LOGGER.info("Starting");
         CustomKeys.init();
         SlotHighlighterManager.init();
+        RedgardConfigManager.init();
 
         ClientTickEvents.END_LEVEL_TICK.register(_ -> {
             CustomKeys.tick();

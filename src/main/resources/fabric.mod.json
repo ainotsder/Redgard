@@ -21,6 +21,9 @@
 	"entrypoints": {
 		"client": [
 			"de.redstonia.ravengard.Redgard"
+		],
+		"modmenu": [
+			"de.redstonia.ravengard.compatibility.ModMenuEntry"
 		]
 	},
 	"mixins": [
