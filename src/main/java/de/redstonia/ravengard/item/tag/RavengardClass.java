@@ -7,29 +7,31 @@ import java.util.Set;
 import com.google.common.collect.ImmutableSet;
 
 public enum RavengardClass {
-	ASSASSIN('\ue200'),
-	HUNTER('\ue221'),
-	KNIGHT('\ue210'),
-	MAGE('\0'), //Still unsure if they use mage or sorcerer as the name
-	SHAMAN('\0'),
-	WARRIOR('\ue21e');
+	ASSASSIN('\uE200', '\uE225'),
+	HUNTER('\uE221', '\uE227'),
+	KNIGHT('\uE210', '\uE226'),
+	SORCERER('\uF23D', '\uE229'),
+	SHAMAN('\0'/*unknown*/, '\uE22A'),
+	WARRIOR('\uE21E', '\uE228');
 
-	
-	public final char texturepackSymbol;
-	RavengardClass(char textturepackSymbol) {
-		this.texturepackSymbol = textturepackSymbol;
+
+	public final char itemTagSymbol;
+	public final char playerPrefix;
+	RavengardClass(char itemTagSymbol, char playerPrefix) {
+		this.itemTagSymbol = itemTagSymbol;
+		this.playerPrefix = playerPrefix;
 	}
 
 	public static final Set<RavengardClass> setOfAllClasses;
 	private static final Map<Character, RavengardClass> prefixToAttributeMap = new HashMap<>();
 	static {
 		for(var clazz : values())
-			prefixToAttributeMap.put(clazz.texturepackSymbol, clazz);
+			prefixToAttributeMap.put(clazz.itemTagSymbol, clazz);
 		setOfAllClasses = ImmutableSet.copyOf(values());
 	}
 	
 	
-	public static RavengardClass getFromTexturepackSymbol(char texturepackSymbol) {
-		return prefixToAttributeMap.get(texturepackSymbol);
+	public static RavengardClass getFromItemTagSymbol(char itemTagSymbol) {
+		return prefixToAttributeMap.get(itemTagSymbol);
 	}
 }

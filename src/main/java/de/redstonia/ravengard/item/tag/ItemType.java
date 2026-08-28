@@ -6,7 +6,7 @@ import java.util.Map;
 public enum ItemType {
 	CONSUMABLE(ItemCategory.CONSUMABLES, '\ue205'),
 	
-	BOOK(ItemCategory.CODEX, '\0'),
+	SPELLBOOK(ItemCategory.CODEX, '\uF236'),
 	
 	MISC(ItemCategory.MISC, '\ue224'),
 	
@@ -23,7 +23,7 @@ public enum ItemType {
 	RING(ItemCategory.ACCESSORIES, '\ue22d'),
 	
 	BOW(ItemCategory.WEAPONS, '\ue201'),
-	CLAWS(ItemCategory.WEAPONS, '\0'),
+	CLAW(ItemCategory.WEAPONS, '\uF232'),
 	CROSSBOW(ItemCategory.WEAPONS, '\ue206'),
 	DAGGER(ItemCategory.WEAPONS, '\ue207'),
 	GREATAXE(ItemCategory.WEAPONS, '\ue20b'),
@@ -33,10 +33,10 @@ public enum ItemType {
 	KNIFE(ItemCategory.WEAPONS, '\ue222'),
 	MACE(ItemCategory.WEAPONS, '\ue213'),
 	MAGIC_SWORD(ItemCategory.WEAPONS, '\uf233'),
-	ORB(ItemCategory.WEAPONS, '\uf234'),
-	SCEPTER(ItemCategory.WEAPONS, '\0'),
+	ORB(ItemCategory.WEAPONS, '\uF234'),
+	SCEPTRE(ItemCategory.WEAPONS, '\uF235'),
 	SHIELD(ItemCategory.WEAPONS, '\ue219'), //Ig this is a weapon now
-	STAFF(ItemCategory.WEAPONS, '\0'),
+	STAFF(ItemCategory.WEAPONS, '\uF237'),
 	SWORD(ItemCategory.WEAPONS, '\ue21a');	
 	
 	public final ItemCategory category;

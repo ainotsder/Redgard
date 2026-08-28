@@ -62,7 +62,7 @@ public class RavengardItem {
 
         crowns = parseCrowns(loreLines);
 
-        classes = parseClasse(loreLines);
+        classes = parseClasses(loreLines);
         if (classes.isEmpty())
             classes = RavengardClass.setOfAllClasses;
 
@@ -141,11 +141,13 @@ public class RavengardItem {
         return 0;
     }
 
-    private Set<RavengardClass> parseClasse(List<Component> loreLines) {
+    private Set<RavengardClass> parseClasses(List<Component> loreLines) {
         Set<RavengardClass> classes = new HashSet<>();
         var classLine = loreLines.getLast().getString();
+        if(classLine.startsWith("Click to buy") && loreLines.size() >= 2)
+            classLine = loreLines.get(loreLines.size()-2).getString();
         for (char classChar : classLine.toCharArray()) {
-            var clazz = RavengardClass.getFromTexturepackSymbol(classChar);
+            var clazz = RavengardClass.getFromItemTagSymbol(classChar);
             if (clazz == null)
                 continue;
             classes.add(clazz);
