@@ -1,5 +1,6 @@
 package de.redstonia.ravengard;
 
+import de.redstonia.ravengard.commands.ConfigCommand;
 import de.redstonia.ravengard.commands.ForceSelectClassCommand;
 import de.redstonia.ravengard.config.RedgardConfigManager;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
@@ -39,6 +40,7 @@ public class Redgard implements ClientModInitializer {
     }
 
     private void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
+        ConfigCommand.register(dispatcher, registryAccess);
         DevTestCommand.register(dispatcher, registryAccess);
         ForceSelectClassCommand.register(dispatcher, registryAccess);
     }
