@@ -144,7 +144,7 @@ public class RavengardItem {
     private Set<RavengardClass> parseClasses(List<Component> loreLines) {
         Set<RavengardClass> classes = new HashSet<>();
         var classLine = loreLines.getLast().getString();
-        if(classLine.startsWith("Click to buy") && loreLines.size() >= 3)
+        if(classLine.startsWith("Click to") && loreLines.size() >= 3)
             classLine = loreLines.get(loreLines.size()-3).getString();
         for (char classChar : classLine.toCharArray()) {
             var clazz = RavengardClass.getFromItemTagSymbol(classChar);
