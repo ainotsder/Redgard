@@ -1,6 +1,7 @@
 package de.redstonia.ravengard.highlighting.highlighter;
 
 import de.redstonia.ravengard.config.RedgardConfig;
+import de.redstonia.ravengard.config.RedgardConfigManager;
 import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlight;
 import de.redstonia.ravengard.highlighting.SlotHighlighter;
@@ -13,19 +14,20 @@ public class HealingHighlighter implements SlotHighlighter {
 
     @Override
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
+        var config = RedgardConfigManager.getInstance();
         var healingSlots = getHealingSlots(menu);
         if(healingSlots.isEmpty())
             return;
         if(menu.isShopGUI()) {
-            highlights.add(new SlotHighlight(healingSlots.getFirst(), RedgardConfig.bestHealColor));
+            highlights.add(new SlotHighlight(healingSlots.getFirst(), config.bestHealColor));
             return;
         }
         for(int i = 0; i < healingSlots.size(); i++) {
             var healingSlot = healingSlots.get(i);
             if(i < 3)
-                highlights.add(new SlotHighlight(healingSlot, RedgardConfig.bestHealColor));
+                highlights.add(new SlotHighlight(healingSlot, config.bestHealColor));
             else
-                highlights.add(new SlotHighlight(healingSlot, RedgardConfig.healColor));
+                highlights.add(new SlotHighlight(healingSlot, config.healColor));
         }
     }
 

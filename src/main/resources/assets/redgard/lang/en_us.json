@@ -3,5 +3,11 @@
   "redgard.config.general": "General",
   "redgard.config.general.test": "Test Group",
   "redgard.config.general.test.setting": "Test Setting",
-  "redgard.config.general.test.setting.description": "Test description"
+  "redgard.config.general.test.setting.description": "Test description",
+  "redgard.config.general.colorhighlight": "Inventory Highlight Colors",
+  "redgard.config.general.colorhighlight.bestheal": "Best Heal Color",
+  "redgard.config.general.colorhighlight.heal": "Other Heal Color",
+  "redgard.config.general.colorhighlight.beststats": "Best Stats Color",
+  "redgard.config.general.colorhighlight.swapcrowns": "Crown Maxing Swap Color",
+  "redgard.config.general.colorhighlight.zerocrowns": "Zero Crown Color"
 }
