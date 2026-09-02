@@ -2,6 +2,7 @@ package de.redstonia.ravengard;
 
 import de.redstonia.ravengard.commands.ConfigCommand;
 import de.redstonia.ravengard.commands.ForceSelectClassCommand;
+import de.redstonia.ravengard.config.RedgardConfig;
 import de.redstonia.ravengard.config.RedgardConfigManager;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
 import de.redstonia.ravengard.item.tag.RavengardClass;
@@ -17,12 +18,12 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.world.item.Items;
 
 public class Redgard implements ClientModInitializer {
 
     public static final Logger LOGGER = LoggerFactory.getLogger("redgard");
     public static final Minecraft CLIENT = Minecraft.getInstance();
+    public static final RedgardConfig CONFIG = RedgardConfigManager.initInstance();
     private static RavengardClass forcedClass = null;
 
     @Override
@@ -30,7 +31,6 @@ public class Redgard implements ClientModInitializer {
         LOGGER.info("Starting");
         CustomKeys.init();
         SlotHighlighterManager.init();
-        RedgardConfigManager.init();
 
         ClientTickEvents.END_LEVEL_TICK.register(_ -> {
             CustomKeys.tick();
