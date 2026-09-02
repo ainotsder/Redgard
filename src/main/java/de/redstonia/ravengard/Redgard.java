@@ -1,7 +1,6 @@
 package de.redstonia.ravengard;
 
 import de.redstonia.ravengard.commands.ConfigCommand;
-import de.redstonia.ravengard.commands.ForceSelectClassCommand;
 import de.redstonia.ravengard.config.RedgardConfig;
 import de.redstonia.ravengard.config.RedgardConfigManager;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
@@ -11,7 +10,7 @@ import org.slf4j.LoggerFactory;
 
 import com.mojang.brigadier.CommandDispatcher;
 
-import de.redstonia.ravengard.commands.DevTestCommand;
+import de.redstonia.ravengard.commands.DevTestCommands;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -41,8 +40,7 @@ public class Redgard implements ClientModInitializer {
 
     private void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
         ConfigCommand.register(dispatcher, registryAccess);
-        DevTestCommand.register(dispatcher, registryAccess);
-        ForceSelectClassCommand.register(dispatcher, registryAccess);
+        DevTestCommands.register(dispatcher, registryAccess);
     }
 
     public static void forceSetSelectedClass(RavengardClass clazz) {
@@ -71,6 +69,8 @@ public class Redgard implements ClientModInitializer {
     }
 
     public static boolean isInsideRavengard() {
+        if (DevTestCommands.forceIsOnRavengard)
+            return true;
 		return getSelectedClassThroughPrefix() != null;
     }
 
