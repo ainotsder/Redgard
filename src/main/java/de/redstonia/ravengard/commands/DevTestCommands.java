@@ -15,6 +15,28 @@ import net.minecraft.commands.CommandBuildContext;
 public class DevTestCommands {
     public static boolean forceIsOnRavengard = false;
 
+    public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
+        var headCategory = ClientCommands.literal("redgard");
+
+        var debugCategory = ClientCommands.literal("debug");
+        var devtestCommand = ClientCommands.literal("devtest").executes(DevTestCommands::executeDevTest);
+        var forceIsOnRavengardCommand = ClientCommands.literal("forceIsOnRavengard").executes(DevTestCommands::setForceIsOnRavengard);
+        var forceSelectClassSCommand = getForceSelectClassSubCommand();
+
+        debugCategory.then(devtestCommand);
+        debugCategory.then(forceIsOnRavengardCommand);
+        debugCategory.then(forceSelectClassSCommand);
+
+        headCategory.then(debugCategory);
+
+        dispatcher.register(headCategory);
+    }
+
+    private static int executeDevTest(CommandContext<FabricClientCommandSource> context) {
+
+        return 0;
+    }
+
     private static LiteralArgumentBuilder<FabricClientCommandSource> getForceSelectClassSubCommand() {
         var forceClassSubCommand = ClientCommands.literal("forceSelectClass");
         for (int i = 0; i < RavengardClass.values().length; i++) {
@@ -23,28 +45,6 @@ public class DevTestCommands {
                     .executes(_ -> setClass(iCopy)));
         }
         return forceClassSubCommand;
-    }
-
-    public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
-        var headCommand = ClientCommands.literal("redgard");
-
-        var debugSubcommandCategory = ClientCommands.literal("debug");
-        var devtestCommand = ClientCommands.literal("devtest").executes(DevTestCommands::executeDevTest);
-        var forceIsOnRavengardCommand = ClientCommands.literal("forceIsOnRavengard").executes(DevTestCommands::setForceIsOnRavengard);
-        var forceSelectClassSCommand = getForceSelectClassSubCommand();
-
-        debugSubcommandCategory.then(devtestCommand);
-        debugSubcommandCategory.then(forceIsOnRavengardCommand);
-        debugSubcommandCategory.then(forceSelectClassSCommand);
-
-        headCommand.then(debugSubcommandCategory);
-
-        dispatcher.register(headCommand);
-    }
-
-    private static int executeDevTest(CommandContext<FabricClientCommandSource> fabricClientCommandSourceCommandContext) {
-
-        return 0;
     }
 
     private static int setForceIsOnRavengard(CommandContext<FabricClientCommandSource> context) {
