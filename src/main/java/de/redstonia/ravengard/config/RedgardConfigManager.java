@@ -36,7 +36,7 @@ public class RedgardConfigManager {
 
     public static RedgardConfig initInstance() {
         init();
-        return HANDLER.instance();
+        return getInstance();
     }
 
     public static void save() {

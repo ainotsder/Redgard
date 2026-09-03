@@ -1,8 +1,6 @@
 package de.redstonia.ravengard.highlighting.highlighter;
 
 import de.redstonia.ravengard.Redgard;
-import de.redstonia.ravengard.config.RedgardConfig;
-import de.redstonia.ravengard.config.RedgardConfigManager;
 import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlight;
 import de.redstonia.ravengard.highlighting.SlotHighlighter;
@@ -18,12 +16,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiFunction;
 
+import static de.redstonia.ravengard.Redgard.CONFIG;
+
 public class BestStatHighlighter implements SlotHighlighter {
 
     @Override
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
         final var selectedClass = Redgard.getSelectedClass();
-        var config = RedgardConfigManager.getInstance();
         var bestItems = getBestItemHandlers(menu);
 
         for (int slotId = menu.size() - 1; slotId >= 0; slotId--) {
@@ -39,7 +38,7 @@ public class BestStatHighlighter implements SlotHighlighter {
         bestItems.forEach(handler -> {
             if (handler.getBestItemId() == -1)
                 return;
-            highlights.add(new SlotHighlight(handler.getBestItemId(), config.bestStatHighlightColor));
+            highlights.add(new SlotHighlight(handler.getBestItemId(), CONFIG.bestStatHighlightColor));
         });
     }
 
