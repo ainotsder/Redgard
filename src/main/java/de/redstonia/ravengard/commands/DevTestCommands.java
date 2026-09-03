@@ -20,7 +20,9 @@ public class DevTestCommands {
 
         var debugCategory = ClientCommands.literal("debug");
         var devtestCommand = ClientCommands.literal("devtest").executes(DevTestCommands::executeDevTest);
-        var forceIsOnRavengardCommand = ClientCommands.literal("forceIsOnRavengard").executes(DevTestCommands::setForceIsOnRavengard);
+        var forceIsOnRavengardCommand = ClientCommands.literal("forceIsOnRavengard")
+                .then(ClientCommands.argument("enable", BoolArgumentType.bool())
+                        .executes(DevTestCommands::setForceIsOnRavengard));
         var forceSelectClassSCommand = getForceSelectClassSubCommand();
 
         debugCategory.then(devtestCommand);
