@@ -14,6 +14,7 @@ import net.minecraft.commands.CommandBuildContext;
 
 public class DevTestCommands {
     public static boolean forceIsOnRavengard = false;
+    public static boolean renderSlotIds = false;
 
     public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
         var headCategory = ClientCommands.literal("redgard");
@@ -23,20 +24,27 @@ public class DevTestCommands {
         var forceIsOnRavengardCommand = ClientCommands.literal("forceIsOnRavengard")
                 .then(ClientCommands.argument("enable", BoolArgumentType.bool())
                         .executes(DevTestCommands::setForceIsOnRavengard));
+        var toggleSlotIdRenderingCommand = ClientCommands.literal("toggleSlotIdRendering").executes(DevTestCommands::toggleSlotIdRendering);
         var forceSelectClassSCommand = getForceSelectClassSubCommand();
 
         debugCategory.then(devtestCommand);
         debugCategory.then(forceIsOnRavengardCommand);
         debugCategory.then(forceSelectClassSCommand);
+        debugCategory.then(toggleSlotIdRenderingCommand);
 
         headCategory.then(debugCategory);
 
         dispatcher.register(headCategory);
     }
 
+    private static int toggleSlotIdRendering(CommandContext<FabricClientCommandSource> context) {
+        renderSlotIds = !renderSlotIds;
+        return Command.SINGLE_SUCCESS;
+    }
+
     private static int executeDevTest(CommandContext<FabricClientCommandSource> context) {
 
-        return 0;
+        return Command.SINGLE_SUCCESS;
     }
 
     private static LiteralArgumentBuilder<FabricClientCommandSource> getForceSelectClassSubCommand() {
