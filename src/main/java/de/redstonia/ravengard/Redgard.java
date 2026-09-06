@@ -5,6 +5,10 @@ import de.redstonia.ravengard.config.RedgardConfig;
 import de.redstonia.ravengard.config.RedgardConfigManager;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
 import de.redstonia.ravengard.item.tag.RavengardClass;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.util.ARGB;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,11 +22,18 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandBuildContext;
 
+import java.util.function.Supplier;
+
 public class Redgard implements ClientModInitializer {
 
     public static final Logger LOGGER = LoggerFactory.getLogger("redgard");
     public static final Minecraft CLIENT = Minecraft.getInstance();
     public static final RedgardConfig CONFIG = RedgardConfigManager.initInstance();
+    public static final Supplier<MutableComponent> REDGARD_CHAT_MESSAGE_PREFIX = () -> Component.empty()
+            .append(createTextGradient("[Redgard]: ", TextColor.RED.getValue(), TextColor.DARK_RED.getValue()));
+    public static final Supplier<MutableComponent> REDGARD_DEBUG_CHAT_MESSAGE_PREFIX = () -> Component.empty()
+            .append(createTextGradient("[Redgard Debug]: ", TextColor.RED.getValue(), TextColor.DARK_RED.getValue()));
+
     private static RavengardClass forcedClass = null;
 
     @Override
@@ -72,6 +83,16 @@ public class Redgard implements ClientModInitializer {
         if (DevTestCommands.forceIsOnRavengard)
             return true;
 		return getSelectedClassThroughPrefix() != null;
+    }
+
+    public static Component createTextGradient(String text, int startColor, int endColor) {
+        MutableComponent component = Component.empty();
+        for (int i = 0; i < text.length(); i++) {
+            component.append(Component.literal(String.valueOf(text.charAt(i))).withColor(
+                    ARGB.linearLerp( (i + 1.0f) / text.length(), startColor, endColor)
+            ));
+        }
+        return component;
     }
 
 }
