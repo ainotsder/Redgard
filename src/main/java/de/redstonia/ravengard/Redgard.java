@@ -9,6 +9,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.ARGB;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.scores.PlayerTeam;
+import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,6 +25,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandBuildContext;
 
+import java.util.Optional;
 import java.util.function.Supplier;
 
 public class Redgard implements ClientModInitializer {
@@ -58,31 +62,29 @@ public class Redgard implements ClientModInitializer {
         forcedClass = clazz;
     }
 
-    private static RavengardClass getSelectedClassThroughPrefix() {
-        if (CLIENT.player == null)
-            return null;
-        var team = CLIENT.player.getTeam();
-        if (team == null)
-            return null;
-		var teamPrefix = team.getPlayerPrefix().getString().strip();
-		if(teamPrefix.isEmpty())
-			return null;
-		return RavengardClass.getFromPlayerPrefixSymbol(teamPrefix.charAt(0));
+    public static Optional<RavengardClass> getClassOfPlayer(@Nullable Player player) {
+        PlayerTeam team;
+        if(player == null || (team = player.getTeam()) == null)
+            return Optional.empty();
+
+        var teamPrefix = team.getPlayerPrefix().getString().strip();
+        if(teamPrefix.isEmpty())
+            return Optional.empty();
+
+        return Optional.ofNullable(RavengardClass.getFromPlayerPrefixSymbol(teamPrefix.charAt(0)));
     }
 
     public static RavengardClass getSelectedClass() {
-        var selected = getSelectedClassThroughPrefix();
+        var selected = getClassOfPlayer(CLIENT.player);
         if (forcedClass != null)
             return forcedClass;
-        if (selected != null)
-            return selected;
-        return RavengardClass.ASSASSIN;
+        return selected.orElse(RavengardClass.ASSASSIN);
     }
 
     public static boolean isInsideRavengard() {
         if (DevTestCommands.forceIsOnRavengard)
             return true;
-		return getSelectedClassThroughPrefix() != null;
+		return getClassOfPlayer(CLIENT.player).isPresent();
     }
 
     public static Component createTextGradient(String text, int startColor, int endColor) {
