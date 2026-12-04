@@ -6,7 +6,7 @@ import de.redstonia.ravengard.item.attribute.RavengardAttributeInstance;
 import de.redstonia.ravengard.item.tag.ItemCategory;
 import net.minecraft.world.item.ItemStack;
 
-public class RangedWeapon extends RavengardItem implements Weapon {
+public class RangedWeapon extends RavengardItemImpl implements Weapon {
     public static final ItemCategory CATEGORY = ItemCategory.WEAPONS;
 
     public RangedWeapon(ItemStack minecraftItemStack) throws NotARavengardItemException {

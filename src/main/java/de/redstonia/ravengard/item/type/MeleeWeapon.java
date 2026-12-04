@@ -6,7 +6,7 @@ import de.redstonia.ravengard.item.attribute.RavengardAttributeInstance;
 import de.redstonia.ravengard.item.tag.ItemCategory;
 import net.minecraft.world.item.ItemStack;
 
-public class MeleeWeapon extends RavengardItem implements Weapon {
+public class MeleeWeapon extends RavengardItemImpl implements Weapon {
     public static final ItemCategory CATEGORY = ItemCategory.WEAPONS;
 
     public MeleeWeapon(ItemStack minecraftItemStack) throws NotARavengardItemException {

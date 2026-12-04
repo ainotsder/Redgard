@@ -9,7 +9,7 @@ import org.apache.commons.lang3.math.NumberUtils;
 
 import java.util.List;
 
-public class Consumable extends RavengardItem {
+public class Consumable extends RavengardItemImpl {
     public static final ItemCategory CATEGORY = ItemCategory.CONSUMABLES;
     public final HealingStats healing;
 

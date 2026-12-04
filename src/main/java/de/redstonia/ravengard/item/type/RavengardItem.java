@@ -1,162 +1,39 @@
 package de.redstonia.ravengard.item.type;
 
-import com.google.common.collect.ImmutableSet;
-import de.redstonia.ravengard.item.NotARavengardItemException;
 import de.redstonia.ravengard.item.attribute.RavengardAttribute;
 import de.redstonia.ravengard.item.attribute.RavengardAttributeInstance;
 import de.redstonia.ravengard.item.tag.ItemCategory;
 import de.redstonia.ravengard.item.tag.ItemType;
 import de.redstonia.ravengard.item.tag.Rarity;
 import de.redstonia.ravengard.item.tag.RavengardClass;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemLore;
-import org.apache.commons.lang3.math.NumberUtils;
 
-import java.util.*;
+import java.util.Map;
+import java.util.Set;
 
-public class RavengardItem implements Item {
-    private static final ItemCategory CATEGORY = ItemCategory.MISC;
-    public final ItemType type;
-    public final Rarity rarity;
-    public final int crownValue;
-    public final Set<RavengardClass> classes;
-    public final Map<RavengardAttribute, RavengardAttributeInstance> attributes;
-    public final ItemStack itemStack;
+public interface RavengardItem {
 
-    protected RavengardItem(ItemType type, Rarity rarity, int crownValue, Set<RavengardClass> classes, Map<RavengardAttribute, RavengardAttributeInstance> attributes, ItemStack itemStack) {
-        this.type = type;
-        this.rarity = rarity;
-        this.crownValue = crownValue;
-        this.classes = classes;
-        this.attributes = attributes;
-        this.itemStack = itemStack;
+    static RavengardItem getOfOrDummy(ItemStack itemStack) {
+        return RavengardItemImpl.getOfOrDummy(itemStack);
     }
 
-    protected RavengardItem(ItemStack itemStack) throws NotARavengardItemException {
-        List<Component> loreLines = getItemLore(itemStack);
-        this.type = parseType(loreLines);
-        this.rarity = parseRarity(loreLines);
-        this.crownValue = parseCrownValue(loreLines);
-        this.classes = ImmutableSet.copyOf(parseClasses(loreLines));
-        this.attributes = parseAttributes(loreLines);
-        this.itemStack = itemStack;
-    }
+    Rarity getRarity();
 
-    public static RavengardItem getOfOrDummy(ItemStack itemStack) {
-        try {
-            ItemType type = parseTypeFromLore(getItemLore(itemStack));
-            return switch (type) {
-                case SWORD, GREATSWORD, GREATAXE, DAGGER, MACE, HALBERD, HAMMER -> new MeleeWeapon(itemStack);
-                case BOW, CROSSBOW -> new RangedWeapon(itemStack);
-                case CONSUMABLE -> new Consumable(itemStack);
-                default -> new RavengardItem(itemStack);
-            };
-        } catch (NotARavengardItemException e) {
-            return new RavengardItem(ItemType.MISC, Rarity.DUMMY, -1, Set.of(), Map.of(), itemStack);
-        }
-    }
+    ItemType getItemType();
 
-    protected static List<Component> getItemLore(ItemStack itemStack) throws NotARavengardItemException {
-        ItemLore lore = Objects.requireNonNullElse(itemStack.get(DataComponents.LORE), new ItemLore(List.of()));
-        List<Component> loreLines = lore.lines();
-        if (loreLines.isEmpty())
-            throw new NotARavengardItemException("Item without lore is most likely not a Ravengard item.");
-        return loreLines;
-    }
+    int getCrownValue();
 
-    protected static ItemType parseTypeFromLore(List<Component> lore) throws NotARavengardItemException {
-        String typeTagLine = lore.getFirst().getString();
-        if (typeTagLine.length() < 3)
-            throw new NotARavengardItemException("No item type found");
-        ItemType itemType = ItemType.getFromTexturepackSymbol(typeTagLine.charAt(2));
-        if (itemType == null)
-            throw new NotARavengardItemException("Unknown item type");
-        return itemType;
-    }
+    Set<RavengardClass> getClasses();
 
-    protected ItemType parseType(List<Component> lore) throws NotARavengardItemException {
-        return parseTypeFromLore(lore);
-    }
+    Map<RavengardAttribute, RavengardAttributeInstance> getAttributes();
 
-    protected Rarity parseRarity(List<Component> lore) throws NotARavengardItemException {
-        String typeTagLine = lore.getFirst().getString();
-        if (typeTagLine.isEmpty())
-            throw new NotARavengardItemException("No item rarity found");
-        Rarity rarity = Rarity.getFromTexturepackSymbol(typeTagLine.charAt(0));
-        if (rarity == null)
-            throw new NotARavengardItemException("Unknown item rarity");
-        return rarity;
-    }
+    ItemStack getItemStacK();
 
-    protected Set<RavengardClass> parseClasses(List<Component> loreLines) {
-        Set<RavengardClass> classes = new HashSet<>();
-        String classLine = loreLines.getLast().getString();
-        if (classLine.startsWith("Click to") && loreLines.size() >= 3)
-            classLine = loreLines.get(loreLines.size()-3).getString();
-        for (char classChar : classLine.toCharArray()) {
-            RavengardClass clazz = RavengardClass.getFromItemTagSymbol(classChar);
-            if (clazz == null)
-                continue;
-            classes.add(clazz);
-        }
-        if (classes.isEmpty())
-            return RavengardClass.setOfAllClasses;
-        return classes;
-    }
+    boolean isDummy();
 
-    protected int parseCrownValue(List<Component> lore) {
-        for (int i = lore.size() - 1; i >= 0; i--) {
-            String crownLine = lore.get(i).getString().strip();
-            if (!crownLine.endsWith("Crowns"))
-                continue;
-            crownLine = crownLine.substring(2);
-            crownLine = crownLine.split(" ")[0];
-            return NumberUtils.toInt(crownLine, 0);
-        }
-        return 0;
-    }
+    boolean isFor(RavengardClass clazz);
 
-    protected Map<RavengardAttribute, RavengardAttributeInstance> parseAttributes(List<Component> lore) {
-        Map<RavengardAttribute, RavengardAttributeInstance> attributes = new HashMap<>();
-        for (Component loreLine : lore) {
-            RavengardAttributeInstance parsed = RavengardAttributeInstance.parseFromItemLoreLine(loreLine.getString());
-            if (parsed == null)
-                continue;
-            attributes.put(parsed.type(), parsed);
-        }
-        return attributes;
-    }
+    boolean isOf(ItemCategory category);
 
-    @Override
-    public String toString() {
-        return "RavengardItem(" +
-                "rarity = " + this.rarity + ", " +
-                "type = " + this.type + ", " +
-                "attributes = " + this.attributes.values() + ", " +
-                "crowns = " + this.crownValue + ", " +
-                "classes = " + this.classes +
-                ")";
-    }
-
-    @Override
-    public boolean isDummy() {
-        return Rarity.DUMMY.equals(this.rarity);
-    }
-
-    @Override
-    public boolean isFor(RavengardClass clazz) {
-        return this.classes.contains(clazz);
-    }
-
-    @Override
-    public boolean isOf(ItemCategory category) {
-        return this.type.category.equals(category);
-    }
-
-    @Override
-    public boolean isOf(ItemType type) {
-        return this.type.equals(type);
-    }
+    boolean isOf(ItemType type);
 }

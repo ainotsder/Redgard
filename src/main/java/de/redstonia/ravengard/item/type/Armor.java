@@ -5,7 +5,7 @@ import de.redstonia.ravengard.item.attribute.RavengardAttribute;
 import de.redstonia.ravengard.item.tag.ItemCategory;
 import net.minecraft.world.item.ItemStack;
 
-public class Armor extends RavengardItem {
+public class Armor extends RavengardItemImpl {
     public static final ItemCategory CATEGORY = ItemCategory.ARMOR;
 
     protected Armor(ItemStack itemStack) throws NotARavengardItemException {

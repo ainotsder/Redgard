@@ -1,6 +1,6 @@
 package de.redstonia.ravengard.item.type;
 
-public interface Weapon extends Item {
+public interface Weapon extends RavengardItem {
 
     float getDamage();
 

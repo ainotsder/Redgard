@@ -22,7 +22,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-public class RavengardItem {
+public class __RavengardItem__ {
 
     public final Rarity rarity;
     public final ItemType type;
@@ -32,7 +32,7 @@ public class RavengardItem {
     public final Set<RavengardClass> classes;
     public final ItemStack mcStack;
 
-    public RavengardItem(ItemStack mcStack) throws NotARavengardItemException {
+    public __RavengardItem__(ItemStack mcStack) throws NotARavengardItemException {
         Rarity rarity;
         ItemType type;
         Map<RavengardAttribute, RavengardAttributeInstance> attributes;
@@ -76,7 +76,7 @@ public class RavengardItem {
         this.mcStack = mcStack;
     }
 
-    private RavengardItem(Rarity rarity, ItemType type, Map<RavengardAttribute, RavengardAttributeInstance> attributes, HealingStats healing, int crowns, Set<RavengardClass> classes, ItemStack mcStack) {
+    private __RavengardItem__(Rarity rarity, ItemType type, Map<RavengardAttribute, RavengardAttributeInstance> attributes, HealingStats healing, int crowns, Set<RavengardClass> classes, ItemStack mcStack) {
         this.rarity = rarity;
         this.type = type;
         this.attributes = attributes;
@@ -179,11 +179,11 @@ public class RavengardItem {
                 ")";
     }
 
-    public static RavengardItem getOfOrDummy(ItemStack stack) {
+    public static __RavengardItem__ getOfOrDummy(ItemStack stack) {
         try {
-            return new RavengardItem(stack);
+            return new __RavengardItem__(stack);
         } catch (NotARavengardItemException e) {
-            return new RavengardItem(Rarity.DUMMY, ItemType.MISC, Map.of(), null, -1, Set.of(), stack);
+            return new __RavengardItem__(Rarity.DUMMY, ItemType.MISC, Map.of(), null, -1, Set.of(), stack);
         }
     }
 

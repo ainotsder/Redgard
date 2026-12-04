@@ -81,11 +81,11 @@ public class BestStatHighlighter implements SlotHighlighter {
         if (bestItem.isDummy())
             return true;
 
-        var attributeInstance = item.attributes.get(attribute);
+        var attributeInstance = item.getAttributes().get(attribute);
         if (attributeInstance == null)
             return false;
 
-        return attributeInstance.value() > bestItem.attributes.get(attribute).value();
+        return attributeInstance.value() > bestItem.getAttributes().get(attribute).value();
     }
 
     private boolean bestArmorComparator(RavengardItem newItem, RavengardItem bestItem) {

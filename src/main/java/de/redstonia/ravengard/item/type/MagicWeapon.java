@@ -4,7 +4,7 @@ import de.redstonia.ravengard.item.NotARavengardItemException;
 import de.redstonia.ravengard.item.tag.ItemCategory;
 import net.minecraft.world.item.ItemStack;
 
-public class MagicWeapon extends RavengardItem implements Weapon {
+public class MagicWeapon extends RavengardItemImpl implements Weapon {
     public static final ItemCategory CATEGORY = ItemCategory.WEAPONS;
 
     protected MagicWeapon(ItemStack itemStack) throws NotARavengardItemException {
