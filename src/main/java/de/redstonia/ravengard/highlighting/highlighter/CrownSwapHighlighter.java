@@ -20,17 +20,17 @@ public class CrownSwapHighlighter implements SlotHighlighter {
             return;
         var highlightedIds = getAlreadyHighlightedSlotIds(highlights);
         var containerSlots = menu.slots().stream()
-                .filter(slot -> !slot.isPlayerInv() && !slot.item().isDummy() && !highlightedIds.contains(slot.slotId()) && slot.item().crowns > 0)
-                .sorted(Comparator.comparingInt(slot -> ((RavengardSlot)(slot)).item().crowns).reversed()).toList();
+                .filter(slot -> !slot.isPlayerInv() && !slot.item().isDummy() && !highlightedIds.contains(slot.slotId()) && slot.item().crownValue > 0)
+                .sorted(Comparator.comparingInt(slot -> ((RavengardSlot)(slot)).item().crownValue).reversed()).toList();
         var playerSlots = menu.slots().stream()
-                .filter(slot -> slot.isPlayerInv() && (!slot.item().isDummy() || slot.item().mcStack.isEmpty()) && !highlightedIds.contains(slot.slotId()))
-                .sorted(Comparator.comparingInt(slot -> slot.item().crowns)).toList();
+                .filter(slot -> slot.isPlayerInv() && (!slot.item().isDummy() || slot.item().itemStack.isEmpty()) && !highlightedIds.contains(slot.slotId()))
+                .sorted(Comparator.comparingInt(slot -> slot.item().crownValue)).toList();
 
         for(int i = 0; i < containerSlots.size() && i < playerSlots.size(); i++) {
             var containerSlot = containerSlots.get(i);
             var playerSlot = playerSlots.get(i);
 
-            if(containerSlot.item().crowns <= playerSlot.item().crowns)
+            if(containerSlot.item().crownValue <= playerSlot.item().crownValue)
                 break;
 
             highlights.add(new SlotHighlight(containerSlot.slotId(), CONFIG.swapCrownsColor));

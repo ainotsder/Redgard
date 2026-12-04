@@ -1,6 +1,6 @@
 package de.redstonia.ravengard.highlighting;
 
-import de.redstonia.ravengard.item.RavengardItem;
+import de.redstonia.ravengard.item.type.RavengardItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;

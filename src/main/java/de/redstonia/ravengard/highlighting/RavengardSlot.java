@@ -1,6 +1,6 @@
 package de.redstonia.ravengard.highlighting;
 
-import de.redstonia.ravengard.item.RavengardItem;
+import de.redstonia.ravengard.item.type.RavengardItem;
 import net.minecraft.world.inventory.Slot;
 
 import static de.redstonia.ravengard.Redgard.CLIENT;

@@ -3,6 +3,8 @@ package de.redstonia.ravengard.highlighting.highlighter;
 import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlight;
 import de.redstonia.ravengard.highlighting.SlotHighlighter;
+import de.redstonia.ravengard.item.type.Consumable;
+import de.redstonia.ravengard.item.type.RavengardItem;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -33,10 +35,11 @@ public class HealingHighlighter implements SlotHighlighter {
     public List<Integer> getHealingSlots(RavengardContainerMenu menu) {
         List<Integer> healingSlots = new ArrayList<>(3);
         for(int slotId = 0; slotId < menu.size(); slotId++) {
-            if(menu.getItem(slotId).isHealing())
-                healingSlots.add(slotId);
+            if (menu.getItem(slotId) instanceof Consumable consumable)
+                if(consumable.isHealing())
+                    healingSlots.add(slotId);
         }
-        healingSlots.sort(Comparator.comparingDouble(index -> menu.getItem((int)index).healing.getHealingEffectiveness()).reversed());
+        healingSlots.sort(Comparator.comparingDouble(index -> ((Consumable) menu.getItem((int)index)).healing.getHealingEffectiveness()).reversed());
         return healingSlots;
     }
 }

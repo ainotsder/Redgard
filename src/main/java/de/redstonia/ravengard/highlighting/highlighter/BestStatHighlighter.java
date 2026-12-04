@@ -4,10 +4,12 @@ import de.redstonia.ravengard.Redgard;
 import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlight;
 import de.redstonia.ravengard.highlighting.SlotHighlighter;
-import de.redstonia.ravengard.item.RavengardItem;
+import de.redstonia.ravengard.item.type.Armor;
+import de.redstonia.ravengard.item.type.RavengardItem;
 import de.redstonia.ravengard.item.attribute.RavengardAttribute;
 import de.redstonia.ravengard.item.tag.ItemCategory;
 import de.redstonia.ravengard.item.tag.ItemType;
+import de.redstonia.ravengard.item.type.Weapon;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -89,13 +91,17 @@ public class BestStatHighlighter implements SlotHighlighter {
     private boolean bestArmorComparator(RavengardItem newItem, RavengardItem bestItem) {
         if (bestItem.isDummy())
             return true;
-        return newItem.getDefense() > bestItem.getDefense();
+        if (newItem instanceof Armor armorItem)
+            return armorItem.getDefense() > ((Armor) bestItem).getDefense();
+        return false;
     }
 
     private boolean bestWeaponComparator(RavengardItem newItem, RavengardItem bestItem) {
         if (bestItem.isDummy())
             return true;
-        return newItem.getDps() > bestItem.getDps();
+        if (newItem instanceof Weapon weaponItem)
+            return weaponItem.getDps() > ((Weapon) bestItem).getDps();
+        return false;
     }
 
 
