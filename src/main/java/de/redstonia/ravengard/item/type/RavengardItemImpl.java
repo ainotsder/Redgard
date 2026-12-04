@@ -167,7 +167,7 @@ public class RavengardItemImpl implements RavengardItem {
     }
 
     @Override
-    public ItemStack getItemStacK() {
+    public ItemStack getItemStack() {
         return itemStack;
     }
 

@@ -27,7 +27,7 @@ public interface RavengardItem {
 
     Map<RavengardAttribute, RavengardAttributeInstance> getAttributes();
 
-    ItemStack getItemStacK();
+    ItemStack getItemStack();
 
     boolean isDummy();
 

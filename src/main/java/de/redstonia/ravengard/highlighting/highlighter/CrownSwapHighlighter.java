@@ -23,7 +23,7 @@ public class CrownSwapHighlighter implements SlotHighlighter {
                 .filter(slot -> !slot.isPlayerInv() && !slot.item().isDummy() && !highlightedIds.contains(slot.slotId()) && slot.item().getCrownValue() > 0)
                 .sorted(Comparator.comparingInt(slot -> ((RavengardSlot)(slot)).item().getCrownValue()).reversed()).toList();
         var playerSlots = menu.slots().stream()
-                .filter(slot -> slot.isPlayerInv() && (!slot.item().isDummy() || slot.item().getItemStacK().isEmpty()) && !highlightedIds.contains(slot.slotId()))
+                .filter(slot -> slot.isPlayerInv() && (!slot.item().isDummy() || slot.item().getItemStack().isEmpty()) && !highlightedIds.contains(slot.slotId()))
                 .sorted(Comparator.comparingInt(slot -> slot.item().getCrownValue())).toList();
 
         for(int i = 0; i < containerSlots.size() && i < playerSlots.size(); i++) {
