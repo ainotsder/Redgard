@@ -151,7 +151,7 @@ public class RavengardItemImpl implements RavengardItem {
         return  "RavengardItem(" +
                 "rarity = " + this.rarity + ", " +
                 "itemType = " + this.itemType + ", " +
-                "uuid = " + (hasUUID() ? this.uuid : "None") +
+                "uuid = " + (hasUUID() ? this.uuid : "None") + ", " +
                 "attributes = " + this.attributes.values() + ", " +
                 "crowns = " + this.crownValue + ", " +
                 "classes = " + this.classes +
