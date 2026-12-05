@@ -5,13 +5,14 @@ import de.redstonia.ravengard.item.attribute.RavengardAttribute;
 import de.redstonia.ravengard.item.tag.ItemCategory;
 import net.minecraft.world.item.ItemStack;
 
-public class Armor extends RavengardItemImpl {
+public class Armor extends RavengardItemImpl implements Protection {
     public static final ItemCategory CATEGORY = ItemCategory.ARMOR;
 
     protected Armor(ItemStack itemStack) throws NotARavengardItemException {
         super(itemStack);
     }
 
+    @Override
     public float getDefense() {
         var defense = this.attributes.get(RavengardAttribute.DEFENSE);
         if(defense == null)

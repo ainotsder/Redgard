@@ -54,6 +54,8 @@ public class RavengardItemImpl implements RavengardItem {
             return switch (type) {
                 case SWORD, GREATSWORD, GREATAXE, DAGGER, MACE, HALBERD, HAMMER -> new MeleeWeapon(itemStack);
                 case BOW, CROSSBOW -> new RangedWeapon(itemStack);
+                case HELMET, CHESTPLATE, LEGGINGS, BOOTS -> new Armor(itemStack);
+                case SHIELD -> new Shield(itemStack);
                 case CONSUMABLE -> new Consumable(itemStack);
                 default -> new RavengardItemImpl(itemStack);
             };

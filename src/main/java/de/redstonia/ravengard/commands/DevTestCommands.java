@@ -7,16 +7,12 @@ import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import de.redstonia.ravengard.Redgard;
+import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.item.tag.RavengardClass;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Player;
-
-import java.util.ArrayList;
-import java.util.Optional;
 
 import static de.redstonia.ravengard.Redgard.REDGARD_DEBUG_CHAT_MESSAGE_PREFIX;
 
@@ -28,7 +24,7 @@ public class DevTestCommands {
         var headCategory = ClientCommands.literal("redgard");
 
         var debugCategory = ClientCommands.literal("debug");
-        var devtestCommand = ClientCommands.literal("devtest").then(ClientCommands.argument("player", EntityArgument.players())).
+        var devtestCommand = ClientCommands.literal("devtest").
                 executes(DevTestCommands::executeDevTest);
         var forceIsOnRavengardCommand = ClientCommands.literal("forceIsOnRavengard")
                 .executes(DevTestCommands::setForceIsOnRavengard)
@@ -61,22 +57,8 @@ public class DevTestCommands {
     }
 
     private static int executeDevTest(CommandContext<FabricClientCommandSource> context) {
-        context.getSource().sendFeedback(Component.literal("WAAAA"));
-        ArrayList<?> players = context.getArgument("players", ArrayList.class);
-        if (players.size() != 1) {
-            context.getSource().sendError(Component.literal("Expected exactly one target!"));
-            return -1;
-        }
-        if (players.getFirst() instanceof Player) {
-            context.getSource().sendError(Component.literal("Expected a player!"));
-            return -1;
-        }
-        Player player = (Player) players.getFirst();
-        Optional<RavengardClass> ravengardClass = Redgard.getClassOfPlayer(player);
-        if (ravengardClass.isPresent())
-            context.getSource().sendFeedback(Component.literal("Class: %s".formatted(ravengardClass.get().toString())));
-        else
-            context.getSource().sendFeedback(Component.literal("No Class found"));
+        RavengardContainerMenu menu = new RavengardContainerMenu(context.getSource().getPlayer().containerMenu, Component.literal("Hi"));
+        context.getSource().sendFeedback(Component.literal(menu.getShieldItem().toString()));
         return Command.SINGLE_SUCCESS;
     }
 
