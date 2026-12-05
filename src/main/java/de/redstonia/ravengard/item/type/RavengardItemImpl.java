@@ -56,11 +56,14 @@ public class RavengardItemImpl implements RavengardItem {
         try {
             ItemType type = parseTypeFromLore(getItemLore(itemStack));
             return switch (type) {
-                case SWORD, GREATSWORD, GREATAXE, DAGGER, MACE, HALBERD, HAMMER -> new MeleeWeapon(itemStack);
+                case SWORD, GREATSWORD, GREATAXE, DAGGER, KNIFE, MACE, HALBERD, HAMMER, CLAW -> new MeleeWeapon(itemStack);
                 case BOW, CROSSBOW -> new RangedWeapon(itemStack);
+                case MAGIC_SWORD, ORB, SCEPTRE, STAFF -> new MagicWeapon(itemStack);
                 case HELMET, CHESTPLATE, LEGGINGS, BOOTS -> new Armor(itemStack);
                 case SHIELD -> new Shield(itemStack);
+                case BELT, EARRING, NECKLACE, RING -> new Accessory(itemStack);
                 case CONSUMABLE -> new Consumable(itemStack);
+                case TRINKET, CRAFTING -> new Misc(itemStack);
                 default -> new RavengardItemImpl(itemStack);
             };
         } catch (NotARavengardItemException e) {

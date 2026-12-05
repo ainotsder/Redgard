@@ -27,4 +27,17 @@ public class MagicWeapon extends RavengardItemImpl implements Weapon, Starrable 
     public double getStatBoost() {
         return statBoost;
     }
+
+    @Override
+    public String toString() {
+        return  "RavengardItem(" +
+                "rarity = " + this.rarity + ", " +
+                "itemType = " + this.itemType + ", " +
+                "uuid = " + (hasUUID() ? this.uuid : "None") + ", " +
+                "attributes = " + this.attributes.values() + ", " +
+                "statBoost = " + this.statBoost + ", " +
+                "crowns = " + this.crownValue + ", " +
+                "classes = " + this.classes +
+                ")";
+    }
 }
