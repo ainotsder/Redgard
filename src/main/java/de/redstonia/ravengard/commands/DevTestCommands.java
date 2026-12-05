@@ -9,10 +9,12 @@ import com.mojang.brigadier.context.CommandContext;
 import de.redstonia.ravengard.Redgard;
 import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.item.tag.RavengardClass;
+import de.redstonia.ravengard.item.type.RavengardItem;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.Slot;
 
 import static de.redstonia.ravengard.Redgard.REDGARD_DEBUG_CHAT_MESSAGE_PREFIX;
 
@@ -35,11 +37,14 @@ public class DevTestCommands {
                 .then(ClientCommands.argument("enable", BoolArgumentType.bool())
                         .executes(DevTestCommands::toggleSlotIdRendering));
         var forceSelectClassSCommand = getForceSelectClassSubCommand();
+        var printInventory = ClientCommands.literal("printInventory")
+                .executes(DevTestCommands::printInventory);
 
         debugCategory.then(devtestCommand);
         debugCategory.then(forceIsOnRavengardCommand);
         debugCategory.then(forceSelectClassSCommand);
         debugCategory.then(toggleSlotIdRenderingCommand);
+        debugCategory.then(printInventory);
 
         headCategory.then(debugCategory);
 
@@ -88,6 +93,15 @@ public class DevTestCommands {
         Redgard.forceSetSelectedClass(RavengardClass.values()[i]);
         context.getSource().sendFeedback(REDGARD_DEBUG_CHAT_MESSAGE_PREFIX.get()
                 .append("Set Class to " + RavengardClass.values()[i].toString()));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int printInventory(CommandContext<FabricClientCommandSource> context) {
+        for (Slot slot : context.getSource().getPlayer().containerMenu.slots) {
+            if (!slot.hasItem())
+                continue;
+            context.getSource().sendFeedback(Component.literal(RavengardItem.getOfOrDummy(slot.getItem()).toString()));
+        }
         return Command.SINGLE_SUCCESS;
     }
 }

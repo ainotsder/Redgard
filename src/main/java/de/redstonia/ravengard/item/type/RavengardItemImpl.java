@@ -17,8 +17,12 @@ import net.minecraft.world.item.component.ItemLore;
 import org.apache.commons.lang3.math.NumberUtils;
 
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class RavengardItemImpl implements RavengardItem {
+    private static final Pattern CROWN_PATTERN = Pattern.compile("(\\d+) Crowns?");
+
     protected final ItemType itemType;
     protected final Rarity rarity;
     protected final UUID uuid;
@@ -68,7 +72,7 @@ public class RavengardItemImpl implements RavengardItem {
         ItemLore lore = Objects.requireNonNullElse(itemStack.get(DataComponents.LORE), new ItemLore(List.of()));
         List<Component> loreLines = lore.lines();
         if (loreLines.isEmpty())
-            throw new NotARavengardItemException("Item without lore is most likely not a Ravengard item.");
+            throw new NotARavengardItemException("Item without lore is most likely not a Ravengard item");
         return loreLines;
     }
 
@@ -123,13 +127,10 @@ public class RavengardItemImpl implements RavengardItem {
     }
 
     protected int parseCrownValue(List<Component> lore) {
-        for (int i = lore.size() - 1; i >= 0; i--) {
-            String crownLine = lore.get(i).getString().strip();
-            if (!crownLine.endsWith("Crowns"))
-                continue;
-            crownLine = crownLine.substring(2);
-            crownLine = crownLine.split(" ")[0];
-            return NumberUtils.toInt(crownLine, 0);
+        for (Component line : lore.reversed()) {
+            Matcher matcher = CROWN_PATTERN.matcher(line.getString());
+            if (matcher.find())
+                return NumberUtils.toInt(matcher.group(1), 0);
         }
         return 0;
     }
@@ -150,6 +151,7 @@ public class RavengardItemImpl implements RavengardItem {
         return  "RavengardItem(" +
                 "rarity = " + this.rarity + ", " +
                 "itemType = " + this.itemType + ", " +
+                "uuid = " + (hasUUID() ? this.uuid : "None") +
                 "attributes = " + this.attributes.values() + ", " +
                 "crowns = " + this.crownValue + ", " +
                 "classes = " + this.classes +

@@ -4,6 +4,7 @@ import de.redstonia.ravengard.item.NotARavengardItemException;
 import de.redstonia.ravengard.item.tag.ItemCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import org.apache.commons.lang3.math.NumberUtils;
 
 import java.util.List;
 import java.util.regex.Matcher;
@@ -23,7 +24,7 @@ public class Shield extends RavengardItemImpl implements Protection {
         for (Component line : lore) {
             Matcher matcher = SHIELD_DEFENSE_PATTERN.matcher(line.getString());
             if (matcher.find())
-                return Float.parseFloat(matcher.group(1));
+                return NumberUtils.toFloat(matcher.group(1), 0);
         }
         return 0;
     }

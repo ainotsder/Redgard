@@ -8,9 +8,12 @@ import net.minecraft.world.item.ItemStack;
 import org.apache.commons.lang3.math.NumberUtils;
 
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Consumable extends RavengardItemImpl {
     public static final ItemCategory CATEGORY = ItemCategory.CONSUMABLES;
+    private static final Pattern HEALING_PATTERN = Pattern.compile("Heals +(\\d+) HP over (\\d+) seconds");
     public final HealingStats healing;
 
     protected Consumable(ItemStack itemStack) throws NotARavengardItemException {
@@ -19,15 +22,11 @@ public class Consumable extends RavengardItemImpl {
     }
 
     private HealingStats parseHealing(List<Component> lore) {
-        for (Component loreLine : lore) {
-            String healingLine = loreLine.getString().strip();
-            if (healingLine.startsWith("Heals")) {
-                String[] healingLineSplit = healingLine.split(" ");
-                if (healingLineSplit.length != 6)
-                    return null;
-
-                int healing = NumberUtils.toInt(healingLineSplit[1].substring(1), -1);
-                int duration = NumberUtils.toInt(healingLineSplit[4], -1);
+        for (Component line : lore) {
+            Matcher matcher = HEALING_PATTERN.matcher(line.getString());
+            if (matcher.find()) {
+                int healing = NumberUtils.toInt(matcher.group(1), -1);
+                int duration = NumberUtils.toInt(matcher.group(2), -1);
                 if (healing == -1 || duration == -1)
                     return null;
                 return new HealingStats(healing, duration);
