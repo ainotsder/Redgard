@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 public interface RavengardItem {
 
@@ -20,6 +21,10 @@ public interface RavengardItem {
     Rarity getRarity();
 
     ItemType getItemType();
+
+    boolean hasUUID();
+
+    UUID getUUID();
 
     int getCrownValue();
 

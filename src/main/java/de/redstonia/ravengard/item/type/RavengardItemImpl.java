@@ -12,23 +12,25 @@ import de.redstonia.ravengard.item.tag.RavengardClass;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 import org.apache.commons.lang3.math.NumberUtils;
 
 import java.util.*;
 
 public class RavengardItemImpl implements RavengardItem {
-    private static final ItemCategory CATEGORY = ItemCategory.MISC;
-    protected final ItemType type;
+    protected final ItemType itemType;
     protected final Rarity rarity;
+    protected final UUID uuid;
     protected final int crownValue;
     protected final Set<RavengardClass> classes;
     protected final Map<RavengardAttribute, RavengardAttributeInstance> attributes;
     protected final ItemStack itemStack;
 
-    protected RavengardItemImpl(ItemType type, Rarity rarity, int crownValue, Set<RavengardClass> classes, Map<RavengardAttribute, RavengardAttributeInstance> attributes, ItemStack itemStack) {
-        this.type = type;
+    protected RavengardItemImpl(ItemType itemType, Rarity rarity, UUID uuid, int crownValue, Set<RavengardClass> classes, Map<RavengardAttribute, RavengardAttributeInstance> attributes, ItemStack itemStack) {
+        this.itemType = itemType;
         this.rarity = rarity;
+        this.uuid = uuid;
         this.crownValue = crownValue;
         this.classes = classes;
         this.attributes = attributes;
@@ -37,8 +39,9 @@ public class RavengardItemImpl implements RavengardItem {
 
     protected RavengardItemImpl(ItemStack itemStack) throws NotARavengardItemException {
         List<Component> loreLines = getItemLore(itemStack);
-        this.type = parseType(loreLines);
+        this.itemType = parseType(loreLines);
         this.rarity = parseRarity(loreLines);
+        this.uuid = parseUUID(itemStack);
         this.crownValue = parseCrownValue(loreLines);
         this.classes = parseClasses(loreLines);
         this.attributes = parseAttributes(loreLines);
@@ -55,7 +58,7 @@ public class RavengardItemImpl implements RavengardItem {
                 default -> new RavengardItemImpl(itemStack);
             };
         } catch (NotARavengardItemException e) {
-            return new RavengardItemImpl(ItemType.MISC, Rarity.DUMMY, -1, Set.of(), Map.of(), itemStack);
+            return new RavengardItemImpl(ItemType.MISC, Rarity.DUMMY, null, -1, Set.of(), Map.of(), itemStack);
         }
     }
 
@@ -70,10 +73,10 @@ public class RavengardItemImpl implements RavengardItem {
     protected static ItemType parseTypeFromLore(List<Component> lore) throws NotARavengardItemException {
         String typeTagLine = lore.getFirst().getString();
         if (typeTagLine.length() < 3)
-            throw new NotARavengardItemException("No item type found");
+            throw new NotARavengardItemException("No item itemType found");
         ItemType itemType = ItemType.getFromTexturepackSymbol(typeTagLine.charAt(2));
         if (itemType == null)
-            throw new NotARavengardItemException("Unknown item type");
+            throw new NotARavengardItemException("Unknown item itemType");
         return itemType;
     }
 
@@ -89,6 +92,16 @@ public class RavengardItemImpl implements RavengardItem {
         if (rarity == null)
             throw new NotARavengardItemException("Unknown item rarity");
         return rarity;
+    }
+
+    protected UUID parseUUID(ItemStack itemStack) {
+        try {
+            CustomData customData = itemStack.get(DataComponents.CUSTOM_DATA);
+            String uuid = customData.copyTag().get("uuid").asString().get();
+            return UUID.fromString(uuid);
+        } catch (IllegalArgumentException | NoSuchElementException | NullPointerException e) {
+            return null;
+        }
     }
 
     protected Set<RavengardClass> parseClasses(List<Component> loreLines) {
@@ -134,7 +147,7 @@ public class RavengardItemImpl implements RavengardItem {
     public String toString() {
         return  "RavengardItem(" +
                 "rarity = " + this.rarity + ", " +
-                "type = " + this.type + ", " +
+                "itemType = " + this.itemType + ", " +
                 "attributes = " + this.attributes.values() + ", " +
                 "crowns = " + this.crownValue + ", " +
                 "classes = " + this.classes +
@@ -148,7 +161,17 @@ public class RavengardItemImpl implements RavengardItem {
 
     @Override
     public ItemType getItemType() {
-        return type;
+        return itemType;
+    }
+
+    @Override
+    public boolean hasUUID() {
+        return uuid != null;
+    }
+
+    @Override
+    public UUID getUUID() {
+        return uuid;
     }
 
     @Override
@@ -183,11 +206,11 @@ public class RavengardItemImpl implements RavengardItem {
 
     @Override
     public boolean isOf(ItemCategory category) {
-        return this.type.category.equals(category);
+        return this.itemType.category.equals(category);
     }
 
     @Override
     public boolean isOf(ItemType type) {
-        return this.type.equals(type);
+        return this.itemType.equals(type);
     }
 }
