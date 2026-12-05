@@ -6,11 +6,13 @@ import de.redstonia.ravengard.item.attribute.RavengardAttributeInstance;
 import de.redstonia.ravengard.item.tag.ItemCategory;
 import net.minecraft.world.item.ItemStack;
 
-public class RangedWeapon extends RavengardItemImpl implements Weapon {
+public class RangedWeapon extends RavengardItemImpl implements Weapon, Starrable {
     public static final ItemCategory CATEGORY = ItemCategory.WEAPONS;
+    private final double statBoost;
 
-    public RangedWeapon(ItemStack minecraftItemStack) throws NotARavengardItemException {
-        super(minecraftItemStack);
+    public RangedWeapon(ItemStack itemStack) throws NotARavengardItemException {
+        super(itemStack);
+        this.statBoost = parseStatBoost(itemStack);
     }
 
     @Override
@@ -29,5 +31,10 @@ public class RangedWeapon extends RavengardItemImpl implements Weapon {
         if (attackSpeed.value() == 0)
             return 1;
         return attackSpeed.value();
+    }
+
+    @Override
+    public double getStatBoost() {
+        return statBoost;
     }
 }

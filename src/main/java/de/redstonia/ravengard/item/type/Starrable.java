@@ -15,7 +15,7 @@ public interface Starrable {
             CustomData customData = itemStack.get(DataComponents.CUSTOM_DATA);
             return customData.copyTag().get("stat_boost").asDouble().get();
         } catch (NoSuchElementException | NullPointerException e) {
-            return 0;
+            return 1;
         }
     }
 }
