@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class Shield extends RavengardItemImpl implements Protection {
+public class Shield extends RavengardItemImpl implements Armor {
     public static final ItemCategory CATEGORY = ItemCategory.ARMOR;
     private static final Pattern SHIELD_DEFENSE_PATTERN = Pattern.compile("Mitigates ([\\d.]+)% of incoming damage");
     private final float defense;

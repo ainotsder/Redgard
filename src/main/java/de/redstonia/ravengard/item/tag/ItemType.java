@@ -5,13 +5,13 @@ import java.util.Map;
 
 public enum ItemType {
 	CONSUMABLE(ItemCategory.CONSUMABLES, '\ue205'),
-	
-	SPELLBOOK(ItemCategory.CODEX, '\uf236'),
-	
-	MISC(ItemCategory.MISC, '\ue224'),
 
-	CRAFTING(ItemCategory.GAMEPLAY, '\uf253'),
-	TRINKET(ItemCategory.GAMEPLAY, '\ue21b'),
+	MISC(ItemCategory.MISC, '\ue224'),
+	SCEPTRE(ItemCategory.MISC, '\uf235'),
+	SPELLBOOK(ItemCategory.MISC, '\uf236'),
+
+	CRAFTING(ItemCategory.MATERIALS, '\uf253'),
+	TRINKET(ItemCategory.MATERIALS, '\ue21b'),
 	
 	HELMET(ItemCategory.ARMOR, '\ue20f'),
 	CHESTPLATE(ItemCategory.ARMOR, '\ue202'),
@@ -36,9 +36,8 @@ public enum ItemType {
 	MACE(ItemCategory.WEAPONS, '\ue213'),
 	MAGIC_SWORD(ItemCategory.WEAPONS, '\uf233'),
 	ORB(ItemCategory.WEAPONS, '\uf234'),
-	SCEPTRE(ItemCategory.WEAPONS, '\uf235'),
 	STAFF(ItemCategory.WEAPONS, '\uf237'),
-	SWORD(ItemCategory.WEAPONS, '\ue21a');	
+	SWORD(ItemCategory.WEAPONS, '\ue21a');
 	
 	public final ItemCategory category;
 	public final char texturepackSymbol;
