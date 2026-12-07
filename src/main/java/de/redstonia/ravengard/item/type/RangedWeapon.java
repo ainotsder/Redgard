@@ -24,9 +24,7 @@ public class RangedWeapon extends RavengardItemImpl implements Weapon, Starrable
     @Override
     public float getAttackSpeed() {
         RavengardAttributeInstance attackSpeed = attributes.get(RavengardAttribute.ATTACK_SPEED);
-        if (attackSpeed == null)
-            return 1;
-        if (attackSpeed.value() == 0)
+        if (attackSpeed == null || attackSpeed.value() == 0.0f)
             return 1;
         return attackSpeed.value();
     }

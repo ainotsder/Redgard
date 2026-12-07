@@ -1,6 +1,8 @@
 package de.redstonia.ravengard.item.type;
 
 import de.redstonia.ravengard.item.NotARavengardItemException;
+import de.redstonia.ravengard.item.attribute.RavengardAttribute;
+import de.redstonia.ravengard.item.attribute.RavengardAttributeInstance;
 import net.minecraft.world.item.ItemStack;
 
 public class MagicWeapon extends RavengardItemImpl implements Weapon, Starrable {
@@ -13,12 +15,18 @@ public class MagicWeapon extends RavengardItemImpl implements Weapon, Starrable 
 
     @Override
     public float getDamage() {
-        return 0;
+        RavengardAttributeInstance damage = attributes.get(RavengardAttribute.ATTACK_DAMAGE_RANGED);
+        if (damage == null)
+            return 0;
+        return damage.value();
     }
 
     @Override
     public float getAttackSpeed() {
-        return 0;
+        RavengardAttributeInstance attackSpeed = attributes.get(RavengardAttribute.ATTACK_SPEED);
+        if (attackSpeed == null || attackSpeed.value() == 0.0f)
+            return 1;
+        return attackSpeed.value();
     }
 
     @Override

@@ -11,11 +11,11 @@ import java.util.regex.Pattern;
 
 public class Shield extends RavengardItemImpl implements Armor {
     private static final Pattern SHIELD_DEFENSE_PATTERN = Pattern.compile("^Mitigates ([\\d.]+)% of incoming damage");
-    private final float defense;
+    private final float shieldDefense;
 
     protected Shield(ItemStack itemStack) throws NotARavengardItemException {
         super(itemStack);
-        this.defense = parseDefense(getItemLore(itemStack));
+        this.shieldDefense = parseDefense(getItemLore(itemStack));
     }
 
     protected float parseDefense(List<Component> lore) {
@@ -29,6 +29,6 @@ public class Shield extends RavengardItemImpl implements Armor {
 
     @Override
     public float getDefense() {
-        return defense;
+        return shieldDefense;
     }
 }
