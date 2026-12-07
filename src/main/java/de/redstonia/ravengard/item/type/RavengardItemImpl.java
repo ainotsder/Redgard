@@ -172,6 +172,11 @@ public class RavengardItemImpl implements RavengardItem {
     }
 
     @Override
+    public ItemCategory getItemCategory() {
+        return itemType.category;
+    }
+
+    @Override
     public boolean hasUUID() {
         return uuid != null;
     }

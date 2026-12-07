@@ -19,9 +19,6 @@ public record RavengardAttributeInstance(RavengardAttribute type, float value, R
 			return null;
 
 		float value = NumberUtils.toFloat(matcher.group(2));
-		if (Float.isNaN(value))
-			return null;
-
 		var operation = matcher.group(3).isBlank() ? RavengardAttributeOperation.FLAT : RavengardAttributeOperation.PERCENTAGE;
 		return new RavengardAttributeInstance(type, value, operation);
 	}

@@ -3,11 +3,9 @@ package de.redstonia.ravengard.item.type;
 import de.redstonia.ravengard.item.NotARavengardItemException;
 import de.redstonia.ravengard.item.attribute.RavengardAttribute;
 import de.redstonia.ravengard.item.attribute.RavengardAttributeInstance;
-import de.redstonia.ravengard.item.tag.ItemCategory;
 import net.minecraft.world.item.ItemStack;
 
 public class RangedWeapon extends RavengardItemImpl implements Weapon, Starrable {
-    public static final ItemCategory CATEGORY = ItemCategory.WEAPONS;
     private final double statBoost;
 
     public RangedWeapon(ItemStack itemStack) throws NotARavengardItemException {

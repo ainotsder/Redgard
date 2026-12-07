@@ -22,6 +22,8 @@ public interface RavengardItem {
 
     ItemType getItemType();
 
+    ItemCategory getItemCategory();
+
     boolean hasUUID();
 
     UUID getUUID();

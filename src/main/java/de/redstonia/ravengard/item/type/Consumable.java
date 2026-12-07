@@ -2,7 +2,6 @@ package de.redstonia.ravengard.item.type;
 
 import de.redstonia.ravengard.item.HealingStats;
 import de.redstonia.ravengard.item.NotARavengardItemException;
-import de.redstonia.ravengard.item.tag.ItemCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.apache.commons.lang3.math.NumberUtils;
@@ -12,7 +11,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Consumable extends RavengardItemImpl {
-    public static final ItemCategory CATEGORY = ItemCategory.CONSUMABLES;
     private static final Pattern HEALING_PATTERN = Pattern.compile("^Heals \\+?(\\d+) HP over (\\d+) seconds");
     public final HealingStats healing;
 
@@ -46,7 +44,7 @@ public class Consumable extends RavengardItemImpl {
                 "itemType = " + this.itemType + ", " +
                 "uuid = " + (hasUUID() ? this.uuid : "None") + ", " +
                 "attributes = " + this.attributes.values() + ", " +
-                (isHealing() ? ("healing = " + this.healing + ", ") : "") +
+                (isHealing() ? "healing = " + this.healing + ", " : "") +
                 "crowns = " + this.crownValue + ", " +
                 "classes = " + this.classes +
                 ")";

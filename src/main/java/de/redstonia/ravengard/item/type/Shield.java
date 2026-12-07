@@ -1,7 +1,6 @@
 package de.redstonia.ravengard.item.type;
 
 import de.redstonia.ravengard.item.NotARavengardItemException;
-import de.redstonia.ravengard.item.tag.ItemCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.apache.commons.lang3.math.NumberUtils;
@@ -11,7 +10,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Shield extends RavengardItemImpl implements Armor {
-    public static final ItemCategory CATEGORY = ItemCategory.ARMOR;
     private static final Pattern SHIELD_DEFENSE_PATTERN = Pattern.compile("^Mitigates ([\\d.]+)% of incoming damage");
     private final float defense;
 
