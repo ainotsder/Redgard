@@ -9,7 +9,7 @@ public enum RavengardAttribute {
     ATTACK_SPEED('\ue233'),
     DEFENSE('\ue231'),
     ABILITY_COOLDOWN_REDUCTION('\ue22e'),
-    REMAINING_USAGES('\ue00b'),
+    REMAINING_USAGES('\u231a'),
     STAMINA_REGEN('\ue234'),
     QUIVER_SIZE('\ue232');
 

@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 
 import static de.redstonia.ravengard.Redgard.REDGARD_DEBUG_CHAT_MESSAGE_PREFIX;
 
@@ -39,12 +40,15 @@ public class DevTestCommands {
         var forceSelectClassSCommand = getForceSelectClassSubCommand();
         var printInventory = ClientCommands.literal("printInventory")
                 .executes(DevTestCommands::printInventory);
+        var parseHandItem = ClientCommands.literal("parseHandItem")
+                .executes(DevTestCommands::parseHandItem);
 
         debugCategory.then(devtestCommand);
         debugCategory.then(forceIsOnRavengardCommand);
         debugCategory.then(forceSelectClassSCommand);
         debugCategory.then(toggleSlotIdRenderingCommand);
         debugCategory.then(printInventory);
+        debugCategory.then(parseHandItem);
 
         headCategory.then(debugCategory);
 
@@ -102,6 +106,12 @@ public class DevTestCommands {
                 continue;
             context.getSource().sendFeedback(Component.literal(RavengardItem.getOfOrDummy(slot.getItem()).toString()));
         }
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int parseHandItem(CommandContext<FabricClientCommandSource> context) {
+        ItemStack item = context.getSource().getPlayer().getActiveItem();
+        context.getSource().sendFeedback(Component.literal(RavengardItem.getOfOrDummy(item).toString()));
         return Command.SINGLE_SUCCESS;
     }
 }
