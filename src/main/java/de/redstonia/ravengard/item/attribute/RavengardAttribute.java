@@ -9,8 +9,8 @@ public enum RavengardAttribute {
     ATTACK_SPEED('\ue233'),
     DEFENSE('\ue231'),
     ABILITY_COOLDOWN_REDUCTION('\ue22e'),
+    REMAINING_USAGES('\ue00b'),
     STAMINA_REGEN('\ue234'),
-    USAGES('\ue00b'),
     QUIVER_SIZE('\ue232');
 
     public final char prefixSymbol;

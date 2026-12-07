@@ -21,7 +21,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class RavengardItemImpl implements RavengardItem {
-    private static final Pattern CROWN_PATTERN = Pattern.compile("(\\d+) Crowns?");
+    private static final Pattern CROWN_PATTERN = Pattern.compile("^[^.\\d\\s](\\d+) Crowns?");
 
     protected final ItemType itemType;
     protected final Rarity rarity;

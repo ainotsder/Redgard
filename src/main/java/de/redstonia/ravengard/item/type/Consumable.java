@@ -13,7 +13,7 @@ import java.util.regex.Pattern;
 
 public class Consumable extends RavengardItemImpl {
     public static final ItemCategory CATEGORY = ItemCategory.CONSUMABLES;
-    private static final Pattern HEALING_PATTERN = Pattern.compile("Heals +(\\d+) HP over (\\d+) seconds");
+    private static final Pattern HEALING_PATTERN = Pattern.compile("^Heals \\+?(\\d+) HP over (\\d+) seconds");
     public final HealingStats healing;
 
     protected Consumable(ItemStack itemStack) throws NotARavengardItemException {
@@ -37,5 +37,18 @@ public class Consumable extends RavengardItemImpl {
 
     public boolean isHealing() {
         return this.healing != null;
+    }
+
+    @Override
+    public String toString() {
+        return  "RavengardItem(" +
+                "rarity = " + this.rarity + ", " +
+                "itemType = " + this.itemType + ", " +
+                "uuid = " + (hasUUID() ? this.uuid : "None") + ", " +
+                "attributes = " + this.attributes.values() + ", " +
+                (isHealing() ? ("healing = " + this.healing + ", ") : "") +
+                "crowns = " + this.crownValue + ", " +
+                "classes = " + this.classes +
+                ")";
     }
 }
