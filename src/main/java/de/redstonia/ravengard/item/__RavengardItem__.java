@@ -8,6 +8,7 @@ import java.util.Set;
 
 import de.redstonia.ravengard.item.attribute.RavengardAttributeOperation;
 import de.redstonia.ravengard.item.tag.ItemCategory;
+import de.redstonia.ravengard.item.type.HealingStats;
 import org.apache.commons.lang3.math.NumberUtils;
 
 import com.google.common.collect.ImmutableMap;

@@ -1,6 +1,5 @@
 package de.redstonia.ravengard.item.type;
 
-import de.redstonia.ravengard.item.HealingStats;
 import de.redstonia.ravengard.item.NotARavengardItemException;
 import de.redstonia.ravengard.item.attribute.RavengardAttribute;
 import de.redstonia.ravengard.item.attribute.RavengardAttributeInstance;
