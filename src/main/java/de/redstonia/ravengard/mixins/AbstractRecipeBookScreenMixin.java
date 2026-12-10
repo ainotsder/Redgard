@@ -1,5 +1,6 @@
 package de.redstonia.ravengard.mixins;
 
+import de.redstonia.ravengard.Redgard;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -25,8 +26,8 @@ public abstract class AbstractRecipeBookScreenMixin {
             method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
             at = @At("HEAD")
     )
-    private void inject(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-        if (recipeBookComponent.isVisible()) {
+    private void redgard$highlightHiddenRecipeBookCloseButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+        if (Redgard.isInsideRavengard() && recipeBookComponent.isVisible()) {
             int x = getRecipeBookButtonPosition().x();
             int y = getRecipeBookButtonPosition().y();
             graphics.fill(x + 2, y + 2, x + 16, y + 14, 0xFF00FF00);
