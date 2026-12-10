@@ -78,7 +78,7 @@ public class Redgard implements ClientModInitializer {
         var selected = getClassOfPlayer(CLIENT.player);
         if (forcedClass != null)
             return forcedClass;
-        return selected.orElse(RavengardClass.ASSASSIN);
+        return selected.orElse(RavengardClass.NONE);
     }
 
     public static boolean isInsideRavengard() {

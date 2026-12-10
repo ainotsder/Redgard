@@ -1,11 +1,13 @@
 package de.redstonia.ravengard.mixins;
 
-import static de.redstonia.ravengard.Redgard.CLIENT;
-
 import java.awt.Color;
+import java.util.List;
 
 import de.redstonia.ravengard.commands.DevTestCommands;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
+import de.redstonia.ravengard.inventory.InventoryButtons;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.network.chat.Component;
@@ -22,6 +24,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
+import static de.redstonia.ravengard.Redgard.CLIENT;
+import static de.redstonia.ravengard.Redgard.CONFIG;
+
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> extends Screen implements MenuAccess<T> {
 
@@ -30,6 +35,23 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     @Final
     @Shadow
     protected T menu;
+
+    @Shadow
+    protected int leftPos;
+
+    @Shadow
+    protected int topPos;
+
+    @Final
+    @Shadow
+    protected int imageWidth;
+
+    @Final
+    @Shadow
+    protected int imageHeight;
+
+    @Unique
+    private final int BUTTON_SIZE = 20;
 
     @Unique
     private void redgard$renderSlotNumbers(final GuiGraphicsExtractor graphics) {
@@ -49,5 +71,30 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
         } catch (Exception e) {
             Redgard.LOGGER.error("Prevented UI crash: ", e);
         }
+    }
+
+    @Inject(
+            method = "init",
+            at = @At("RETURN")
+    )
+    private void redgard$addInventoryButtons(CallbackInfo ci) {
+        if (!Redgard.isInsideRavengard() || !CONFIG.enableInventoryButtons)
+            return;
+        InventoryButtons.resetSelectedDisplayClass();
+        LinearLayout layout = CONFIG.layoutInventoryButtonsHorizontally ? LinearLayout.horizontal() : LinearLayout.vertical();
+        List<Button> buttons = InventoryButtons.createInventoryButtons(BUTTON_SIZE);
+        for (Button button : buttons) {
+            layout.addChild(button);
+        }
+        int left = CONFIG.layoutInventoryButtonsHorizontally ?
+                leftPos + (int) (imageWidth - BUTTON_SIZE * (1.5f * buttons.size() - 0.5f)) / 2 :
+                leftPos - 2 * BUTTON_SIZE;
+        int top = CONFIG.layoutInventoryButtonsHorizontally ?
+                topPos + imageHeight + BUTTON_SIZE :
+                topPos + (int) (imageHeight - BUTTON_SIZE * (1.5f * buttons.size() - 0.5f)) / 2;
+        layout.spacing(BUTTON_SIZE / 2);
+        layout.setPosition(left, top);
+        layout.arrangeElements();
+        layout.visitWidgets(this::addRenderableWidget);
     }
 }

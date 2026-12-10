@@ -1,9 +1,9 @@
 package de.redstonia.ravengard.highlighting.highlighter;
 
-import de.redstonia.ravengard.Redgard;
 import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlight;
 import de.redstonia.ravengard.highlighting.SlotHighlighter;
+import de.redstonia.ravengard.inventory.InventoryButtons;
 import de.redstonia.ravengard.item.type.Armor;
 import de.redstonia.ravengard.item.type.RavengardItem;
 import de.redstonia.ravengard.item.attribute.RavengardAttribute;
@@ -24,7 +24,7 @@ public class BestStatHighlighter implements SlotHighlighter {
 
     @Override
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
-        final var selectedClass = Redgard.getSelectedClass();
+        final var selectedClass = InventoryButtons.getSelectedDisplayClass();
         var bestItems = getBestItemHandlers(menu);
 
         for (int slotId = menu.size() - 1; slotId >= 0; slotId--) {
@@ -124,7 +124,7 @@ public class BestStatHighlighter implements SlotHighlighter {
             this.category = category;
             this.type = type;
             this.itemComparator = itemComparator;
-            if(!defaultStack.isDummy() && validateTypeAndCategory(defaultStack) && defaultStack.isFor(Redgard.getSelectedClass())) {
+            if(!defaultStack.isDummy() && validateTypeAndCategory(defaultStack) && defaultStack.isFor(InventoryButtons.getSelectedDisplayClass())) {
                 this.bestItemId = defaultSlotId;
                 this.bestItem = defaultStack;
             }else {

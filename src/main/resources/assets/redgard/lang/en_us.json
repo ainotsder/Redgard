@@ -9,5 +9,9 @@
   "redgard.config.general.colorhighlight.heal": "Other Heal Color",
   "redgard.config.general.colorhighlight.beststats": "Best Stats Color",
   "redgard.config.general.colorhighlight.swapcrowns": "Crown Maxing Swap Color",
-  "redgard.config.general.colorhighlight.zerocrowns": "Zero Crown Color"
+  "redgard.config.general.colorhighlight.zerocrowns": "Zero Crown Color",
+  "redgard.config.general.inventorybuttons.buttons": "Inventory buttons",
+  "redgard.config.general.inventorybuttons.layout": "Inventory button layout",
+  "redgard.config.general.inventorybuttons.horizontal": "Horizontal",
+  "redgard.config.general.inventorybuttons.vertical": "Vertical"
 }
