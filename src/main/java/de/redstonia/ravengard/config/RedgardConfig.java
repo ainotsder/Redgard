@@ -25,4 +25,7 @@ public class RedgardConfig {
 
     @SerialEntry
     public boolean layoutInventoryButtonsHorizontally = true;
+
+    @SerialEntry
+    public boolean displayDpsInItemTooltip = true;
 }

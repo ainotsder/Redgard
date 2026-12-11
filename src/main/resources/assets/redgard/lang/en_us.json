@@ -13,5 +13,6 @@
   "redgard.config.general.inventorybuttons.buttons": "Inventory buttons",
   "redgard.config.general.inventorybuttons.layout": "Inventory button layout",
   "redgard.config.general.inventorybuttons.horizontal": "Horizontal",
-  "redgard.config.general.inventorybuttons.vertical": "Vertical"
+  "redgard.config.general.inventorybuttons.vertical": "Vertical",
+  "redgard.config.general.items.display_dps_tooltip": "Display Dps in Tooltip"
 }

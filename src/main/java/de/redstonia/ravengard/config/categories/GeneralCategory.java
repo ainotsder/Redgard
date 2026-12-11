@@ -60,6 +60,11 @@ public class GeneralCategory {
                         .controller(opt -> BooleanControllerBuilder.create(opt)
                                 .formatValue(value -> Component.translatable(value ? "redgard.config.general.inventorybuttons.horizontal" : "redgard.config.general.inventorybuttons.vertical")))
                         .build())
+                .option(Option.<Boolean>createBuilder()
+                        .name(Component.translatable("redgard.config.general.items.display_dps_tooltip"))
+                        .binding(defaults.displayDpsInItemTooltip, () -> config.displayDpsInItemTooltip, newValue -> config.displayDpsInItemTooltip = newValue)
+                        .controller(opt -> BooleanControllerBuilder.create(opt).onOffFormatter().coloured(true))
+                        .build())
                 .build();
 
     }
