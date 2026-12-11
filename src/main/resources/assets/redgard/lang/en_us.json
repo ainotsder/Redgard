@@ -1,4 +1,7 @@
 {
+  "redgard.features.dps": "Damage per Second",
+  "redgard.features.you_play_this_class": "\nYou play this class!",
+
   "redgard.config.title": "Redgard",
   "redgard.config.general": "General",
   "redgard.config.general.inventorybuttons": "Inventory Buttons",

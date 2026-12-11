@@ -32,7 +32,7 @@ public class InventoryButtons {
                     )
                     .size(buttonSize, buttonSize)
                     .tooltip(Tooltip.create(Component.literal(StringUtil.capitalize(clazz.name().toLowerCase()))
-                            .append(Component.literal(Redgard.getSelectedClass() == clazz ? "\nYou play this class!" : "")
+                            .append(Component.translatable(Redgard.getSelectedClass() == clazz ? "redgard.features.you_play_this_class" : "")
                                     .withColor(TextColor.GRAY))))
                     .build();
             buttons.add(button);

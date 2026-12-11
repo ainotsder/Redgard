@@ -43,7 +43,7 @@ public class DpsTooltip {
                         Style.EMPTY.withFont(new FontDescription.Resource(
                                 Identifier.fromNamespaceAndPath("hypixel_ravengard", "ravengard"))
                         )))
-                .append(Component.literal(String.format(Locale.ENGLISH, "%.1f", dps)))
-                .append(Component.literal(" Damage per Second").withColor(TextColor.WHITE));
+                .append(Component.literal(String.format(Locale.ENGLISH, "%.1f ", dps)))
+                .append(Component.translatable("redgard.features.dps").withColor(TextColor.WHITE));
     }
 }
