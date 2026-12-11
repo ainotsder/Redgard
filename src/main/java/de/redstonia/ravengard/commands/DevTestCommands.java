@@ -7,10 +7,15 @@ import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import de.redstonia.ravengard.Redgard;
+import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.item.tag.RavengardClass;
+import de.redstonia.ravengard.item.type.RavengardItem;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 
 import static de.redstonia.ravengard.Redgard.REDGARD_DEBUG_CHAT_MESSAGE_PREFIX;
 
@@ -22,7 +27,8 @@ public class DevTestCommands {
         var headCategory = ClientCommands.literal("redgard");
 
         var debugCategory = ClientCommands.literal("debug");
-        var devtestCommand = ClientCommands.literal("devtest").executes(DevTestCommands::executeDevTest);
+        var devtestCommand = ClientCommands.literal("devtest").
+                executes(DevTestCommands::executeDevTest);
         var forceIsOnRavengardCommand = ClientCommands.literal("forceIsOnRavengard")
                 .executes(DevTestCommands::setForceIsOnRavengard)
                 .then(ClientCommands.argument("enable", BoolArgumentType.bool())
@@ -32,11 +38,17 @@ public class DevTestCommands {
                 .then(ClientCommands.argument("enable", BoolArgumentType.bool())
                         .executes(DevTestCommands::toggleSlotIdRendering));
         var forceSelectClassSCommand = getForceSelectClassSubCommand();
+        var printInventory = ClientCommands.literal("printInventory")
+                .executes(DevTestCommands::printInventory);
+        var parseHandItem = ClientCommands.literal("parseHandItem")
+                .executes(DevTestCommands::parseHandItem);
 
         debugCategory.then(devtestCommand);
         debugCategory.then(forceIsOnRavengardCommand);
         debugCategory.then(forceSelectClassSCommand);
         debugCategory.then(toggleSlotIdRenderingCommand);
+        debugCategory.then(printInventory);
+        debugCategory.then(parseHandItem);
 
         headCategory.then(debugCategory);
 
@@ -54,7 +66,8 @@ public class DevTestCommands {
     }
 
     private static int executeDevTest(CommandContext<FabricClientCommandSource> context) {
-
+        RavengardContainerMenu menu = new RavengardContainerMenu(context.getSource().getPlayer().containerMenu, Component.literal("Hi"));
+        context.getSource().sendFeedback(Component.literal(menu.getShieldItem().toString()));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -84,6 +97,21 @@ public class DevTestCommands {
         Redgard.forceSetSelectedClass(RavengardClass.values()[i]);
         context.getSource().sendFeedback(REDGARD_DEBUG_CHAT_MESSAGE_PREFIX.get()
                 .append("Set Class to " + RavengardClass.values()[i].toString()));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int printInventory(CommandContext<FabricClientCommandSource> context) {
+        for (Slot slot : context.getSource().getPlayer().containerMenu.slots) {
+            if (!slot.hasItem())
+                continue;
+            context.getSource().sendFeedback(Component.literal(RavengardItem.getOfOrDummy(slot.getItem()).toString()));
+        }
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int parseHandItem(CommandContext<FabricClientCommandSource> context) {
+        ItemStack item = context.getSource().getPlayer().getActiveItem();
+        context.getSource().sendFeedback(Component.literal(RavengardItem.getOfOrDummy(item).toString()));
         return Command.SINGLE_SUCCESS;
     }
 }

@@ -2,25 +2,39 @@ package de.redstonia.ravengard.config;
 
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 
-import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
+import java.awt.Color;
 
 public class RedgardConfig {
+    @SerialEntry
+    public boolean enableInventoryButtons = true;
 
     @SerialEntry
-    public boolean test = true;
+    public boolean layoutInventoryButtonsHorizontally = true;
 
     @SerialEntry
-    public Color healColor = new Color(0xFF, 0x00, 0x00);
+    public boolean displayDpsInItemTooltip = true;
+
     @SerialEntry
-    public Color bestHealColor = new Color(0x88, 0x00, 0x00);
+    public boolean enableBestStatHighlighter = true;
+
+    @SerialEntry
+    public Color bestStatHighlightColor = new Color(0x00, 0x00, 0xFF);
+
+    @SerialEntry
+    public boolean enableCrownValueHighlighter = true;
 
     @SerialEntry
     public Color swapCrownsColor = new Color(0x00, 0xFF, 0x00);
+
     @SerialEntry
     public Color zeroCrownsColor = new Color(0xFF, 0xFF, 0x00);
 
     @SerialEntry
-    public Color bestStatHighlightColor = new Color(0x00, 0x00, 0xFF);
+    public boolean enableConsumablesHighlighter = true;
+
+    @SerialEntry
+    public Color bestHealColor = new Color(0x88, 0x00, 0x00);
+
+    @SerialEntry
+    public Color healColor = new Color(0xFF, 0x00, 0x00);
 }

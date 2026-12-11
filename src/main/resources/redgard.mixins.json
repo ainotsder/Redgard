@@ -1,15 +1,15 @@
 {
-	"required": true,
-	"package": "de.redstonia.ravengard.mixins",
-	"compatibilityLevel": "JAVA_25",
-	"mixins": [
-		"LocalPlayerMixin",
-		"AbstractContainerScreenMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+  "required": true,
+  "package": "de.redstonia.ravengard.mixins",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "AbstractContainerScreenMixin",
+    "AbstractRecipeBookScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
 }

@@ -5,17 +5,19 @@ import java.util.Map;
 
 public enum ItemType {
 	CONSUMABLE(ItemCategory.CONSUMABLES, '\ue205'),
-	
-	SPELLBOOK(ItemCategory.CODEX, '\uF236'),
-	
+
 	MISC(ItemCategory.MISC, '\ue224'),
-	
-	TRINKET(ItemCategory.GAMEPLAY, '\ue21b'),
+	SCEPTRE(ItemCategory.MISC, '\uf235'),
+	SPELLBOOK(ItemCategory.MISC, '\uf236'),
+
+	CRAFTING(ItemCategory.MATERIALS, '\uf253'),
+	TRINKET(ItemCategory.MATERIALS, '\ue21b'),
 	
 	HELMET(ItemCategory.ARMOR, '\ue20f'),
 	CHESTPLATE(ItemCategory.ARMOR, '\ue202'),
 	LEGGINGS(ItemCategory.ARMOR, '\ue212'),
 	BOOTS(ItemCategory.ARMOR, '\ue209'),
+	SHIELD(ItemCategory.ARMOR, '\ue219'),
 	
 	BELT(ItemCategory.ACCESSORIES, '\ue22c'),
 	EARRING(ItemCategory.ACCESSORIES, '\ue22b'),
@@ -23,7 +25,7 @@ public enum ItemType {
 	RING(ItemCategory.ACCESSORIES, '\ue22d'),
 	
 	BOW(ItemCategory.WEAPONS, '\ue201'),
-	CLAW(ItemCategory.WEAPONS, '\uF232'),
+	CLAW(ItemCategory.WEAPONS, '\uf232'),
 	CROSSBOW(ItemCategory.WEAPONS, '\ue206'),
 	DAGGER(ItemCategory.WEAPONS, '\ue207'),
 	GREATAXE(ItemCategory.WEAPONS, '\ue20b'),
@@ -33,11 +35,9 @@ public enum ItemType {
 	KNIFE(ItemCategory.WEAPONS, '\ue222'),
 	MACE(ItemCategory.WEAPONS, '\ue213'),
 	MAGIC_SWORD(ItemCategory.WEAPONS, '\uf233'),
-	ORB(ItemCategory.WEAPONS, '\uF234'),
-	SCEPTRE(ItemCategory.WEAPONS, '\uF235'),
-	SHIELD(ItemCategory.WEAPONS, '\ue219'), //Ig this is a weapon now
-	STAFF(ItemCategory.WEAPONS, '\uF237'),
-	SWORD(ItemCategory.WEAPONS, '\ue21a');	
+	ORB(ItemCategory.WEAPONS, '\uf234'),
+	STAFF(ItemCategory.WEAPONS, '\uf237'),
+	SWORD(ItemCategory.WEAPONS, '\ue21a');
 	
 	public final ItemCategory category;
 	public final char texturepackSymbol;

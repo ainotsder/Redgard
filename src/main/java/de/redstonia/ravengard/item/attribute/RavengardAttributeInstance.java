@@ -2,33 +2,24 @@ package de.redstonia.ravengard.item.attribute;
 
 import org.apache.commons.lang3.math.NumberUtils;
 
-public record RavengardAttributeInstance(RavengardAttribute type, float value, RavengardAttributeOperation operation) {
-	
-	public static RavengardAttributeInstance parseFromItemLoreLine(String loreLine) {
-		if(loreLine.isBlank())
-			return null;
-		String relevantInfo = loreLine.split(" ")[0];
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-		char prefixSymbol = relevantInfo.charAt(0);
-		var type = RavengardAttribute.getFromPrefixSymbol(prefixSymbol);
-		if(type == null)
+public record RavengardAttributeInstance(RavengardAttribute type, float value, RavengardAttributeOperation operation) {
+	private static final Pattern ATTRIBUTE_PATTERN = Pattern.compile("(^[^.\\d\\s])([+-]?[\\d.]+)(%?)");
+
+	public static RavengardAttributeInstance parseFromItemLoreLine(String loreLine) {
+		Matcher matcher = ATTRIBUTE_PATTERN.matcher(loreLine);
+		if (!matcher.find())
 			return null;
-		
-		var operation = RavengardAttributeOperation.FLAT;
-		if(relevantInfo.endsWith("%")) {
-			relevantInfo = relevantInfo.substring(0, relevantInfo.length()-1);
-			operation = RavengardAttributeOperation.PERCENTAGE;
-		}
-		
-		if(relevantInfo.startsWith("+"))
-			relevantInfo = relevantInfo.substring(2);
-		else
-			relevantInfo = relevantInfo.substring(1);
-		
-		var value = NumberUtils.toFloat(relevantInfo, Float.NaN);
-		if(Float.isNaN(value))
-			return null; //TODO: maybe add a log message here
-		
+
+		char prefixSymbol = matcher.group(1).charAt(0);
+		RavengardAttribute type = RavengardAttribute.getFromPrefixSymbol(prefixSymbol);
+		if (type == null)
+			return null;
+
+		float value = NumberUtils.toFloat(matcher.group(2));
+		var operation = matcher.group(3).isBlank() ? RavengardAttributeOperation.FLAT : RavengardAttributeOperation.PERCENTAGE;
 		return new RavengardAttributeInstance(type, value, operation);
 	}
 }

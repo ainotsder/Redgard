@@ -10,9 +10,10 @@ public enum RavengardClass {
 	ASSASSIN('\uE200', '\uE225'),
 	HUNTER('\uE221', '\uE227'),
 	KNIGHT('\uE210', '\uE226'),
-	SORCERER('\uF23D', '\uE229'),
 	SHAMAN('\0'/*unknown*/, '\uE22A'),
-	WARRIOR('\uE21E', '\uE228');
+	SORCERER('\uF23D', '\uE229'),
+	WARRIOR('\uE21E', '\uE228'),
+	NONE('\0', '\0');
 
 
 	public final char itemTagSymbol;
@@ -27,6 +28,7 @@ public enum RavengardClass {
 	private static final Map<Character, RavengardClass> playerPrefixToRavengardClass = new HashMap<>();
 	static {
 		for(var clazz : values()) {
+			if (clazz == NONE) continue;
 			itemTagToRavengardClass.put(clazz.itemTagSymbol, clazz);
 			playerPrefixToRavengardClass.put(clazz.playerPrefix, clazz);
 		}

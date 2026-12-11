@@ -2,8 +2,6 @@ package de.redstonia.ravengard;
 
 import static de.redstonia.ravengard.Redgard.CLIENT;
 
-import org.lwjgl.glfw.GLFW;
-
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -17,7 +15,7 @@ public final class CustomKeys {
 			.register(Identifier.fromNamespaceAndPath("redgard", "dungeon"));
 
 	public static final KeyMapping ALTERNATE_DROP_KEY = KeyMappingHelper.registerKeyMapping(
-			new KeyMapping("key.redgard.alternatedrop", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, DUNGEON));
+			new KeyMapping("key.redgard.alternatedrop", InputConstants.Type.KEYBOARD,  InputConstants.KEY_V, DUNGEON));
 	
 	public static void init() {/*Right now empty still being called for the static init*/}
 	

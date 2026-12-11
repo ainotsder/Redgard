@@ -1,13 +1,15 @@
 package de.redstonia.ravengard.highlighting.highlighter;
 
-import de.redstonia.ravengard.Redgard;
 import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlight;
 import de.redstonia.ravengard.highlighting.SlotHighlighter;
-import de.redstonia.ravengard.item.RavengardItem;
+import de.redstonia.ravengard.inventory.InventoryButtons;
+import de.redstonia.ravengard.item.type.Armor;
+import de.redstonia.ravengard.item.type.RavengardItem;
 import de.redstonia.ravengard.item.attribute.RavengardAttribute;
 import de.redstonia.ravengard.item.tag.ItemCategory;
 import de.redstonia.ravengard.item.tag.ItemType;
+import de.redstonia.ravengard.item.type.Weapon;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -22,7 +24,9 @@ public class BestStatHighlighter implements SlotHighlighter {
 
     @Override
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
-        final var selectedClass = Redgard.getSelectedClass();
+        if (!CONFIG.enableBestStatHighlighter)
+            return;
+        final var selectedClass = InventoryButtons.getSelectedDisplayClass();
         var bestItems = getBestItemHandlers(menu);
 
         for (int slotId = menu.size() - 1; slotId >= 0; slotId--) {
@@ -51,6 +55,7 @@ public class BestStatHighlighter implements SlotHighlighter {
         bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.CHESTPLATE, this::bestArmorComparator, menu.getChestplateSlotId(), menu.getChestplateItem()));
         bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.LEGGINGS, this::bestArmorComparator, menu.getLeggingsSlotId(), menu.getLeggingsItem()));
         bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.BOOTS, this::bestArmorComparator, menu.getBootsSlotId(), menu.getBootsItem()));
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.SHIELD, this::bestArmorComparator, menu.getShieldSlotId(), menu.getShieldItem()));
 
         bestItemHandlers.add(new BestItemHandler(ItemCategory.ACCESSORIES, ItemType.EARRING,
                 (newItem, bestItem) ->
@@ -79,23 +84,27 @@ public class BestStatHighlighter implements SlotHighlighter {
         if (bestItem.isDummy())
             return true;
 
-        var attributeInstance = item.attributes.get(attribute);
+        var attributeInstance = item.getAttributes().get(attribute);
         if (attributeInstance == null)
             return false;
 
-        return attributeInstance.value() > bestItem.attributes.get(attribute).value();
+        return attributeInstance.value() > bestItem.getAttributes().get(attribute).value();
     }
 
     private boolean bestArmorComparator(RavengardItem newItem, RavengardItem bestItem) {
         if (bestItem.isDummy())
             return true;
-        return newItem.getDefense() > bestItem.getDefense();
+        if (newItem instanceof Armor armorItem)
+            return armorItem.getDefense() > ((Armor) bestItem).getDefense();
+        return false;
     }
 
     private boolean bestWeaponComparator(RavengardItem newItem, RavengardItem bestItem) {
         if (bestItem.isDummy())
             return true;
-        return newItem.getDps() > bestItem.getDps();
+        if (newItem instanceof Weapon weaponItem)
+            return weaponItem.getDps() > ((Weapon) bestItem).getDps();
+        return false;
     }
 
 
@@ -117,7 +126,7 @@ public class BestStatHighlighter implements SlotHighlighter {
             this.category = category;
             this.type = type;
             this.itemComparator = itemComparator;
-            if(!defaultStack.isDummy() && validateTypeAndCategory(defaultStack) && defaultStack.isFor(Redgard.getSelectedClass())) {
+            if(!defaultStack.isDummy() && validateTypeAndCategory(defaultStack) && defaultStack.isFor(InventoryButtons.getSelectedDisplayClass())) {
                 this.bestItemId = defaultSlotId;
                 this.bestItem = defaultStack;
             }else {

@@ -2,6 +2,7 @@ package de.redstonia.ravengard.config;
 
 import com.google.gson.FieldNamingPolicy;
 import de.redstonia.ravengard.config.categories.GeneralCategory;
+import de.redstonia.ravengard.config.categories.HighlightsCategory;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
@@ -47,6 +48,7 @@ public class RedgardConfigManager {
         return YetAnotherConfigLib.create(HANDLER, (defaults, config, builder) -> builder
                 .title(Component.translatable("redgard.config.title"))
                 .category(GeneralCategory.create(defaults, config))
+                .category(HighlightsCategory.create(defaults, config))
                 .save(RedgardConfigManager::save)
         ).generateScreen(parent);
     }

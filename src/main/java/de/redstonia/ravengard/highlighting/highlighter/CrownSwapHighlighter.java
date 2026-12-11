@@ -14,23 +14,25 @@ public class CrownSwapHighlighter implements SlotHighlighter {
 
     @Override
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
+        if (!CONFIG.enableCrownValueHighlighter)
+            return;
         if(menu.isShopGUI())
             return;
         if(menu.isLockBoxGUI())
             return;
         var highlightedIds = getAlreadyHighlightedSlotIds(highlights);
         var containerSlots = menu.slots().stream()
-                .filter(slot -> !slot.isPlayerInv() && !slot.item().isDummy() && !highlightedIds.contains(slot.slotId()) && slot.item().crowns > 0)
-                .sorted(Comparator.comparingInt(slot -> ((RavengardSlot)(slot)).item().crowns).reversed()).toList();
+                .filter(slot -> !slot.isPlayerInv() && !slot.item().isDummy() && !highlightedIds.contains(slot.slotId()) && slot.item().getCrownValue() > 0)
+                .sorted(Comparator.comparingInt(slot -> ((RavengardSlot)(slot)).item().getCrownValue()).reversed()).toList();
         var playerSlots = menu.slots().stream()
-                .filter(slot -> slot.isPlayerInv() && (!slot.item().isDummy() || slot.item().mcStack.isEmpty()) && !highlightedIds.contains(slot.slotId()))
-                .sorted(Comparator.comparingInt(slot -> slot.item().crowns)).toList();
+                .filter(slot -> slot.isPlayerInv() && (!slot.item().isDummy() || slot.item().getItemStack().isEmpty()) && !highlightedIds.contains(slot.slotId()))
+                .sorted(Comparator.comparingInt(slot -> slot.item().getCrownValue())).toList();
 
         for(int i = 0; i < containerSlots.size() && i < playerSlots.size(); i++) {
             var containerSlot = containerSlots.get(i);
             var playerSlot = playerSlots.get(i);
 
-            if(containerSlot.item().crowns <= playerSlot.item().crowns)
+            if(containerSlot.item().getCrownValue() <= playerSlot.item().getCrownValue())
                 break;
 
             highlights.add(new SlotHighlight(containerSlot.slotId(), CONFIG.swapCrownsColor));

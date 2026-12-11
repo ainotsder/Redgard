@@ -9,9 +9,9 @@ public enum RavengardAttribute {
     ATTACK_SPEED('\ue233'),
     DEFENSE('\ue231'),
     ABILITY_COOLDOWN_REDUCTION('\ue22e'),
+    REMAINING_USAGES('\u231a'),
     STAMINA_REGEN('\ue234'),
-
-    RELOAD('\ue232'); //TODO: find out what is meant by relaod
+    QUIVER_SIZE('\ue232');
 
     public final char prefixSymbol;
 

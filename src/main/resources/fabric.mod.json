@@ -3,19 +3,21 @@
 	"id": "redgard",
 	"version": "${version}",
 	"name": "Redgard",
-	"description": "A quality of live mod for Hypixels Ravengard",
+	"description": "A quality of life mod for Hypixel's Ravengard.",
 	"authors": [
+		"Redstonia",
 		"Schnitzel747",
+		"Fuchs07"
+	],
+	"contributors": [
 		"kyloren223",
-		"Fuchs07",
-		"Blockbusternik",
-		"Redstonia Clan"
+		"Blockbusternik"
 	],
 	"contact": {
-		"sources": "https://github.com/#TODO",
+		"sources": "https://github.com/ainotsder/Redgard",
 		"discord": "#TODO"
 	},
-	"license": "ARR",
+	"license": "MIT",
 	"icon": "assets/redgard/icon.png",
 	"environment": "client",
 	"entrypoints": {
@@ -30,10 +32,10 @@
 		"redgard.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.2",
+		"fabricloader": ">=0.20.0",
+		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": "*",
-		"yet_another_config_lib_v3": ">=3.9.4"
+		"yet_another_config_lib_v3": ">=3.9.7"
 	}
 }
