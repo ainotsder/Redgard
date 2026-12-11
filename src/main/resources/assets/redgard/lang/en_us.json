@@ -1,18 +1,19 @@
 {
   "redgard.config.title": "Redgard",
   "redgard.config.general": "General",
-  "redgard.config.general.test": "Test Group",
-  "redgard.config.general.test.setting": "Test Setting",
-  "redgard.config.general.test.setting.description": "Test description",
-  "redgard.config.general.colorhighlight": "Inventory Highlight Colors",
-  "redgard.config.general.colorhighlight.bestheal": "Best Heal Color",
-  "redgard.config.general.colorhighlight.heal": "Other Heal Color",
-  "redgard.config.general.colorhighlight.beststats": "Best Stats Color",
-  "redgard.config.general.colorhighlight.swapcrowns": "Crown Maxing Swap Color",
-  "redgard.config.general.colorhighlight.zerocrowns": "Zero Crown Color",
-  "redgard.config.general.inventorybuttons.buttons": "Inventory buttons",
-  "redgard.config.general.inventorybuttons.layout": "Inventory button layout",
+  "redgard.config.general.inventorybuttons": "Inventory Buttons",
+  "redgard.config.general.inventorybuttons.enabled": "Enabled",
+  "redgard.config.general.inventorybuttons.layout": "Inventory Button Layout",
   "redgard.config.general.inventorybuttons.horizontal": "Horizontal",
   "redgard.config.general.inventorybuttons.vertical": "Vertical",
-  "redgard.config.general.items.display_dps_tooltip": "Display Dps in Tooltip"
+  "redgard.config.general.item_tooltips": "Item Tooltips",
+  "redgard.config.general.item_tooltips.display_dps_tooltip": "Display Dps in Tooltip",
+
+  "redgard.config.highlights": "Inventory Highlights",
+  "redgard.config.highlights.colorhighlight": "Inventory Highlight Colors",
+  "redgard.config.highlights.colorhighlight.bestheal": "Best Heal Color",
+  "redgard.config.highlights.colorhighlight.heal": "Other Heal Color",
+  "redgard.config.highlights.colorhighlight.beststats": "Best Stats Color",
+  "redgard.config.highlights.colorhighlight.swapcrowns": "Crown Maxing Swap Color",
+  "redgard.config.highlights.colorhighlight.zerocrowns": "Zero Crown Color"
 }

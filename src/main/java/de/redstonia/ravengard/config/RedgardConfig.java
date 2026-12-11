@@ -5,9 +5,18 @@ import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import java.awt.Color;
 
 public class RedgardConfig {
+    @SerialEntry
+    public boolean enableInventoryButtons = true;
+
+    @SerialEntry
+    public boolean layoutInventoryButtonsHorizontally = true;
+
+    @SerialEntry
+    public boolean displayDpsInItemTooltip = true;
 
     @SerialEntry
     public Color healColor = new Color(0xFF, 0x00, 0x00);
+
     @SerialEntry
     public Color bestHealColor = new Color(0x88, 0x00, 0x00);
 
@@ -19,13 +28,4 @@ public class RedgardConfig {
 
     @SerialEntry
     public Color bestStatHighlightColor = new Color(0x00, 0x00, 0xFF);
-
-    @SerialEntry
-    public boolean enableInventoryButtons = true;
-
-    @SerialEntry
-    public boolean layoutInventoryButtonsHorizontally = true;
-
-    @SerialEntry
-    public boolean displayDpsInItemTooltip = true;
 }
