@@ -24,6 +24,8 @@ public class BestStatHighlighter implements SlotHighlighter {
 
     @Override
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
+        if (!CONFIG.enableBestStatHighlighter)
+            return;
         final var selectedClass = InventoryButtons.getSelectedDisplayClass();
         var bestItems = getBestItemHandlers(menu);
 

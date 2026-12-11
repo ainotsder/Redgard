@@ -16,6 +16,8 @@ public class HealingHighlighter implements SlotHighlighter {
 
     @Override
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
+        if (!CONFIG.enableConsumablesHighlighter)
+            return;
         var healingSlots = getHealingSlots(menu);
         if(healingSlots.isEmpty())
             return;

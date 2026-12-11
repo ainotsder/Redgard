@@ -10,10 +10,13 @@
   "redgard.config.general.item_tooltips.display_dps_tooltip": "Display Dps in Tooltip",
 
   "redgard.config.highlights": "Inventory Highlights",
-  "redgard.config.highlights.colorhighlight": "Inventory Highlight Colors",
-  "redgard.config.highlights.colorhighlight.bestheal": "Best Heal Color",
-  "redgard.config.highlights.colorhighlight.heal": "Other Heal Color",
-  "redgard.config.highlights.colorhighlight.beststats": "Best Stats Color",
-  "redgard.config.highlights.colorhighlight.swapcrowns": "Crown Maxing Swap Color",
-  "redgard.config.highlights.colorhighlight.zerocrowns": "Zero Crown Color"
+  "redgard.config.highlights.enabled": "Enabled",
+  "redgard.config.highlights.item_upgrades": "Item Upgrades",
+  "redgard.config.highlights.item_upgrades.best_stats": "Best Stats Color",
+  "redgard.config.highlights.crown_value": "Crowns",
+  "redgard.config.highlights.crown_value.swap_items": "Crown Maxing Swap Color",
+  "redgard.config.highlights.crown_value.zero_crowns": "Zero Crown Color",
+  "redgard.config.highlights.consumables": "Consumables",
+  "redgard.config.highlights.consumables.best_healing": "Best Healing Color",
+  "redgard.config.highlights.consumables.other_healing": "Other Healing Color"
 }

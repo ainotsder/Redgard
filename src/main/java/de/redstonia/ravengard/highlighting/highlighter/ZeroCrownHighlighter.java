@@ -11,6 +11,8 @@ import static de.redstonia.ravengard.Redgard.CONFIG;
 public class ZeroCrownHighlighter implements SlotHighlighter {
     @Override
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
+        if (!CONFIG.enableCrownValueHighlighter)
+            return;
         var highlightedIds = getAlreadyHighlightedSlotIds(highlights);
         var zeroCrownSlots = menu.slots().stream()
                 .filter(slot ->
