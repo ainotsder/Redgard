@@ -23,7 +23,6 @@ import de.redstonia.ravengard.commands.DevTestCommands;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandBuildContext;
 
@@ -45,13 +44,8 @@ public class Redgard implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         LOGGER.debug("Starting Redgard");
-        CustomKeys.init();
         SlotHighlighterManager.init();
         DpsTooltip.init();
-
-        ClientTickEvents.END_LEVEL_TICK.register(_ -> {
-            CustomKeys.tick();
-        });
         ClientCommandRegistrationCallback.EVENT.register(this::registerCommands);
         LOGGER.info("Redgard initialized!");
     }
