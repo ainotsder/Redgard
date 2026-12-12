@@ -15,7 +15,8 @@
 	],
 	"contact": {
 		"sources": "https://github.com/ainotsder/Redgard",
-		"discord": "#TODO"
+		"issues": "https://github.com/ainotsder/Redgard/issues",
+		"homepage": "https://modrinth.com/project/redgard"
 	},
 	"license": "MIT",
 	"icon": "assets/redgard/icon.png",
