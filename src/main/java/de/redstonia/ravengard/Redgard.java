@@ -9,6 +9,7 @@ import de.redstonia.ravengard.item.tag.RavengardClass;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.scores.PlayerTeam;
@@ -22,7 +23,6 @@ import de.redstonia.ravengard.commands.DevTestCommands;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandBuildContext;
 
@@ -30,8 +30,8 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 public class Redgard implements ClientModInitializer {
-
-    public static final Logger LOGGER = LoggerFactory.getLogger("redgard");
+    public static final String MOD_ID = "redgard";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     public static final Minecraft CLIENT = Minecraft.getInstance();
     public static final RedgardConfig CONFIG = RedgardConfigManager.initInstance();
     public static final Supplier<MutableComponent> REDGARD_CHAT_MESSAGE_PREFIX = () -> Component.empty()
@@ -43,16 +43,11 @@ public class Redgard implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Starting");
-        CustomKeys.init();
+        LOGGER.debug("Starting Redgard");
         SlotHighlighterManager.init();
         DpsTooltip.init();
-
-        ClientTickEvents.END_LEVEL_TICK.register(_ -> {
-            CustomKeys.tick();
-        });
         ClientCommandRegistrationCallback.EVENT.register(this::registerCommands);
-        LOGGER.info("Started");
+        LOGGER.info("Redgard initialized!");
     }
 
     private void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
@@ -99,4 +94,7 @@ public class Redgard implements ClientModInitializer {
         return component;
     }
 
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
 }
