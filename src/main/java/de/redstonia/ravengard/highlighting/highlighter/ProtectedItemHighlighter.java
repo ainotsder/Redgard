@@ -16,7 +16,7 @@ public class ProtectedItemHighlighter implements SlotHighlighter {
             return;
         var protectedSlots = menu.slots().stream()
                 .filter(slot ->
-                        slot.isPlayerInv() && ItemProtection.isItemProtected(slot.item()) && !slot.item().isDummy())
+                        ItemProtection.isItemProtected(slot.item()) && !slot.item().isDummy())
                 .toList();
         for(var slot : protectedSlots)
             highlights.add(new SlotHighlight(slot.slotId(), CONFIG.protectedItemColor));
