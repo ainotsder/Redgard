@@ -46,6 +46,7 @@ public class Redgard implements ClientModInitializer {
         LOGGER.debug("Starting Redgard");
         SlotHighlighterManager.init();
         DpsTooltip.init();
+        CustomKeys.init();
         ClientCommandRegistrationCallback.EVENT.register(this::registerCommands);
         LOGGER.info("Redgard initialized!");
     }
@@ -92,6 +93,15 @@ public class Redgard implements ClientModInitializer {
             ));
         }
         return component;
+    }
+
+    public static void sendClientMessage(String message) {
+        sendClientMessage(Component.translatable(message));
+    }
+
+    public static void sendClientMessage(Component message) {
+        if (CLIENT.player != null)
+            CLIENT.player.sendSystemMessage(REDGARD_CHAT_MESSAGE_PREFIX.get().append(message));
     }
 
     public static Identifier id(String path) {

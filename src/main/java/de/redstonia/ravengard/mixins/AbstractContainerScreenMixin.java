@@ -3,14 +3,18 @@ package de.redstonia.ravengard.mixins;
 import java.awt.Color;
 import java.util.List;
 
+import de.redstonia.ravengard.CustomKeys;
 import de.redstonia.ravengard.commands.DevTestCommands;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
 import de.redstonia.ravengard.inventory.InventoryButtons;
+import de.redstonia.ravengard.inventory.ItemProtection;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -23,6 +27,7 @@ import de.redstonia.ravengard.Redgard;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import static de.redstonia.ravengard.Redgard.CLIENT;
 import static de.redstonia.ravengard.Redgard.CONFIG;
@@ -35,6 +40,9 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     @Final
     @Shadow
     protected T menu;
+
+    @Shadow
+    protected Slot hoveredSlot;
 
     @Shadow
     protected int leftPos;
@@ -96,5 +104,18 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
         layout.setPosition(left, top);
         layout.arrangeElements();
         layout.visitWidgets(this::addRenderableWidget);
+    }
+
+    @Inject(
+            method = "keyPressed",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    private void redgard$onKeyPress(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
+        if (CustomKeys.ITEM_PROTECTION_KEY.matches(event)) {
+            ItemProtection.toggleItemProtection(hoveredSlot.getItem());
+            cir.setReturnValue(true);
+            cir.cancel();
+        }
     }
 }

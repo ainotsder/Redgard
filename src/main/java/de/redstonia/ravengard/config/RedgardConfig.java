@@ -3,6 +3,9 @@ package de.redstonia.ravengard.config;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 
 import java.awt.Color;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 
 public class RedgardConfig {
     @SerialEntry
@@ -37,4 +40,7 @@ public class RedgardConfig {
 
     @SerialEntry
     public Color healColor = new Color(0xFF, 0x00, 0x00);
+
+    @SerialEntry
+    public Set<UUID> protectedItemUUIDs = new HashSet<>();
 }

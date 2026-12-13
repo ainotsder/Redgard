@@ -2,6 +2,13 @@
   "redgard.features.dps": "Damage per Second",
   "redgard.features.you_play_this_class": "\nYou play this class!",
 
+  "redgard.features.item_protectiom.added": "%1$s is now protected!",
+  "redgard.features.item_protectiom.removed": "%1$s is no longer protected!",
+  "redgard.features.item_protectiom.no_uuid": "%1$s can't be protected because it doesn't have a UUID.",
+
+  "key.category.redgard.redgard_keys": "Redgard",
+  "key.redgard.item_protection_key": "Toggle Item Protection",
+
   "redgard.config.title": "Redgard",
   "redgard.config.general": "General",
   "redgard.config.general.inventorybuttons": "Inventory Buttons",
