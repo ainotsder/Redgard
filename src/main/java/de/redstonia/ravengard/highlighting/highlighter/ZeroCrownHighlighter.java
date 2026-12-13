@@ -3,6 +3,8 @@ package de.redstonia.ravengard.highlighting.highlighter;
 import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlight;
 import de.redstonia.ravengard.highlighting.SlotHighlighter;
+import de.redstonia.ravengard.inventory.ItemProtection;
+import de.redstonia.ravengard.item.tag.ItemCategory;
 
 import java.util.List;
 
@@ -16,7 +18,7 @@ public class ZeroCrownHighlighter implements SlotHighlighter {
         var highlightedIds = getAlreadyHighlightedSlotIds(highlights);
         var zeroCrownSlots = menu.slots().stream()
                 .filter(slot ->
-                        slot.isPlayerInv() && !slot.item().isDummy() && !highlightedIds.contains(slot.slotId()) && slot.item().getCrownValue() <= 0)
+                        slot.isPlayerInv() && !ItemProtection.isItemProtected(slot.item()) && !slot.item().isDummy() && !slot.item().isOf(ItemCategory.CONSUMABLES) && !highlightedIds.contains(slot.slotId()) && slot.item().getCrownValue() <= 0)
                 .toList();
         for(var slot : zeroCrownSlots)
             highlights.add(new SlotHighlight(slot.slotId(), CONFIG.zeroCrownsColor));
