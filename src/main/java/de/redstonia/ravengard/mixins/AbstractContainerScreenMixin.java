@@ -5,6 +5,7 @@ import java.util.List;
 
 import de.redstonia.ravengard.CustomKeys;
 import de.redstonia.ravengard.commands.DevTestCommands;
+import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
 import de.redstonia.ravengard.inventory.InventoryButtons;
 import de.redstonia.ravengard.inventory.ItemProtection;
@@ -14,6 +15,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -60,6 +62,9 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 
     @Unique
     private final int BUTTON_SIZE = 20;
+
+    @Unique
+    private final int OUTSIDE_INVENTORY_SCREEN_SLOT_ID = -999;
 
     @Unique
     private void redgard$renderSlotNumbers(final GuiGraphicsExtractor graphics) {
@@ -114,10 +119,26 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     private void redgard$onKeyPress(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
         if (!Redgard.isInsideRavengard())
             return;
-        if (CustomKeys.ITEM_PROTECTION_KEY.matches(event)) {
+        if (CustomKeys.ITEM_PROTECTION_KEY.matches(event) && hoveredSlot != null) {
             ItemProtection.toggleItemProtection(hoveredSlot.getItem());
             cir.setReturnValue(true);
             cir.cancel();
         }
+    }
+
+    @Inject(
+            method = "slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    private void redgard$preventDropProtectedItem(Slot slot, int slotId, int buttonNum, ContainerInput containerInput, CallbackInfo ci) {
+        if (!Redgard.isInsideRavengard())
+            return;
+        if (ItemProtection.isItemProtected(menu.getCarried()) && slotId == OUTSIDE_INVENTORY_SCREEN_SLOT_ID && containerInput != ContainerInput.QUICK_CRAFT)
+            ci.cancel(); // Not sure if the Quick Craft check is necessary, dragging protected items felt buggy without it
+        if (slot == null)
+            return;
+        if (ItemProtection.isItemProtected(slot.getItem()) && (containerInput == ContainerInput.THROW || new RavengardContainerMenu(menu, super.getTitle()).isShopGUI()))
+            ci.cancel();
     }
 }
