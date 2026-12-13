@@ -42,5 +42,8 @@ public class RedgardConfig {
     public Color healColor = new Color(0xFF, 0x00, 0x00);
 
     @SerialEntry
+    public Color protectedItemColor = new Color(0xFF, 0xAA, 0x00);
+
+    @SerialEntry
     public Set<UUID> protectedItemUUIDs = new HashSet<>();
 }
