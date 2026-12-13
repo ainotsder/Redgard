@@ -112,6 +112,8 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
             cancellable = true
     )
     private void redgard$onKeyPress(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
+        if (!Redgard.isInsideRavengard())
+            return;
         if (CustomKeys.ITEM_PROTECTION_KEY.matches(event)) {
             ItemProtection.toggleItemProtection(hoveredSlot.getItem());
             cir.setReturnValue(true);

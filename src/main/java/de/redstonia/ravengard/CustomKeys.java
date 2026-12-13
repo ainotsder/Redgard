@@ -24,6 +24,8 @@ public final class CustomKeys {
     }
 
     public static void tick() {
+        if (!Redgard.isInsideRavengard())
+            return;
         if (ITEM_PROTECTION_KEY.consumeClick())
             if (CLIENT.player != null && CLIENT.gui.screen() == null)
                 ItemProtection.toggleItemProtection(CLIENT.player.getActiveItem());
