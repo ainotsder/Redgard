@@ -142,7 +142,7 @@ public class RavengardItemImpl implements RavengardItem {
         Map<RavengardAttribute, RavengardAttributeInstance> attributes = new HashMap<>();
         for (Component loreLine : lore) {
             RavengardAttributeInstance parsed = RavengardAttributeInstance.parseFromItemLoreLine(loreLine.getString());
-            if (parsed == null)
+            if (parsed == null || attributes.containsKey(parsed.type())) //TODO Quick fix for duplicate attributes, find a way to handle additive and multiplicative attributes separately properly!
                 continue;
             attributes.put(parsed.type(), parsed);
         }
