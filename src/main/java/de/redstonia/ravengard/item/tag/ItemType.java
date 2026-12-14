@@ -11,7 +11,7 @@ public enum ItemType {
 	CRAFTING(ItemCategory.MATERIALS, '\uf253'),
 	TRINKET(ItemCategory.MATERIALS, '\ue21b'),
 	
-	HELMET(ItemCategory.ARMOR, '\ue20f'),
+	HELMET(ItemCategory.COSMETIC, '\ue20f'),
 	CHESTPLATE(ItemCategory.ARMOR, '\ue202'),
 	LEGGINGS(ItemCategory.ARMOR, '\ue212'),
 	BOOTS(ItemCategory.ARMOR, '\ue209'),
