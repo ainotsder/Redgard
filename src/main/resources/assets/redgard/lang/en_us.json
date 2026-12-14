@@ -18,6 +18,8 @@
   "redgard.config.general.inventorybuttons.vertical": "Vertical",
   "redgard.config.general.item_tooltips": "Item Tooltips",
   "redgard.config.general.item_tooltips.display_dps_tooltip": "Display Dps in Tooltip",
+  "redgard.config.general.item_protection": "Item Protection",
+  "redgard.config.highlights.item_protection.color": "Highlight Color",
 
   "redgard.config.highlights": "Inventory Highlights",
   "redgard.config.highlights.enabled": "Enabled",
