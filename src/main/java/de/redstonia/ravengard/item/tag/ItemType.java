@@ -7,8 +7,6 @@ public enum ItemType {
 	CONSUMABLE(ItemCategory.CONSUMABLES, '\ue205'),
 
 	MISC(ItemCategory.MISC, '\ue224'),
-	SCEPTRE(ItemCategory.MISC, '\uf235'),
-	SPELLBOOK(ItemCategory.MISC, '\uf236'),
 
 	CRAFTING(ItemCategory.MATERIALS, '\uf253'),
 	TRINKET(ItemCategory.MATERIALS, '\ue21b'),
@@ -36,6 +34,8 @@ public enum ItemType {
 	MACE(ItemCategory.WEAPONS, '\ue213'),
 	MAGIC_SWORD(ItemCategory.WEAPONS, '\uf233'),
 	ORB(ItemCategory.WEAPONS, '\uf234'),
+	SCEPTRE(ItemCategory.WEAPONS, '\uf235'),
+	SPELLBOOK(ItemCategory.WEAPONS, '\uf236'),
 	STAFF(ItemCategory.WEAPONS, '\uf237'),
 	SWORD(ItemCategory.WEAPONS, '\ue21a');
 	

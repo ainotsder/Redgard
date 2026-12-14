@@ -16,6 +16,7 @@ public class SlotHighlighterManager {
         highlighters.add(new HealingHighlighter());
 
         highlighters.add(new BestStatHighlighter());
+        highlighters.add(new ProtectedItemHighlighter());
 
         highlighters.add(new CrownSwapHighlighter());
         highlighters.add(new ZeroCrownHighlighter());

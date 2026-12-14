@@ -10,7 +10,7 @@ public enum RavengardClass {
 	ASSASSIN('\uE200', '\uE225'),
 	HUNTER('\uE221', '\uE227'),
 	KNIGHT('\uE210', '\uE226'),
-	SHAMAN('\0'/*unknown*/, '\uE22A'),
+	SHAMAN('\uF27A', '\uE22A'),
 	SORCERER('\uF23D', '\uE229'),
 	WARRIOR('\uE21E', '\uE228'),
 	NONE('\0', '\0');

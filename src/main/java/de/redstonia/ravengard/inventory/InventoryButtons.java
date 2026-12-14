@@ -20,7 +20,7 @@ public class InventoryButtons {
     public static List<Button> createInventoryButtons(int buttonSize) {
         List<Button> buttons = new ArrayList<>();
         for (RavengardClass clazz : RavengardClass.values()) {
-            if (clazz == RavengardClass.NONE || clazz == RavengardClass.SHAMAN) continue; // Shaman is not added yet, therefore skipped for now
+            if (clazz == RavengardClass.NONE) continue;
             Button button = Button.builder(
                     Component.literal(
                             String.valueOf(clazz.playerPrefix)).withStyle(
