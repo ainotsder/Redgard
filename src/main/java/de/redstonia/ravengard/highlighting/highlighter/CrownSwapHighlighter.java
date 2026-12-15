@@ -21,6 +21,8 @@ public class CrownSwapHighlighter implements SlotHighlighter {
             return;
         if(menu.isLockBoxGUI())
             return;
+        if(menu.isProfileViewGUI())
+            return;
         var highlightedIds = getAlreadyHighlightedSlotIds(highlights);
         var containerSlots = menu.slots().stream()
                 .filter(slot -> !slot.isPlayerInv() && !slot.item().isDummy() && !highlightedIds.contains(slot.slotId()) && slot.item().getCrownValue() > 0)
