@@ -4,6 +4,7 @@ public enum ItemCategory {
 	ACCESSORIES,
 	ARMOR,
 	CONSUMABLES,
+	COSMETIC,
 	MATERIALS,
 	MISC,
 	WEAPONS

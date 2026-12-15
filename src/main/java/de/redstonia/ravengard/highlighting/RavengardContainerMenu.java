@@ -21,6 +21,7 @@ public class RavengardContainerMenu {
 
     private boolean isShopGUI = false;
     private boolean isLockBoxGUI = false;
+    private boolean isProfileViewGUI = false;
 
     private int mainWeaponSlotId = -1;
 
@@ -35,7 +36,7 @@ public class RavengardContainerMenu {
     private int bootsSlotId = -1;
     private int shieldSlotId = -1;
 
-    public RavengardContainerMenu(@NotNull AbstractContainerMenu underlyingMenu, @NotNull Component titlc) {
+    public RavengardContainerMenu(@NotNull AbstractContainerMenu underlyingMenu, @NotNull Component title) {
         assert CLIENT.player != null;
         this.playerInv = CLIENT.player.getInventory();
         this.underlyingMenu = underlyingMenu;
@@ -48,7 +49,8 @@ public class RavengardContainerMenu {
             slots[i] = new RavengardSlot(this, i, items[i]);
             i++;
         }
-        this.isLockBoxGUI = titlc.getString().endsWith("Lock Box");
+        this.isLockBoxGUI = title.getString().endsWith("Lock Box");
+        this.isProfileViewGUI = title.getString().endsWith("Inspect");
     }
 
     private void handleSpecializedSlots(Slot slot) {
@@ -204,5 +206,9 @@ public class RavengardContainerMenu {
 
     public boolean isLockBoxGUI() {
         return this.isLockBoxGUI;
+    }
+
+    public boolean isProfileViewGUI() {
+        return this.isProfileViewGUI;
     }
 }

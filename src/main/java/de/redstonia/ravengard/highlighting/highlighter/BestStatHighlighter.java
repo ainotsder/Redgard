@@ -4,12 +4,10 @@ import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlight;
 import de.redstonia.ravengard.highlighting.SlotHighlighter;
 import de.redstonia.ravengard.inventory.InventoryButtons;
-import de.redstonia.ravengard.item.type.Armor;
-import de.redstonia.ravengard.item.type.RavengardItem;
+import de.redstonia.ravengard.item.type.*;
 import de.redstonia.ravengard.item.attribute.RavengardAttribute;
 import de.redstonia.ravengard.item.tag.ItemCategory;
 import de.redstonia.ravengard.item.tag.ItemType;
-import de.redstonia.ravengard.item.type.Weapon;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -49,9 +47,10 @@ public class BestStatHighlighter implements SlotHighlighter {
     private List<BestItemHandler> getBestItemHandlers(RavengardContainerMenu menu) {
         List<BestItemHandler> bestItemHandlers = new ArrayList<>(9);
 
-        bestItemHandlers.add(new BestItemHandler(ItemCategory.WEAPONS, null, this::bestWeaponComparator, menu.getMainWeaponSlotId(), menu.getMainWeaponItem()));
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.WEAPONS, null, this::bestMeleeWeaponComparator, menu.getMainWeaponSlotId(), menu.getMainWeaponItem()));
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.WEAPONS, null, this::bestRangedWeaponComparator, menu.getMainWeaponSlotId(), menu.getMainWeaponItem()));
 
-        bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.HELMET, this::bestArmorComparator, menu.getHelmetSlotId(), menu.getHelmetItem()));
+        //bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.HELMET, this::bestArmorComparator, menu.getHelmetSlotId(), menu.getHelmetItem()));
         bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.CHESTPLATE, this::bestArmorComparator, menu.getChestplateSlotId(), menu.getChestplateItem()));
         bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.LEGGINGS, this::bestArmorComparator, menu.getLeggingsSlotId(), menu.getLeggingsItem()));
         bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.BOOTS, this::bestArmorComparator, menu.getBootsSlotId(), menu.getBootsItem()));
@@ -96,6 +95,18 @@ public class BestStatHighlighter implements SlotHighlighter {
             return true;
         if (newItem instanceof Armor armorItem)
             return armorItem.getDefense() > ((Armor) bestItem).getDefense();
+        return false;
+    }
+
+    private boolean bestMeleeWeaponComparator(RavengardItem newItem, RavengardItem bestItem) {
+        if (newItem instanceof MeleeWeapon)
+            return bestWeaponComparator(newItem, bestItem);
+        return false;
+    }
+
+    private boolean bestRangedWeaponComparator(RavengardItem newItem, RavengardItem bestItem) {
+        if (newItem instanceof RangedWeapon)
+            return bestWeaponComparator(newItem, bestItem);
         return false;
     }
 
