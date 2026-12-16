@@ -1,6 +1,7 @@
 package de.redstonia.ravengard.highlighting;
 
 import de.redstonia.ravengard.item.type.RavengardItem;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -22,8 +23,6 @@ public class RavengardContainerMenu {
     private boolean isShopGUI = false;
     private boolean isLockBoxGUI = false;
     private boolean isProfileViewGUI = false;
-
-    private int mainWeaponSlotId = -1;
 
     private int necklaceSlotId = -1;
     private int earringSlotId = -1;
@@ -63,10 +62,6 @@ public class RavengardContainerMenu {
         }
         final var slotId = slot.index;
         switch (slot.getContainerSlot()) {
-            case 0: //Might add a config specifically for this slot bc main weapons slot might differ between people
-                mainWeaponSlotId = slotId;
-                break;
-
             case 9:
                 necklaceSlotId = slotId;
                 break;
@@ -122,14 +117,6 @@ public class RavengardContainerMenu {
 
     public boolean isShopGUI() {
         return this.isShopGUI;
-    }
-
-    public int getMainWeaponSlotId() {
-        return mainWeaponSlotId;
-    }
-
-    public RavengardItem getMainWeaponItem() {
-        return this.getItem(this.getMainWeaponSlotId());
     }
 
     public int getNecklaceSlotId() {
@@ -210,5 +197,9 @@ public class RavengardContainerMenu {
 
     public boolean isProfileViewGUI() {
         return this.isProfileViewGUI;
+    }
+
+    public static boolean isPlayerInventory() {
+        return CLIENT.gui.screen() instanceof InventoryScreen;
     }
 }

@@ -47,8 +47,8 @@ public class BestStatHighlighter implements SlotHighlighter {
     private List<BestItemHandler> getBestItemHandlers(RavengardContainerMenu menu) {
         List<BestItemHandler> bestItemHandlers = new ArrayList<>(9);
 
-        bestItemHandlers.add(new BestItemHandler(ItemCategory.WEAPONS, null, this::bestMeleeWeaponComparator, menu.getMainWeaponSlotId(), menu.getMainWeaponItem()));
-        bestItemHandlers.add(new BestItemHandler(ItemCategory.WEAPONS, null, this::bestRangedWeaponComparator, menu.getMainWeaponSlotId(), menu.getMainWeaponItem()));
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.WEAPONS, null, this::bestMeleeWeaponComparator, -1, RavengardItem.getOfOrDummy(ItemStack.EMPTY)));
+        bestItemHandlers.add(new BestItemHandler(ItemCategory.WEAPONS, null, this::bestRangedWeaponComparator, -1, RavengardItem.getOfOrDummy(ItemStack.EMPTY)));
 
         //bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.HELMET, this::bestArmorComparator, menu.getHelmetSlotId(), menu.getHelmetItem()));
         bestItemHandlers.add(new BestItemHandler(ItemCategory.ARMOR, ItemType.CHESTPLATE, this::bestArmorComparator, menu.getChestplateSlotId(), menu.getChestplateItem()));
