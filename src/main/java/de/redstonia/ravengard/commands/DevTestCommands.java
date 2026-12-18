@@ -10,6 +10,7 @@ import de.redstonia.ravengard.Redgard;
 import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
 import de.redstonia.ravengard.item.tag.RavengardClass;
 import de.redstonia.ravengard.item.type.RavengardItem;
+import de.redstonia.ravengard.team.Players;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
@@ -42,6 +43,10 @@ public class DevTestCommands {
                 .executes(DevTestCommands::printInventory);
         var parseHandItem = ClientCommands.literal("parseHandItem")
                 .executes(DevTestCommands::parseHandItem);
+        var listTeamPlayers = ClientCommands.literal("listTeamPlayers")
+                .executes(DevTestCommands::listTeamPlayers);
+        var listNearbyPlayers = ClientCommands.literal("listNearbyPlayers")
+                .executes(DevTestCommands::listNearbyPlayers);
 
         debugCategory.then(devtestCommand);
         debugCategory.then(forceIsOnRavengardCommand);
@@ -49,6 +54,8 @@ public class DevTestCommands {
         debugCategory.then(toggleSlotIdRenderingCommand);
         debugCategory.then(printInventory);
         debugCategory.then(parseHandItem);
+        debugCategory.then(listTeamPlayers);
+        debugCategory.then(listNearbyPlayers);
 
         headCategory.then(debugCategory);
 
@@ -112,6 +119,16 @@ public class DevTestCommands {
     private static int parseHandItem(CommandContext<FabricClientCommandSource> context) {
         ItemStack item = context.getSource().getPlayer().getActiveItem();
         context.getSource().sendFeedback(Component.literal(RavengardItem.getOfOrDummy(item).toString()));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int listTeamPlayers(CommandContext<FabricClientCommandSource> context) {
+        context.getSource().sendFeedback(Component.literal(Players.getTeamPlayers().toString()));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int listNearbyPlayers(CommandContext<FabricClientCommandSource> context) {
+        context.getSource().sendFeedback(Component.literal(Players.getNearbyPlayers().toString()));
         return Command.SINGLE_SUCCESS;
     }
 }
