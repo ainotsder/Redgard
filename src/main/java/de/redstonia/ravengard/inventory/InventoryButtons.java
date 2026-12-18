@@ -3,6 +3,7 @@ package de.redstonia.ravengard.inventory;
 import de.redstonia.ravengard.Redgard;
 import de.redstonia.ravengard.item.tag.RavengardClass;
 import de.redstonia.ravengard.team.Players;
+import de.redstonia.ravengard.team.RavengardPlayer;
 import net.fabricmc.loader.impl.util.StringUtil;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -11,6 +12,7 @@ import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 public class InventoryButtons {
     private static RavengardClass selectedDisplayClass = Redgard.getSelectedClass();
@@ -42,15 +44,10 @@ public class InventoryButtons {
                 .withColor(TextColor.GRAY);
         if (!Redgard.isInDungeon())
             return hintComponent;
-        for (var player : Players.getTeamPlayers()) {
-            hintComponent.append(Component.translatable(player.getSelectedClass() == clazz ? "redgard.features.they_play_this_class" : "",
-                            Component.literal(player.getName()).withColor(TextColor.AQUA))
-                    .withColor(TextColor.GRAY));
-        }
-        for (var player : Players.getNearbyPlayers()) {
-            hintComponent.append(Component.translatable(player.getSelectedClass() == clazz ? "redgard.features.they_play_this_class" : "",
-                            Component.literal(player.getName()).withColor(TextColor.RED))
-                    .withColor(TextColor.GRAY));
+        for (var player : Players.getTeamAndNearbyPlayers()) {
+            hintComponent.append(Component.translatable(
+                    player.getSelectedClass() == clazz ? "redgard.features.they_play_this_class" : "", player.getNameComponent()
+            ).withColor(TextColor.GRAY));
         }
         return hintComponent;
     }

@@ -4,6 +4,7 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import static de.redstonia.ravengard.Redgard.CLIENT;
 
@@ -19,14 +20,18 @@ public class Players {
     public static List<RavengardPlayer> getNearbyPlayers() {
         return getPlayers().stream()
                 .filter(player -> player.position().distanceTo(CLIENT.player.position()) < NEARBY_PLAYERS_MAX_DISTANCE && !player.isCurrentlyGlowing())
-                .map(RavengardPlayer::new)
+                .map(player -> new RavengardPlayer(player, false))
                 .toList();
     }
 
     public static List<RavengardPlayer> getTeamPlayers() {
         return getPlayers().stream()
                 .filter(LivingEntity::isCurrentlyGlowing)
-                .map(RavengardPlayer::new)
+                .map(player -> new RavengardPlayer(player, true))
                 .toList();
+    }
+
+    public static List<RavengardPlayer> getTeamAndNearbyPlayers() {
+        return Stream.concat(Players.getTeamPlayers().stream(), Players.getNearbyPlayers().stream()).toList();
     }
 }
