@@ -23,6 +23,8 @@ public class RavengardContainerMenu {
     private boolean isShopGUI = false;
     private boolean isLockBoxGUI = false;
     private boolean isProfileViewGUI = false;
+    private boolean isCraftingGUI = false;
+    private boolean isSalvagingGUI = false;
 
     private int necklaceSlotId = -1;
     private int earringSlotId = -1;
@@ -50,6 +52,8 @@ public class RavengardContainerMenu {
         }
         this.isLockBoxGUI = title.getString().endsWith("Lock Box");
         this.isProfileViewGUI = title.getString().endsWith("Inspect");
+        this.isCraftingGUI = title.getString().endsWith("Crafting");;
+        this.isSalvagingGUI = title.getString().endsWith("Salvaging");;
     }
 
     private void handleSpecializedSlots(Slot slot) {
@@ -113,10 +117,6 @@ public class RavengardContainerMenu {
 
     public int size() {
         return items.length;
-    }
-
-    public boolean isShopGUI() {
-        return this.isShopGUI;
     }
 
     public int getNecklaceSlotId() {
@@ -191,12 +191,28 @@ public class RavengardContainerMenu {
         return this.getShieldSlotId() != -1 ? this.getItem(this.getShieldSlotId()) : RavengardItem.getOfOrDummy(playerInv.getItem(40));
     }
 
+    public boolean isShopGUI() {
+        return this.isShopGUI;
+    }
+
     public boolean isLockBoxGUI() {
         return this.isLockBoxGUI;
     }
 
     public boolean isProfileViewGUI() {
         return this.isProfileViewGUI;
+    }
+
+    public boolean isCraftingGUI() {
+        return this.isCraftingGUI;
+    }
+
+    public boolean isSalvagingGUI() {
+        return this.isSalvagingGUI;
+    }
+
+    public boolean isCustomGUI() {
+        return isShopGUI() || isLockBoxGUI() || isProfileViewGUI() || isCraftingGUI() || isSalvagingGUI();
     }
 
     public static boolean isPlayerInventory() {

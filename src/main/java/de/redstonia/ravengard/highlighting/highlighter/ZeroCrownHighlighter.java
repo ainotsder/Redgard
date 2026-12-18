@@ -29,7 +29,7 @@ public class ZeroCrownHighlighter implements SlotHighlighter {
                 .filter(slot ->
                         slot.isPlayerInv() && !ItemProtection.isItemProtected(slot.item()) && !slot.item().isDummy() && !slot.item().isOf(ItemCategory.CONSUMABLES) && !highlightedIds.contains(slot.slotId()) && slot.item().getCrownValue() > 0)
                 .min(Comparator.comparingInt(slot -> slot.item().getCrownValue()));
-        if (leastValuableSlot.isPresent() && !menu.isShopGUI() && !menu.isLockBoxGUI() && !menu.isProfileViewGUI())
+        if (leastValuableSlot.isPresent() && !menu.isCustomGUI())
             highlights.add(new SlotHighlight(leastValuableSlot.get().slotId(), CONFIG.zeroCrownsColor));
     }
 }

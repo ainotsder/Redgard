@@ -38,6 +38,8 @@ public interface RavengardItem {
 
     boolean isDummy();
 
+    boolean isBlueprint();
+
     boolean isFor(RavengardClass clazz);
 
     boolean isOf(ItemCategory category);

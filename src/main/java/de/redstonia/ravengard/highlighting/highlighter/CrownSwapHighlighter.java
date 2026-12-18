@@ -17,11 +17,7 @@ public class CrownSwapHighlighter implements SlotHighlighter {
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
         if (!CONFIG.enableCrownValueHighlighter)
             return;
-        if(menu.isShopGUI())
-            return;
-        if(menu.isLockBoxGUI())
-            return;
-        if(menu.isProfileViewGUI())
+        if(menu.isCustomGUI())
             return;
         var highlightedIds = getAlreadyHighlightedSlotIds(highlights);
         var containerSlots = menu.slots().stream()

@@ -80,13 +80,15 @@ public class RavengardItemImpl implements RavengardItem {
     }
 
     protected static ItemType parseTypeFromLore(List<Component> lore) throws NotARavengardItemException {
-        String typeTagLine = lore.getFirst().getString();
-        if (typeTagLine.length() < 3)
-            throw new NotARavengardItemException("No item itemType found");
-        ItemType itemType = ItemType.getFromTexturepackSymbol(typeTagLine.charAt(2));
-        if (itemType == null)
-            throw new NotARavengardItemException("Unknown item itemType");
-        return itemType;
+        for (Component line : lore) {
+            String typeTagLine = line.getString();
+            if (typeTagLine.length() < 3)
+                continue;
+            ItemType itemType = ItemType.getFromTexturepackSymbol(typeTagLine.charAt(2));
+            if (itemType != null)
+                return itemType;
+        }
+        throw new NotARavengardItemException("No item type found");
     }
 
     protected ItemType parseType(List<Component> lore) throws NotARavengardItemException {
@@ -94,13 +96,15 @@ public class RavengardItemImpl implements RavengardItem {
     }
 
     protected Rarity parseRarity(List<Component> lore) throws NotARavengardItemException {
-        String typeTagLine = lore.getFirst().getString();
-        if (typeTagLine.isEmpty())
-            throw new NotARavengardItemException("No item rarity found");
-        Rarity rarity = Rarity.getFromTexturepackSymbol(typeTagLine.charAt(0));
-        if (rarity == null)
-            throw new NotARavengardItemException("Unknown item rarity");
-        return rarity;
+        for (Component line : lore) {
+            String rarityLine = line.getString();
+            if (rarityLine.isEmpty())
+                continue;
+            Rarity rarity = Rarity.getFromTexturepackSymbol(rarityLine.charAt(0));
+            if (rarity != null)
+                return rarity;
+        }
+        throw new NotARavengardItemException("No item rarity found");
     }
 
     protected UUID parseUUID(ItemStack itemStack) {
@@ -113,20 +117,19 @@ public class RavengardItemImpl implements RavengardItem {
         }
     }
 
-    protected Set<RavengardClass> parseClasses(List<Component> loreLines) {
+    protected Set<RavengardClass> parseClasses(List<Component> lore) {
         Set<RavengardClass> classes = new HashSet<>();
-        String classLine = loreLines.getLast().getString();
-        if (classLine.startsWith("Click to") && loreLines.size() >= 3)
-            classLine = loreLines.get(loreLines.size()-3).getString();
-        for (char classChar : classLine.toCharArray()) {
-            RavengardClass clazz = RavengardClass.getFromItemTagSymbol(classChar);
-            if (clazz == null)
-                continue;
-            classes.add(clazz);
+        for (Component line : lore.reversed()) {
+            for (char classChar : line.getString().toCharArray()) {
+                RavengardClass clazz = RavengardClass.getFromItemTagSymbol(classChar);
+                if (clazz == null)
+                    continue;
+                classes.add(clazz);
+            }
+            if (!classes.isEmpty())
+                return classes;
         }
-        if (classes.isEmpty())
-            return RavengardClass.setOfAllClasses;
-        return classes;
+        return RavengardClass.setOfAllClasses;
     }
 
     protected int parseCrownValue(List<Component> lore) {
@@ -209,6 +212,15 @@ public class RavengardItemImpl implements RavengardItem {
     @Override
     public boolean isDummy() {
         return Rarity.DUMMY.equals(this.rarity);
+    }
+
+    @Override
+    public boolean isBlueprint() {
+        try {
+            return getItemLore(itemStack).getFirst().getString().contains("Blueprint");
+        } catch (NotARavengardItemException _) {
+            return false;
+        }
     }
 
     @Override
