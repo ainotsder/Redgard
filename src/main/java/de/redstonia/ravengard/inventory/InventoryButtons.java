@@ -40,6 +40,8 @@ public class InventoryButtons {
     private static Component createPlayersPlayThisClassHints(RavengardClass clazz) {
         MutableComponent hintComponent = Component.translatable(Redgard.getSelectedClass() == clazz ? "redgard.features.you_play_this_class" : "")
                 .withColor(TextColor.GRAY);
+        if (!Redgard.isInDungeon())
+            return hintComponent;
         for (var player : Players.getTeamPlayers()) {
             hintComponent.append(Component.translatable(player.getSelectedClass() == clazz ? "redgard.features.they_play_this_class" : "",
                             Component.literal(player.getName()).withColor(TextColor.AQUA))

@@ -15,9 +15,15 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.numbers.StyledFormat;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.scores.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
+import static de.redstonia.ravengard.Redgard.CLIENT;
 import static de.redstonia.ravengard.Redgard.REDGARD_DEBUG_CHAT_MESSAGE_PREFIX;
 
 public class DevTestCommands {
@@ -73,8 +79,7 @@ public class DevTestCommands {
     }
 
     private static int executeDevTest(CommandContext<FabricClientCommandSource> context) {
-        RavengardContainerMenu menu = new RavengardContainerMenu(context.getSource().getPlayer().containerMenu, Component.literal("Hi"));
-        context.getSource().sendFeedback(Component.literal(menu.getShieldItem().toString()));
+        context.getSource().sendFeedback(Component.literal(String.valueOf(Redgard.isInDungeon())));
         return Command.SINGLE_SUCCESS;
     }
 
