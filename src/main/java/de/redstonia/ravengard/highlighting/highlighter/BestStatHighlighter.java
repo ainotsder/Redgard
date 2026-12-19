@@ -45,7 +45,7 @@ public class BestStatHighlighter implements SlotHighlighter {
     }
 
     private List<BestItemHandler> getBestItemHandlers(RavengardContainerMenu menu) {
-        List<BestItemHandler> bestItemHandlers = new ArrayList<>(9);
+        List<BestItemHandler> bestItemHandlers = new ArrayList<>(11);
 
         bestItemHandlers.add(new BestItemHandler(ItemCategory.WEAPONS, null, this::bestMeleeWeaponComparator, -1, RavengardItem.getOfOrDummy(ItemStack.EMPTY)));
         bestItemHandlers.add(new BestItemHandler(ItemCategory.WEAPONS, null, this::bestRangedWeaponComparator, -1, RavengardItem.getOfOrDummy(ItemStack.EMPTY)));
