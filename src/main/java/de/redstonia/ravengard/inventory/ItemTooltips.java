@@ -1,6 +1,8 @@
 package de.redstonia.ravengard.inventory;
 
 import de.redstonia.ravengard.Redgard;
+import de.redstonia.ravengard.commands.DevTestCommands;
+import de.redstonia.ravengard.item.NotARavengardItemException;
 import de.redstonia.ravengard.item.attribute.RavengardAttributeInstance;
 import de.redstonia.ravengard.item.type.RavengardItem;
 import de.redstonia.ravengard.item.type.Weapon;
@@ -17,13 +19,19 @@ import java.util.Locale;
 
 import static de.redstonia.ravengard.Redgard.CONFIG;
 
-public class DpsTooltip {
+public class ItemTooltips {
 
     public static void init() {
-        ItemTooltipCallback.EVENT.register((itemStack, _, _, lines) -> addDpsToTooltip(itemStack, lines));
+        ItemTooltipCallback.EVENT.register((itemStack, _, _, lines) -> extendItemTooltip(itemStack, lines));
     }
 
-    public static void addDpsToTooltip(ItemStack itemStack, List<Component> lore) {
+    private static void extendItemTooltip(ItemStack itemStack, List<Component> lore) {
+        addDpsToTooltip(itemStack, lore);
+        if (DevTestCommands.showParserExceptions)
+            addExceptionToTooltip(itemStack, lore);
+    }
+
+    private static void addDpsToTooltip(ItemStack itemStack, List<Component> lore) {
         if (!Redgard.isInsideRavengard() || !CONFIG.displayDpsInItemTooltip)
             return;
         RavengardItem item = RavengardItem.getOfOrDummy(itemStack);
@@ -34,6 +42,14 @@ public class DpsTooltip {
                 lore.add(i, getDpsTooltip(weapon.getDps()));
                 return;
             }
+        }
+    }
+
+    private static void addExceptionToTooltip(ItemStack itemStack, List<Component> lore) {
+        try {
+            RavengardItem.getOf(itemStack);
+        } catch (NotARavengardItemException exception) {
+            lore.add(Component.literal("Parser Exception: " + exception.getMessage()));
         }
     }
 

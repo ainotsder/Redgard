@@ -1,5 +1,6 @@
 package de.redstonia.ravengard.item.type;
 
+import de.redstonia.ravengard.item.NotARavengardItemException;
 import de.redstonia.ravengard.item.attribute.RavengardAttribute;
 import de.redstonia.ravengard.item.attribute.RavengardAttributeInstance;
 import de.redstonia.ravengard.item.tag.ItemCategory;
@@ -13,6 +14,10 @@ import java.util.Set;
 import java.util.UUID;
 
 public interface RavengardItem {
+
+    static RavengardItem getOf(ItemStack itemStack) throws NotARavengardItemException {
+        return RavengardItemImpl.getOf(itemStack);
+    }
 
     static RavengardItem getOfOrDummy(ItemStack itemStack) {
         return RavengardItemImpl.getOfOrDummy(itemStack);
@@ -37,6 +42,8 @@ public interface RavengardItem {
     ItemStack getItemStack();
 
     boolean isDummy();
+
+    boolean isBlueprint();
 
     boolean isFor(RavengardClass clazz);
 

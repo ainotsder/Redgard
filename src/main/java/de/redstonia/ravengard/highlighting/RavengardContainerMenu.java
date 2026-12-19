@@ -1,6 +1,7 @@
 package de.redstonia.ravengard.highlighting;
 
 import de.redstonia.ravengard.item.type.RavengardItem;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -22,8 +23,8 @@ public class RavengardContainerMenu {
     private boolean isShopGUI = false;
     private boolean isLockBoxGUI = false;
     private boolean isProfileViewGUI = false;
-
-    private int mainWeaponSlotId = -1;
+    private boolean isCraftingGUI = false;
+    private boolean isSalvagingGUI = false;
 
     private int necklaceSlotId = -1;
     private int earringSlotId = -1;
@@ -51,6 +52,8 @@ public class RavengardContainerMenu {
         }
         this.isLockBoxGUI = title.getString().endsWith("Lock Box");
         this.isProfileViewGUI = title.getString().endsWith("Inspect");
+        this.isCraftingGUI = title.getString().endsWith("Crafting");;
+        this.isSalvagingGUI = title.getString().endsWith("Salvaging");;
     }
 
     private void handleSpecializedSlots(Slot slot) {
@@ -63,10 +66,6 @@ public class RavengardContainerMenu {
         }
         final var slotId = slot.index;
         switch (slot.getContainerSlot()) {
-            case 0: //Might add a config specifically for this slot bc main weapons slot might differ between people
-                mainWeaponSlotId = slotId;
-                break;
-
             case 9:
                 necklaceSlotId = slotId;
                 break;
@@ -118,18 +117,6 @@ public class RavengardContainerMenu {
 
     public int size() {
         return items.length;
-    }
-
-    public boolean isShopGUI() {
-        return this.isShopGUI;
-    }
-
-    public int getMainWeaponSlotId() {
-        return mainWeaponSlotId;
-    }
-
-    public RavengardItem getMainWeaponItem() {
-        return this.getItem(this.getMainWeaponSlotId());
     }
 
     public int getNecklaceSlotId() {
@@ -204,11 +191,31 @@ public class RavengardContainerMenu {
         return this.getShieldSlotId() != -1 ? this.getItem(this.getShieldSlotId()) : RavengardItem.getOfOrDummy(playerInv.getItem(40));
     }
 
+    public boolean isShopGUI() {
+        return this.isShopGUI;
+    }
+
     public boolean isLockBoxGUI() {
         return this.isLockBoxGUI;
     }
 
     public boolean isProfileViewGUI() {
         return this.isProfileViewGUI;
+    }
+
+    public boolean isCraftingGUI() {
+        return this.isCraftingGUI;
+    }
+
+    public boolean isSalvagingGUI() {
+        return this.isSalvagingGUI;
+    }
+
+    public boolean isCustomGUI() {
+        return isShopGUI() || isLockBoxGUI() || isProfileViewGUI() || isCraftingGUI() || isSalvagingGUI();
+    }
+
+    public static boolean isPlayerInventory() {
+        return CLIENT.gui.screen() instanceof InventoryScreen;
     }
 }

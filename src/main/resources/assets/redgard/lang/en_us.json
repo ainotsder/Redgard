@@ -1,6 +1,7 @@
 {
   "redgard.features.dps": "Damage per Second",
   "redgard.features.you_play_this_class": "\nYou play this class!",
+  "redgard.features.they_play_this_class": "\n%1$s plays this class!",
 
   "redgard.features.item_protectiom.added": "%1$s is now protected!",
   "redgard.features.item_protectiom.removed": "%1$s is no longer protected!",

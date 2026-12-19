@@ -4,7 +4,7 @@ import de.redstonia.ravengard.commands.ConfigCommand;
 import de.redstonia.ravengard.config.RedgardConfig;
 import de.redstonia.ravengard.config.RedgardConfigManager;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
-import de.redstonia.ravengard.inventory.DpsTooltip;
+import de.redstonia.ravengard.inventory.ItemTooltips;
 import de.redstonia.ravengard.item.tag.RavengardClass;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -12,6 +12,7 @@ import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.scores.PlayerTeam;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -45,7 +46,7 @@ public class Redgard implements ClientModInitializer {
     public void onInitializeClient() {
         LOGGER.debug("Starting Redgard");
         SlotHighlighterManager.init();
-        DpsTooltip.init();
+        ItemTooltips.init();
         CustomKeys.init();
         ClientCommandRegistrationCallback.EVENT.register(this::registerCommands);
         LOGGER.info("Redgard initialized!");
@@ -83,6 +84,12 @@ public class Redgard implements ClientModInitializer {
         if (DevTestCommands.forceIsOnRavengard)
             return true;
 		return getClassOfPlayer(CLIENT.player).isPresent();
+    }
+
+    public static boolean isInDungeon() {
+        if (!isInsideRavengard() || CLIENT.player == null)
+            return false;
+        return CLIENT.player.getInventory().getItem(8).getItem().equals(Items.COMPASS);
     }
 
     public static Component createTextGradient(String text, int startColor, int endColor) {
