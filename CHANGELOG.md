@@ -1,0 +1,4 @@
+- Inventory buttons now show the selected class of team players
+- Several improvements and bugfixes for the item highlighters
+  - Fixed wrong highlight when having the best weapon in slot 0
+  - Added support for parsing blueprint items and highlight them

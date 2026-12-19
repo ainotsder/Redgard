@@ -1,6 +1,7 @@
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
+	id "me.modmuss50.mod-publish-plugin" version "${publish_plugin_version}"
 }
 
 version = "$project.mod_version+$project.minecraft_version"
@@ -94,5 +95,27 @@ publishing {
 		// Notice: This block does NOT have the same function as the block in the top level.
 		// The repositories here will be used for publishing your artifact, not for
 		// retrieving dependencies.
+	}
+}
+
+publishMods {
+	file = jar.archiveFile
+	version = project.version
+	type = project.version_type.contains("alpha") ? ALPHA : project.version_type.contains("beta") ? BETA : STABLE
+	displayName = "Redgard ${project.mod_version} for ${project.minecraft_version}"
+	changelog = file("CHANGELOG.md").text // surely there's a better way than this
+	modLoaders.add("fabric")
+
+	github {
+		accessToken = providers.environmentVariable("GITHUB_TOKEN")
+		repository = "ainotsder/Redgard"
+		tagName = "v${project.version}"
+		commitish = System.getenv("REF_NAME")
+	}
+
+	modrinth {
+		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+		projectId = "gXQxrJkl"
+		minecraftVersions.add(project.minecraft_version)
 	}
 }
