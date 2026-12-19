@@ -52,20 +52,24 @@ public class RavengardItemImpl implements RavengardItem {
         this.itemStack = itemStack;
     }
 
+    public static RavengardItem getOf(ItemStack itemStack) throws NotARavengardItemException {
+        ItemType type = parseTypeFromLore(getItemLore(itemStack));
+        return switch (type) {
+            case SWORD, GREATSWORD, GREATAXE, DAGGER, KNIFE, MACE, HALBERD, HAMMER, CLAW, MAGIC_SWORD, SCEPTRE -> new MeleeWeapon(itemStack);
+            case BOW, CROSSBOW, ORB, STAFF, SPELLBOOK -> new RangedWeapon(itemStack);
+            case CHESTPLATE, LEGGINGS, BOOTS -> new ArmorPiece(itemStack);
+            case SHIELD -> new Shield(itemStack);
+            case BELT, EARRING, NECKLACE, RING -> new Accessory(itemStack);
+            case CONSUMABLE -> new Consumable(itemStack);
+            case MISC, TRINKET, CRAFTING -> new Misc(itemStack);
+            case HELMET -> new Cosmetic(itemStack);
+            default -> new RavengardItemImpl(itemStack);
+        };
+    }
+
     public static RavengardItem getOfOrDummy(ItemStack itemStack) {
         try {
-            ItemType type = parseTypeFromLore(getItemLore(itemStack));
-            return switch (type) {
-                case SWORD, GREATSWORD, GREATAXE, DAGGER, KNIFE, MACE, HALBERD, HAMMER, CLAW, MAGIC_SWORD, SCEPTRE -> new MeleeWeapon(itemStack);
-                case BOW, CROSSBOW, ORB, STAFF, SPELLBOOK -> new RangedWeapon(itemStack);
-                case CHESTPLATE, LEGGINGS, BOOTS -> new ArmorPiece(itemStack);
-                case SHIELD -> new Shield(itemStack);
-                case BELT, EARRING, NECKLACE, RING -> new Accessory(itemStack);
-                case CONSUMABLE -> new Consumable(itemStack);
-                case MISC, TRINKET, CRAFTING -> new Misc(itemStack);
-                case HELMET -> new Cosmetic(itemStack);
-                default -> new RavengardItemImpl(itemStack);
-            };
+            return getOf(itemStack);
         } catch (NotARavengardItemException e) {
             return new RavengardItemImpl(ItemType.MISC, Rarity.DUMMY, null, -1, Set.of(), Map.of(), itemStack);
         }
