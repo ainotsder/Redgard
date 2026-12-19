@@ -13,7 +13,10 @@ import de.redstonia.ravengard.team.Players;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.scores.*;
@@ -52,6 +55,7 @@ public class DevTestCommands {
         var listTeamPlayers = ClientCommands.literal("listTeamPlayers")
                 .executes(DevTestCommands::listTeamPlayers);
         var listNearbyPlayers = ClientCommands.literal("listNearbyPlayers")
+                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .executes(DevTestCommands::listNearbyPlayers);
 
         debugCategory.then(devtestCommand);

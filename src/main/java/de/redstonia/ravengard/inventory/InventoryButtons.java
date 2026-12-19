@@ -44,7 +44,7 @@ public class InventoryButtons {
                 .withColor(TextColor.GRAY);
         if (!Redgard.isInDungeon())
             return hintComponent;
-        for (var player : Players.getTeamAndNearbyPlayers()) {
+        for (var player : Players.getTeamPlayers()) { // only team players for now, nearby players coming soon:tm:
             hintComponent.append(Component.translatable(
                     player.getSelectedClass() == clazz ? "redgard.features.they_play_this_class" : "", player.getNameComponent()
             ).withColor(TextColor.GRAY));
