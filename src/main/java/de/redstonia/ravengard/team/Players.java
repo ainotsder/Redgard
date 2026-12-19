@@ -19,7 +19,11 @@ public class Players {
 
     public static List<RavengardPlayer> getNearbyPlayers() {
         return getPlayers().stream()
-                .filter(player -> player.position().distanceTo(CLIENT.player.position()) < NEARBY_PLAYERS_MAX_DISTANCE && !player.isCurrentlyGlowing())
+                .filter(player ->
+                        player.position().distanceTo(CLIENT.player.position()) < NEARBY_PLAYERS_MAX_DISTANCE &&
+                        !player.isCurrentlyGlowing() &&
+                        !player.isInvisible()
+                )
                 .map(player -> new RavengardPlayer(player, false))
                 .toList();
     }
