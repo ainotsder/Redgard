@@ -20,34 +20,40 @@ import java.util.Locale;
 import static de.redstonia.ravengard.Redgard.CONFIG;
 
 public class ItemTooltips {
+    private static int lineNumber;
 
     public static void init() {
-        ItemTooltipCallback.EVENT.register((itemStack, _, _, lines) -> extendItemTooltip(itemStack, lines));
+        ItemTooltipCallback.EVENT.register((itemStack, _, _, lines) -> extendItemTooltip(RavengardItem.getOfOrDummy(itemStack), lines));
     }
 
-    private static void extendItemTooltip(ItemStack itemStack, List<Component> lore) {
+    private static void extendItemTooltip(RavengardItem itemStack, List<Component> lore) {
+        lineNumber = getLineNumberAfterAttributes(lore);
         addDpsToTooltip(itemStack, lore);
         if (DevTestCommands.showParserExceptions)
             addExceptionToTooltip(itemStack, lore);
     }
 
-    private static void addDpsToTooltip(ItemStack itemStack, List<Component> lore) {
-        if (!Redgard.isInsideRavengard() || !CONFIG.displayDpsInItemTooltip)
-            return;
-        RavengardItem item = RavengardItem.getOfOrDummy(itemStack);
-        if (!(item instanceof Weapon weapon))
-            return;
+    private static int getLineNumberAfterAttributes(List<Component> lore) {
         for (int i = 1; i < lore.size(); i++) {
-            if (lore.get(i).getString().isBlank() && RavengardAttributeInstance.parseFromItemLoreLine(lore.get(i - 1).getString()) != null) {
-                lore.add(i, getDpsTooltip(weapon.getDps()));
-                return;
-            }
+            if (lore.get(i).getString().isBlank() && RavengardAttributeInstance.parseFromItemLoreLine(lore.get(i - 1).getString()) != null)
+                return i;
         }
+        return lore.size();
     }
 
-    private static void addExceptionToTooltip(ItemStack itemStack, List<Component> lore) {
+    private static void addDpsToTooltip(RavengardItem item, List<Component> lore) {
+        if (!Redgard.isInsideRavengard() || !CONFIG.displayDpsInItemTooltip)
+            return;
+        if (!(item instanceof Weapon weapon))
+            return;
+        lore.add(lineNumber, getDpsTooltip(weapon.getDps()));
+        lineNumber++;
+    }
+
+    private static void addExceptionToTooltip(RavengardItem item, List<Component> lore) {
         try {
-            RavengardItem.getOf(itemStack);
+            if (item.isDummy())
+                RavengardItem.getOf(item.getItemStack());
         } catch (NotARavengardItemException exception) {
             lore.add(Component.literal("Parser Exception: " + exception.getMessage()));
         }
