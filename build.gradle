@@ -117,5 +117,7 @@ publishMods {
 		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 		projectId = "gXQxrJkl"
 		minecraftVersions.add(project.minecraft_version)
+		requires("fabric-api", "yacl")
+		optional("modmenu")
 	}
 }
