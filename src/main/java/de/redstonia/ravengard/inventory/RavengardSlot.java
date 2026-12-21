@@ -1,4 +1,4 @@
-package de.redstonia.ravengard.highlighting;
+package de.redstonia.ravengard.inventory;
 
 import de.redstonia.ravengard.item.type.RavengardItem;
 import net.minecraft.world.inventory.Slot;
@@ -10,7 +10,8 @@ public record RavengardSlot(RavengardContainerMenu menu, int slotId, RavengardIt
     public int getLocalSlotId() {
         return getAsMcSlot().getContainerSlot();
     }
-    public boolean isPlayerInv() {
+
+    public boolean isPlayerInventory() {
         assert CLIENT.player != null;
         return CLIENT.player.getInventory().equals(getAsMcSlot().container);
     }

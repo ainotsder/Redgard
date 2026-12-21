@@ -1,4 +1,4 @@
-package de.redstonia.ravengard.highlighting;
+package de.redstonia.ravengard.inventory;
 
 import de.redstonia.ravengard.item.type.RavengardItem;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -12,59 +12,58 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 import static de.redstonia.ravengard.Redgard.CLIENT;
+import static net.minecraft.world.entity.player.Inventory.NOT_FOUND_INDEX;
 
 public class RavengardContainerMenu {
+    private static RavengardContainerMenu instance;
+
+    public static RavengardContainerMenu getContainerMenu() {
+        return instance;
+    }
+
+    public static void setFromContainerMenu(AbstractContainerMenu menu, Component title) {
+        // only call from the mixin for setting or resetting the menu
+        instance = menu == null ? null : new RavengardContainerMenu(menu, title);
+    }
 
     public final AbstractContainerMenu underlyingMenu;
-    private final Inventory playerInv;
+    private final Component title;
+    private final Inventory playerInventory;
     private final RavengardItem[] items;
     private final RavengardSlot[] slots;
 
-    private boolean isShopGUI = false;
-    private boolean isLockBoxGUI = false;
-    private boolean isProfileViewGUI = false;
-    private boolean isCraftingGUI = false;
-    private boolean isSalvagingGUI = false;
+    private int necklaceSlotId = NOT_FOUND_INDEX;
+    private int earringSlotId = NOT_FOUND_INDEX;
+    private int beltSlotId = NOT_FOUND_INDEX;
+    private int ringSlotId = NOT_FOUND_INDEX;
 
-    private int necklaceSlotId = -1;
-    private int earringSlotId = -1;
-    private int beltSlotId = -1;
-    private int ringSlotId = -1;
+    private int helmetSlotId = NOT_FOUND_INDEX;
+    private int chestplateSlotId = NOT_FOUND_INDEX;
+    private int leggingsSlotId = NOT_FOUND_INDEX;
+    private int bootsSlotId = NOT_FOUND_INDEX;
+    private int shieldSlotId = NOT_FOUND_INDEX;
 
-    private int helmetSlotId = -1;
-    private int chestplateSlotId = -1;
-    private int leggingsSlotId = -1;
-    private int bootsSlotId = -1;
-    private int shieldSlotId = -1;
-
-    public RavengardContainerMenu(@NotNull AbstractContainerMenu underlyingMenu, @NotNull Component title) {
+    private RavengardContainerMenu(@NotNull AbstractContainerMenu underlyingMenu, @NotNull Component title) {
         assert CLIENT.player != null;
-        this.playerInv = CLIENT.player.getInventory();
+        this.playerInventory = CLIENT.player.getInventory();
         this.underlyingMenu = underlyingMenu;
+        this.title = title;
+        this.underlyingMenu.slots.forEach(this::handleSpecializedSlots);
         this.items = new RavengardItem[this.underlyingMenu.slots.size()];
         this.slots = new RavengardSlot[this.items.length];
-        int i = 0;
-        for (var slot : this.underlyingMenu.slots) {
-            handleSpecializedSlots(slot);
+        updateMenu();
+    }
+
+    public synchronized void updateMenu() {
+        for (int i = 0; i < this.underlyingMenu.slots.size(); i++) {
+            Slot slot = this.underlyingMenu.slots.get(i);
             items[i] = RavengardItem.getOfOrDummy(slot.getItem());
             slots[i] = new RavengardSlot(this, i, items[i]);
-            i++;
         }
-        this.isLockBoxGUI = title.getString().endsWith("Lock Box");
-        this.isProfileViewGUI = title.getString().endsWith("Inspect");
-        this.isCraftingGUI = title.getString().endsWith("Crafting");;
-        this.isSalvagingGUI = title.getString().endsWith("Salvaging");;
     }
 
     private void handleSpecializedSlots(Slot slot) {
-        if (CLIENT.player == null)
-            return;
-        if (!CLIENT.player.getInventory().equals(slot.container)) {
-            if(slot.getContainerSlot() == 36 && slot.getItem().getHoverName().getString().endsWith("Sell"))
-                this.isShopGUI = true;
-            return;
-        }
-        final var slotId = slot.index;
+        final int slotId = slot.index;
         switch (slot.getContainerSlot()) {
             case 9:
                 necklaceSlotId = slotId;
@@ -97,7 +96,7 @@ public class RavengardContainerMenu {
         }
     }
 
-    public RavengardItem getItem(int slotId) {
+    public synchronized RavengardItem getItem(int slotId) {
         if (slotId >= this.items.length || slotId < 0)
             return RavengardItem.getOfOrDummy(ItemStack.EMPTY);
         return this.items[slotId];
@@ -107,11 +106,11 @@ public class RavengardContainerMenu {
         return this.underlyingMenu.getSlot(globalSlotId);
     }
 
-    public List<RavengardItem> items() {
+    public synchronized List<RavengardItem> items() {
         return List.of(this.items);
     }
 
-    public List<RavengardSlot> slots() {
+    public synchronized List<RavengardSlot> slots() {
         return List.of(this.slots);
     }
 
@@ -156,7 +155,7 @@ public class RavengardContainerMenu {
     }
 
     public RavengardItem getHelmetItem() {
-        return this.getHelmetSlotId() != -1 ? this.getItem(this.getHelmetSlotId()) : RavengardItem.getOfOrDummy(playerInv.getItem(39));
+        return this.getHelmetSlotId() != NOT_FOUND_INDEX ? this.getItem(this.getHelmetSlotId()) : RavengardItem.getOfOrDummy(playerInventory.getItem(39));
     }
 
     public int getChestplateSlotId() {
@@ -164,7 +163,7 @@ public class RavengardContainerMenu {
     }
 
     public RavengardItem getChestplateItem() {
-        return this.getChestplateSlotId() != -1 ? this.getItem(this.getChestplateSlotId()) : RavengardItem.getOfOrDummy(playerInv.getItem(38));
+        return this.getChestplateSlotId() != NOT_FOUND_INDEX ? this.getItem(this.getChestplateSlotId()) : RavengardItem.getOfOrDummy(playerInventory.getItem(38));
     }
 
     public int getLeggingsSlotId() {
@@ -172,7 +171,7 @@ public class RavengardContainerMenu {
     }
 
     public RavengardItem getLeggingsItem() {
-        return this.getLeggingsSlotId() != -1 ? this.getItem(this.getLeggingsSlotId()) : RavengardItem.getOfOrDummy(playerInv.getItem(37));
+        return this.getLeggingsSlotId() != NOT_FOUND_INDEX ? this.getItem(this.getLeggingsSlotId()) : RavengardItem.getOfOrDummy(playerInventory.getItem(37));
     }
 
     public int getBootsSlotId() {
@@ -180,7 +179,7 @@ public class RavengardContainerMenu {
     }
 
     public RavengardItem getBootsItem() {
-        return this.getBootsSlotId() != -1 ? this.getItem(this.getBootsSlotId()) : RavengardItem.getOfOrDummy(playerInv.getItem(36));
+        return this.getBootsSlotId() != NOT_FOUND_INDEX ? this.getItem(this.getBootsSlotId()) : RavengardItem.getOfOrDummy(playerInventory.getItem(36));
     }
 
     public int getShieldSlotId() {
@@ -188,34 +187,41 @@ public class RavengardContainerMenu {
     }
 
     public RavengardItem getShieldItem() {
-        return this.getShieldSlotId() != -1 ? this.getItem(this.getShieldSlotId()) : RavengardItem.getOfOrDummy(playerInv.getItem(40));
+        return this.getShieldSlotId() != NOT_FOUND_INDEX ? this.getItem(this.getShieldSlotId()) : RavengardItem.getOfOrDummy(playerInventory.getItem(40));
     }
-
     public boolean isShopGUI() {
-        return this.isShopGUI;
+        return !isPlayerInventory() && this.underlyingMenu.getSlot(36).getItem().getHoverName().getString().endsWith("Sell");
     }
 
-    public boolean isLockBoxGUI() {
-        return this.isLockBoxGUI;
+    public boolean isStorageGUI() {
+        return this.title.getString().endsWith("Lock Box") || this.title.getString().endsWith("Materials");
     }
 
     public boolean isProfileViewGUI() {
-        return this.isProfileViewGUI;
+        return this.title.getString().endsWith("Inspect");
     }
 
     public boolean isCraftingGUI() {
-        return this.isCraftingGUI;
+        return this.title.getString().endsWith("Crafting");
     }
 
     public boolean isSalvagingGUI() {
-        return this.isSalvagingGUI;
+        return this.title.getString().endsWith("Salvaging");
+    }
+
+    public boolean isCosmeticsGUI() {
+        return this.title.getString().endsWith("Cosmetics");
+    }
+
+    public boolean isQuestsGUI() {
+        return this.title.getString().endsWith("Quests");
     }
 
     public boolean isCustomGUI() {
-        return isShopGUI() || isLockBoxGUI() || isProfileViewGUI() || isCraftingGUI() || isSalvagingGUI();
+        return isShopGUI() || isStorageGUI() || isProfileViewGUI() || isCraftingGUI() || isSalvagingGUI() || isCosmeticsGUI() || isQuestsGUI();
     }
 
-    public static boolean isPlayerInventory() {
+    public boolean isPlayerInventory() {
         return CLIENT.gui.screen() instanceof InventoryScreen;
     }
 }

@@ -1,6 +1,6 @@
 package de.redstonia.ravengard.highlighting.highlighter;
 
-import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
+import de.redstonia.ravengard.inventory.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlight;
 import de.redstonia.ravengard.highlighting.SlotHighlighter;
 import de.redstonia.ravengard.inventory.InventoryButtons;

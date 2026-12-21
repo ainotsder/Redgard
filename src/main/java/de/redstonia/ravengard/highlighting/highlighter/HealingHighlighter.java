@@ -1,10 +1,9 @@
 package de.redstonia.ravengard.highlighting.highlighter;
 
-import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
+import de.redstonia.ravengard.inventory.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlight;
 import de.redstonia.ravengard.highlighting.SlotHighlighter;
 import de.redstonia.ravengard.item.type.Consumable;
-import de.redstonia.ravengard.item.type.RavengardItem;
 
 import java.util.ArrayList;
 import java.util.Comparator;

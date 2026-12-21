@@ -5,7 +5,7 @@ import java.util.List;
 
 import de.redstonia.ravengard.CustomKeys;
 import de.redstonia.ravengard.commands.DevTestCommands;
-import de.redstonia.ravengard.highlighting.RavengardContainerMenu;
+import de.redstonia.ravengard.inventory.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
 import de.redstonia.ravengard.inventory.InventoryButtons;
 import de.redstonia.ravengard.inventory.ItemProtection;
@@ -15,6 +15,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Final;
@@ -33,6 +34,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import static de.redstonia.ravengard.Redgard.CLIENT;
 import static de.redstonia.ravengard.Redgard.CONFIG;
+import static net.minecraft.world.inventory.AbstractContainerMenu.SLOT_CLICKED_OUTSIDE;
 
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> extends Screen implements MenuAccess<T> {
@@ -63,8 +65,29 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     @Unique
     private final int BUTTON_SIZE = 20;
 
-    @Unique
-    private final int OUTSIDE_INVENTORY_SCREEN_SLOT_ID = -999;
+    @Inject(
+            method = "<init>(Lnet/minecraft/world/inventory/AbstractContainerMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;II)V",
+            at = @At("RETURN")
+    )
+    private void redgard$onContainerOpen(AbstractContainerMenu menu, Inventory inventory, Component title, int imageWidth, int imageHeight, CallbackInfo ci) {
+        RavengardContainerMenu.setFromContainerMenu(menu, title);
+    }
+
+    @Inject(
+            method = "containerTick",
+            at = @At("HEAD")
+    )
+    private void redgard$updateMenu(CallbackInfo ci) {
+        RavengardContainerMenu.getContainerMenu().updateMenu();
+    }
+
+    @Inject(
+            method = "onClose",
+            at = @At("HEAD")
+    )
+    private void regard$onContainerClose(CallbackInfo ci) {
+        RavengardContainerMenu.setFromContainerMenu(null, getTitle());
+    }
 
     @Unique
     private void redgard$renderSlotNumbers(final GuiGraphicsExtractor graphics) {
@@ -134,11 +157,11 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     private void redgard$preventDropProtectedItem(Slot slot, int slotId, int buttonNum, ContainerInput containerInput, CallbackInfo ci) {
         if (!Redgard.isInsideRavengard())
             return;
-        if (ItemProtection.isItemProtected(menu.getCarried()) && slotId == OUTSIDE_INVENTORY_SCREEN_SLOT_ID && containerInput != ContainerInput.QUICK_CRAFT)
+        if (ItemProtection.isItemProtected(menu.getCarried()) && slotId == SLOT_CLICKED_OUTSIDE && containerInput != ContainerInput.QUICK_CRAFT)
             ci.cancel(); // Not sure if the Quick Craft check is necessary, dragging protected items felt buggy without it
         if (slot == null)
             return;
-        if (ItemProtection.isItemProtected(slot.getItem()) && (containerInput == ContainerInput.THROW || new RavengardContainerMenu(menu, super.getTitle()).isShopGUI()))
+        if (ItemProtection.isItemProtected(slot.getItem()) && (containerInput == ContainerInput.THROW || RavengardContainerMenu.getContainerMenu().isShopGUI()))
             ci.cancel();
     }
 }

@@ -1,5 +1,7 @@
 package de.redstonia.ravengard.highlighting;
 
+import de.redstonia.ravengard.inventory.RavengardContainerMenu;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
