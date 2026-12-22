@@ -5,6 +5,7 @@ import de.redstonia.ravengard.config.RedgardConfig;
 import de.redstonia.ravengard.config.RedgardConfigManager;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
 import de.redstonia.ravengard.inventory.ItemTooltips;
+import de.redstonia.ravengard.inventory.RavengardContainerMenu;
 import de.redstonia.ravengard.item.tag.RavengardClass;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -45,6 +46,7 @@ public class Redgard implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         LOGGER.debug("Starting Redgard");
+        RavengardContainerMenu.init();
         SlotHighlighterManager.init();
         ItemTooltips.init();
         CustomKeys.init();

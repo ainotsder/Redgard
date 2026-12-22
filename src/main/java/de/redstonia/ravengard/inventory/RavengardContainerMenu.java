@@ -1,5 +1,6 @@
 package de.redstonia.ravengard.inventory;
 
+import de.redstonia.ravengard.events.ContainerEvents;
 import de.redstonia.ravengard.item.type.RavengardItem;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
@@ -12,18 +13,23 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 import static de.redstonia.ravengard.Redgard.CLIENT;
+import static de.redstonia.ravengard.Redgard.LOGGER;
 import static net.minecraft.world.entity.player.Inventory.NOT_FOUND_INDEX;
 
 public class RavengardContainerMenu {
     private static RavengardContainerMenu instance;
 
+    public static void init() {
+        ContainerEvents.ON_CONTAINER_CHANGE.register((menu, inventory, title) -> instance = menu == null ? null : new RavengardContainerMenu(menu, inventory, title));
+        ContainerEvents.ON_CONTAINER_UPDATE.register(() -> RavengardContainerMenu.getContainerMenu().updateMenu());
+    }
+
     public static RavengardContainerMenu getContainerMenu() {
         return instance;
     }
 
-    public static void setFromContainerMenu(AbstractContainerMenu menu, Component title) {
-        // only call from the mixin for setting or resetting the menu
-        instance = menu == null ? null : new RavengardContainerMenu(menu, title);
+    public static boolean isContainerMenuOpen() {
+        return instance != null;
     }
 
     public final AbstractContainerMenu underlyingMenu;
@@ -43,9 +49,8 @@ public class RavengardContainerMenu {
     private int bootsSlotId = NOT_FOUND_INDEX;
     private int shieldSlotId = NOT_FOUND_INDEX;
 
-    private RavengardContainerMenu(@NotNull AbstractContainerMenu underlyingMenu, @NotNull Component title) {
-        assert CLIENT.player != null;
-        this.playerInventory = CLIENT.player.getInventory();
+    private RavengardContainerMenu(@NotNull AbstractContainerMenu underlyingMenu, @NotNull Inventory inventory, @NotNull Component title) {
+        this.playerInventory = inventory;
         this.underlyingMenu = underlyingMenu;
         this.title = title;
         this.underlyingMenu.slots.forEach(this::handleSpecializedSlots);
@@ -194,7 +199,11 @@ public class RavengardContainerMenu {
     }
 
     public boolean isStorageGUI() {
-        return this.title.getString().endsWith("Lock Box") || this.title.getString().endsWith("Materials");
+        return this.title.getString().endsWith("Lock Box");
+    }
+
+    public boolean isMaterialsGUI() {
+        return this.title.getString().endsWith("Materials");
     }
 
     public boolean isProfileViewGUI() {
@@ -218,10 +227,34 @@ public class RavengardContainerMenu {
     }
 
     public boolean isCustomGUI() {
-        return isShopGUI() || isStorageGUI() || isProfileViewGUI() || isCraftingGUI() || isSalvagingGUI() || isCosmeticsGUI() || isQuestsGUI();
+        return isShopGUI() || isStorageGUI() || isMaterialsGUI() || isProfileViewGUI() || isCraftingGUI() || isSalvagingGUI() || isCosmeticsGUI() || isQuestsGUI();
     }
 
     public boolean isPlayerInventory() {
         return CLIENT.gui.screen() instanceof InventoryScreen;
+    }
+
+    public boolean isInventoryFull() {
+        return this.playerInventory.getFreeSlot() == NOT_FOUND_INDEX;
+    }
+
+    @Override
+    public String toString() {
+        return  "RavengardContainerMenu(" +
+                "title: " + title.getString() + ", " +
+                "isShopGUI: " + isShopGUI() + ", " +
+                "isStorageGUI: " + isStorageGUI() + ", " +
+                "isMaterialsGUI: " + isMaterialsGUI() + ", " +
+                "isProfileViewGUI: " + isProfileViewGUI() + ", " +
+                "isCraftingGUI: " + isCraftingGUI() + ", " +
+                "isSalvagingGUI: " + isSalvagingGUI() + ", " +
+                "isCosmeticsGUI: " + isCosmeticsGUI() + ", " +
+                "isQuestsGUI: " + isQuestsGUI() + ", " +
+                "isPlayerInventory: " + isPlayerInventory() + ", " +
+                "isInventoryFull: " + isInventoryFull() + ", " +
+                "slotIds: " + getNecklaceSlotId() + " " + getEarringSlotId() + " " + getBeltSlotId() + " " + getRingSlotId() + " " +
+                    getHelmetSlotId() + " " + getChestplateSlotId() + " " + getLeggingsSlotId() + " " + getBootsSlotId() + " " + getShieldSlotId() + ", " +
+                "items/slots size: " + size() +
+                ")";
     }
 }

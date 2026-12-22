@@ -27,6 +27,7 @@ import static de.redstonia.ravengard.Redgard.REDGARD_DEBUG_CHAT_MESSAGE_PREFIX;
 public class DevTestCommands {
     public static boolean forceIsOnRavengard = false;
     public static boolean renderSlotIds = false;
+    public static boolean renderContainerInfo = false;
     public static boolean showParserExceptions = false;
 
     public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
@@ -43,6 +44,10 @@ public class DevTestCommands {
                 .executes(DevTestCommands::toggleSlotIdRendering)
                 .then(ClientCommands.argument("enable", BoolArgumentType.bool())
                         .executes(DevTestCommands::toggleSlotIdRendering));
+        var toggleContainerInfoRenderingCommand = ClientCommands.literal("toggleContainerInfoRendering")
+                .executes(DevTestCommands::toggleContainerInfoRendering)
+                .then(ClientCommands.argument("enable", BoolArgumentType.bool())
+                        .executes(DevTestCommands::toggleContainerInfoRendering));
         var forceSelectClassSCommand = getForceSelectClassSubCommand();
         var printInventory = ClientCommands.literal("printInventory")
                 .executes(DevTestCommands::printInventory);
@@ -62,6 +67,7 @@ public class DevTestCommands {
         debugCategory.then(forceIsOnRavengardCommand);
         debugCategory.then(forceSelectClassSCommand);
         debugCategory.then(toggleSlotIdRenderingCommand);
+        debugCategory.then(toggleContainerInfoRenderingCommand);
         debugCategory.then(printInventory);
         debugCategory.then(parseHandItem);
         debugCategory.then(toggleShowParserExceptions);
@@ -96,6 +102,17 @@ public class DevTestCommands {
         }
         context.getSource().sendFeedback(REDGARD_DEBUG_CHAT_MESSAGE_PREFIX.get()
                 .append((renderSlotIds ? "Enabled" : "Disabled") + " Slot ID Rendering."));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int toggleContainerInfoRendering(CommandContext<FabricClientCommandSource> context) {
+        try {
+            renderContainerInfo = BoolArgumentType.getBool(context, "enable");
+        } catch (IllegalArgumentException _) {
+            renderContainerInfo = !renderContainerInfo;
+        }
+        context.getSource().sendFeedback(REDGARD_DEBUG_CHAT_MESSAGE_PREFIX.get()
+                .append((renderContainerInfo ? "Enabled" : "Disabled") + " Container Info Rendering."));
         return Command.SINGLE_SUCCESS;
     }
 

@@ -1,20 +1,24 @@
 package de.redstonia.ravengard.mixins;
 
 import java.awt.Color;
+import java.util.ArrayList;
 import java.util.List;
 
 import de.redstonia.ravengard.CustomKeys;
 import de.redstonia.ravengard.commands.DevTestCommands;
+import de.redstonia.ravengard.events.ContainerEvents;
 import de.redstonia.ravengard.inventory.RavengardContainerMenu;
 import de.redstonia.ravengard.highlighting.SlotHighlighterManager;
 import de.redstonia.ravengard.inventory.InventoryButtons;
 import de.redstonia.ravengard.inventory.ItemProtection;
+import de.redstonia.ravengard.item.type.RavengardItem;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
@@ -70,7 +74,7 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
             at = @At("RETURN")
     )
     private void redgard$onContainerOpen(AbstractContainerMenu menu, Inventory inventory, Component title, int imageWidth, int imageHeight, CallbackInfo ci) {
-        RavengardContainerMenu.setFromContainerMenu(menu, title);
+        ContainerEvents.ON_CONTAINER_CHANGE.invoker().onContainerChange(menu, inventory, title);
     }
 
     @Inject(
@@ -78,7 +82,7 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
             at = @At("HEAD")
     )
     private void redgard$updateMenu(CallbackInfo ci) {
-        RavengardContainerMenu.getContainerMenu().updateMenu();
+        ContainerEvents.ON_CONTAINER_UPDATE.invoker().onContainerUpdate();
     }
 
     @Inject(
@@ -86,23 +90,34 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
             at = @At("HEAD")
     )
     private void regard$onContainerClose(CallbackInfo ci) {
-        RavengardContainerMenu.setFromContainerMenu(null, getTitle());
+        ContainerEvents.ON_CONTAINER_CHANGE.invoker().onContainerChange(null, null, null);
     }
 
     @Unique
     private void redgard$renderSlotNumbers(final GuiGraphicsExtractor graphics) {
-        this.menu.slots.forEach((slot) -> {
-            graphics.centeredText(CLIENT.font, "" + slot.getContainerSlot(), slot.x + 8, slot.y + 8, Color.CYAN.getRGB());
-        });
+        this.menu.slots.forEach(slot -> graphics.centeredText(CLIENT.font, "" + slot.getContainerSlot(), slot.x + 8, slot.y + 8, Color.CYAN.getRGB()));
+    }
+
+    @Unique
+    private void redgard$renderContainerInfo(final GuiGraphicsExtractor graphics) {
+        List<String> containerInfo = new ArrayList<>(List.of(RavengardContainerMenu.getContainerMenu().toString().split("[()]|, ")));
+        if (hoveredSlot != null) {
+            containerInfo.add("hoveredSlot: " + hoveredSlot.getContainerSlot());
+            containerInfo.add(RavengardItem.getOfOrDummy(hoveredSlot.getItem()).toString());
+        }
+        for (int y = 0; y < containerInfo.size(); y++)
+            graphics.text(CLIENT.font, Component.literal(containerInfo.get(y)), imageWidth + 10, 9 * y, Color.WHITE.getRGB());
     }
 
     @Inject(method = "extractSlots", at = @At("RETURN"))
     protected void redgard$extractSlots(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, CallbackInfo info) {
         try {
-            if(DevTestCommands.renderSlotIds)
+            if (DevTestCommands.renderSlotIds)
                 redgard$renderSlotNumbers(graphics);
             if (!Redgard.isInsideRavengard())
                 return;
+            if (DevTestCommands.renderContainerInfo)
+                redgard$renderContainerInfo(graphics);
             SlotHighlighterManager.render(graphics, this.menu, super.getTitle());
         } catch (Exception e) {
             Redgard.LOGGER.error("Prevented UI crash: ", e);
