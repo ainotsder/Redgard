@@ -13,7 +13,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 import static de.redstonia.ravengard.Redgard.CLIENT;
-import static de.redstonia.ravengard.Redgard.LOGGER;
 import static net.minecraft.world.entity.player.Inventory.NOT_FOUND_INDEX;
 
 public class RavengardContainerMenu {
@@ -35,8 +34,8 @@ public class RavengardContainerMenu {
     public final AbstractContainerMenu underlyingMenu;
     private final Component title;
     private final Inventory playerInventory;
-    private final RavengardItem[] items;
-    private final RavengardSlot[] slots;
+    private RavengardSlot[] slots;
+    private RavengardItem[] items;
 
     private int necklaceSlotId = NOT_FOUND_INDEX;
     private int earringSlotId = NOT_FOUND_INDEX;
@@ -54,12 +53,12 @@ public class RavengardContainerMenu {
         this.underlyingMenu = underlyingMenu;
         this.title = title;
         this.underlyingMenu.slots.forEach(this::handleSpecializedSlots);
-        this.items = new RavengardItem[this.underlyingMenu.slots.size()];
-        this.slots = new RavengardSlot[this.items.length];
         updateMenu();
     }
 
     public synchronized void updateMenu() {
+        this.slots = new RavengardSlot[this.underlyingMenu.slots.size()];
+        this.items = new RavengardItem[this.slots.length];
         for (int i = 0; i < this.underlyingMenu.slots.size(); i++) {
             Slot slot = this.underlyingMenu.slots.get(i);
             items[i] = RavengardItem.getOfOrDummy(slot.getItem());
