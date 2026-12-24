@@ -12,10 +12,10 @@ import java.util.List;
 
 public class SlotHighlighterManager {
     private static final List<SlotHighlighter> highlighters = new ArrayList<>();
+
     public static void init() {
         highlighters.add(new HealingHighlighter());
-
-        highlighters.add(new BestStatHighlighter());
+        highlighters.add(new BestItemsHighlighter());
         highlighters.add(new ProtectedItemHighlighter());
 
         highlighters.add(new CrownSwapHighlighter());
@@ -29,5 +29,4 @@ public class SlotHighlighterManager {
             highlighter.appendHighlights(ravengardMenu, highlights);
         highlights.forEach(highlight -> highlight.doHighlight(graphics, menu));
     }
-
 }

@@ -18,6 +18,7 @@ import java.util.function.BiFunction;
 
 import static de.redstonia.ravengard.Redgard.CONFIG;
 
+@Deprecated
 public class BestStatHighlighter implements SlotHighlighter {
 
     @Override
