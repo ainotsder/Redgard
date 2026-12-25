@@ -5,6 +5,7 @@ import de.redstonia.ravengard.commands.DevTestCommands;
 import de.redstonia.ravengard.item.NotARavengardItemException;
 import de.redstonia.ravengard.item.attribute.RavengardAttributeInstance;
 import de.redstonia.ravengard.item.type.RavengardItem;
+import de.redstonia.ravengard.item.type.Starrable;
 import de.redstonia.ravengard.item.type.Weapon;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.network.chat.Component;
@@ -12,7 +13,6 @@ import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 import java.util.Locale;
@@ -29,6 +29,7 @@ public class ItemTooltips {
     private static void extendItemTooltip(RavengardItem itemStack, List<Component> lore) {
         lineNumber = getLineNumberAfterAttributes(lore);
         addDpsToTooltip(itemStack, lore);
+        addStarUpgradesToTooltip(itemStack, lore);
         if (DevTestCommands.showParserExceptions)
             addExceptionToTooltip(itemStack, lore);
     }
@@ -50,15 +51,6 @@ public class ItemTooltips {
         lineNumber++;
     }
 
-    private static void addExceptionToTooltip(RavengardItem item, List<Component> lore) {
-        try {
-            if (item.isDummy())
-                RavengardItem.getOf(item.getItemStack());
-        } catch (NotARavengardItemException exception) {
-            lore.add(Component.literal("Parser Exception: " + exception.getMessage()));
-        }
-    }
-
     public static Component getDpsTooltip(float dps) {
         return Component.empty().withStyle(Style.EMPTY.withItalic(false).withColor(TextColor.RED))
                 .append(Component.literal(String.valueOf('\ue003')).withStyle(
@@ -67,5 +59,37 @@ public class ItemTooltips {
                         )))
                 .append(Component.literal(String.format(Locale.ENGLISH, "%.1f ", dps)))
                 .append(Component.translatable("redgard.features.dps").withColor(TextColor.WHITE));
+    }
+
+    private static void addStarUpgradesToTooltip(RavengardItem item, List<Component> lore) {
+        if (!Redgard.isInsideRavengard() || !CONFIG.displayStarrableUpgradesInItemTooltip)
+            return;
+        if (!(item instanceof Starrable))
+            return;
+        for (RavengardSlot slot : ItemEvaluation.getBestStarrableUpgradeSlots()) {
+            if (!item.getItemStack().equals(slot.item().getItemStack()) || ItemEvaluation.getBestEquipmentSlots().contains(slot))
+                continue;
+            lore.add(lineNumber, getStarUpgradeTooltip());
+            lineNumber++;
+            return;
+        }
+    }
+
+    public static Component getStarUpgradeTooltip() {
+        return Component.empty().withStyle(Style.EMPTY.withItalic(false).withColor(TextColor.DARK_PURPLE))
+                .append(Component.literal(String.valueOf('\uf254')).withStyle(
+                        Style.EMPTY.withFont(new FontDescription.Resource(
+                                Identifier.fromNamespaceAndPath("hypixel_ravengard", "ravengard"))
+                        )))
+                .append(Component.translatable("redgard.features.starrable_upgrade").withColor(TextColor.WHITE));
+    }
+
+    private static void addExceptionToTooltip(RavengardItem item, List<Component> lore) {
+        try {
+            if (item.isDummy())
+                RavengardItem.getOf(item.getItemStack());
+        } catch (NotARavengardItemException exception) {
+            lore.add(Component.literal("Parser Exception: " + exception.getMessage()));
+        }
     }
 }

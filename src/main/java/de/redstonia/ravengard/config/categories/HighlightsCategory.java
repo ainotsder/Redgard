@@ -37,6 +37,12 @@ public class HighlightsCategory {
                         .binding(defaults.bestStatHighlightColor, () -> config.bestStatHighlightColor, newValue -> config.bestStatHighlightColor = newValue)
                         .controller(opt -> ColorControllerBuilder.create(opt).allowAlpha(false))
                         .build())
+                .option(Option.<Color>createBuilder()
+                        .name(Component.translatable("redgard.config.highlights.item_upgrades.best_starrable"))
+                        .description(OptionDescription.of(Component.translatable("redgard.config.highlights.item_upgrades.best_starrable.description")))
+                        .binding(defaults.bestStarrableHighlightColor, () -> config.bestStarrableHighlightColor, newValue -> config.bestStarrableHighlightColor = newValue)
+                        .controller(opt -> ColorControllerBuilder.create(opt).allowAlpha(false))
+                        .build())
                 .build();
     }
 

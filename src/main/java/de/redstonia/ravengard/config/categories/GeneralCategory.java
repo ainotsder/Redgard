@@ -17,7 +17,7 @@ public class GeneralCategory {
         return ConfigCategory.createBuilder()
                 .name(Component.translatable("redgard.config.general"))
                 .group(inventoryButtonsGroup(defaults, config))
-                .group(dpsDisplayGroup(defaults, config))
+                .group(itemTooltipDisplayGroup(defaults, config))
                 .group(itemProtectionGroup(defaults, config))
                 .group(controlsGroup(defaults, config))
                 .build();
@@ -43,7 +43,7 @@ public class GeneralCategory {
                 .build();
     }
 
-    private static OptionGroup dpsDisplayGroup(RedgardConfig defaults, RedgardConfig config) {
+    private static OptionGroup itemTooltipDisplayGroup(RedgardConfig defaults, RedgardConfig config) {
         return OptionGroup.createBuilder()
                 .name(Component.translatable("redgard.config.general.item_tooltips"))
                 .description(OptionDescription.of(Component.translatable("redgard.config.general.item_tooltips.description")))
@@ -51,6 +51,12 @@ public class GeneralCategory {
                         .name(Component.translatable("redgard.config.general.item_tooltips.display_dps_tooltip"))
                         .description(OptionDescription.of(Component.translatable("redgard.config.general.item_tooltips.display_dps_tooltip.description")))
                         .binding(defaults.displayDpsInItemTooltip, () -> config.displayDpsInItemTooltip, newValue -> config.displayDpsInItemTooltip = newValue)
+                        .controller(opt -> BooleanControllerBuilder.create(opt).onOffFormatter().coloured(true))
+                        .build())
+                .option(Option.<Boolean>createBuilder()
+                        .name(Component.translatable("redgard.config.general.item_tooltips.display_starrable_upgrade_tooltip"))
+                        .description(OptionDescription.of(Component.translatable("redgard.config.general.item_tooltips.display_starrable_upgrade_tooltip.description")))
+                        .binding(defaults.displayStarrableUpgradesInItemTooltip, () -> config.displayStarrableUpgradesInItemTooltip, newValue -> config.displayStarrableUpgradesInItemTooltip = newValue)
                         .controller(opt -> BooleanControllerBuilder.create(opt).onOffFormatter().coloured(true))
                         .build())
                 .build();

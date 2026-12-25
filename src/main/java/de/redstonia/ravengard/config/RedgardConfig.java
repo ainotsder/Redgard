@@ -18,10 +18,16 @@ public class RedgardConfig {
     public boolean displayDpsInItemTooltip = true;
 
     @SerialEntry
+    public boolean displayStarrableUpgradesInItemTooltip = true;
+
+    @SerialEntry
     public boolean enableBestStatHighlighter = true;
 
     @SerialEntry
     public Color bestStatHighlightColor = new Color(0x00, 0x00, 0xFF);
+
+    @SerialEntry
+    public Color bestStarrableHighlightColor = new Color(0xAA, 0x00, 0xAA);
 
     @SerialEntry
     public boolean enableCrownValueHighlighter = true;
