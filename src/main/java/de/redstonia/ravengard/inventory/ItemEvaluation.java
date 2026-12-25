@@ -6,6 +6,7 @@ import de.redstonia.ravengard.item.tag.ItemType;
 import de.redstonia.ravengard.item.tag.RavengardClass;
 import de.redstonia.ravengard.item.type.*;
 
+import java.util.Comparator;
 import java.util.List;
 
 public class ItemEvaluation {
@@ -25,6 +26,15 @@ public class ItemEvaluation {
     private static RavengardSlot bestStarrableLeggingsSlot;
     private static RavengardSlot bestStarrableBootsSlot;
 
+    private static final Comparator<RavengardSlot> weaponComparator = Comparator.comparing(
+            slot -> ((Weapon) slot.item()).getDps());
+    private static final Comparator<RavengardSlot> armorComparator = Comparator.comparing(
+            slot -> ((Armor) slot.item()).getDefense());
+    private static final Comparator<RavengardSlot> starrableWeaponComparator = Comparator.comparing(
+            slot -> ((Weapon) slot.item()).getDps() / ((Starrable) slot.item()).getStatBoost());
+    private static final Comparator<RavengardSlot> starrableArmorComparator = Comparator.comparing(
+            slot -> ((Armor) slot.item()).getDefense() / ((Starrable) slot.item()).getStatBoost());
+
     public static void init() {
         ContainerEvents.ON_CONTAINER_UPDATE.register(ItemEvaluation::updateItemEvaluation);
     }
@@ -41,47 +51,25 @@ public class ItemEvaluation {
         return (int) Math.signum(item1.getAttributes().get(attribute).value() - item2.getAttributes().get(attribute).value());
     }
 
-    private static int compareArmor(Armor armorItem1, Armor armorItem2) {
-        return (int) Math.signum(armorItem1.getDefense() - armorItem2.getDefense());
-    }
-
-    private static int compareDamage(Weapon weaponItem1, Weapon weaponItem2) {
-        return (int) Math.signum(weaponItem1.getDps() - weaponItem2.getDps());
-    }
-
-    private static int compareStarrableArmor(Armor armorItem1, Armor armorItem2) {
-        return (int) Math.signum(armorItem1.getDefense() / ((Starrable) armorItem1).getStatBoost() - armorItem2.getDefense() / ((Starrable) armorItem2).getStatBoost());
-    }
-
-    private static int compareStarrableDamage(Weapon weaponItem1, Weapon weaponItem2) {
-        return (int) Math.signum(weaponItem1.getDps() / ((Starrable) weaponItem1).getStatBoost() - weaponItem2.getDps() / ((Starrable) weaponItem2).getStatBoost());
-    }
-
     private static void findBestEquipmentSlots(List<RavengardSlot> slots, RavengardClass selectedClass) {
         bestMeleeWeaponSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof MeleeWeapon)
-                .max((slot1, slot2) -> compareDamage((Weapon) slot1.item(), (Weapon) slot2.item()))
-                .orElse(RavengardSlot.EMPTY);
+                .max(weaponComparator).orElse(RavengardSlot.EMPTY);
         bestRangedWeaponSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof RangedWeapon)
-                .max((slot1, slot2) -> compareDamage((Weapon) slot1.item(), (Weapon) slot2.item()))
-                .orElse(RavengardSlot.EMPTY);
+                .max(weaponComparator).orElse(RavengardSlot.EMPTY);
         bestChestplateSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.CHESTPLATE))
-                .max((slot1, slot2) -> compareArmor((Armor) slot1.item(), (Armor) slot2.item()))
-                .orElse(RavengardSlot.EMPTY);
+                .max(armorComparator).orElse(RavengardSlot.EMPTY);
         bestLeggingsSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.LEGGINGS))
-                .max((slot1, slot2) -> compareArmor((Armor) slot1.item(), (Armor) slot2.item()))
-                .orElse(RavengardSlot.EMPTY);
+                .max(armorComparator).orElse(RavengardSlot.EMPTY);
         bestBootsSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.BOOTS))
-                .max((slot1, slot2) -> compareArmor((Armor) slot1.item(), (Armor) slot2.item()))
-                .orElse(RavengardSlot.EMPTY);
+                .max(armorComparator).orElse(RavengardSlot.EMPTY);
         bestShieldSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof Shield)
-                .max((slot1, slot2) -> compareArmor((Armor) slot1.item(), (Armor) slot2.item()))
-                .orElse(RavengardSlot.EMPTY);
+                .max(armorComparator).orElse(RavengardSlot.EMPTY);
         bestNecklaceSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof Accessory && slot.item().isOf(ItemType.NECKLACE))
                 .max((slot1, slot2) -> compareAttributes(slot1.item(), slot2.item(), RavengardAttribute.STAMINA_REGEN))
@@ -103,24 +91,19 @@ public class ItemEvaluation {
     private static void findBestStarrableUpgrades(List<RavengardSlot> slots, RavengardClass selectedClass) {
         bestStarrableMeleeWeaponSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof MeleeWeapon)
-                .max((slot1, slot2) -> compareStarrableDamage((Weapon) slot1.item(), (Weapon) slot2.item()))
-                .orElse(RavengardSlot.EMPTY);
+                .max(starrableWeaponComparator).orElse(RavengardSlot.EMPTY);
         bestStarrableRangedWeaponSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof RangedWeapon)
-                .max((slot1, slot2) -> compareStarrableDamage((Weapon) slot1.item(), (Weapon) slot2.item()))
-                .orElse(RavengardSlot.EMPTY);
+                .max(starrableWeaponComparator).orElse(RavengardSlot.EMPTY);
         bestStarrableChestplateSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.CHESTPLATE))
-                .max((slot1, slot2) -> compareStarrableArmor((Armor) slot1.item(), (Armor) slot2.item()))
-                .orElse(RavengardSlot.EMPTY);
+                .max(starrableArmorComparator).orElse(RavengardSlot.EMPTY);
         bestStarrableLeggingsSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.LEGGINGS))
-                .max((slot1, slot2) -> compareStarrableArmor((Armor) slot1.item(), (Armor) slot2.item()))
-                .orElse(RavengardSlot.EMPTY);
+                .max(starrableArmorComparator).orElse(RavengardSlot.EMPTY);
         bestStarrableBootsSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.BOOTS))
-                .max((slot1, slot2) -> compareStarrableArmor((Armor) slot1.item(), (Armor) slot2.item()))
-                .orElse(RavengardSlot.EMPTY);
+                .max(starrableArmorComparator).orElse(RavengardSlot.EMPTY);
     }
 
     public static List<RavengardSlot> getBestEquipmentSlots() {
