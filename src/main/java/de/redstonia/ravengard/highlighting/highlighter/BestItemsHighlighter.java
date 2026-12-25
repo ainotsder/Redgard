@@ -16,19 +16,7 @@ public class BestItemsHighlighter implements SlotHighlighter {
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
         if (!CONFIG.enableBestStatHighlighter)
             return;
-        RavengardSlot[] slots = new RavengardSlot[]{
-                ItemEvaluation.getBestMeleeWeaponSlot(),
-                ItemEvaluation.getBestRangedWeaponSlot(),
-                ItemEvaluation.getBestShieldSlot(),
-                ItemEvaluation.getBestChestplateSlot(),
-                ItemEvaluation.getBestLeggingsSlot(),
-                ItemEvaluation.getBestBootsSlot(),
-                ItemEvaluation.getBestNecklaceSlot(),
-                ItemEvaluation.getBestEarringSlot(),
-                ItemEvaluation.getBestBeltSlot(),
-                ItemEvaluation.getBestRingSlot(),
-        };
-        for (RavengardSlot slot : slots) {
+        for (RavengardSlot slot : ItemEvaluation.getBestEquipmentSlots()) {
             if (!slot.isEmpty())
                 highlights.add(new SlotHighlight(slot.slotId(), CONFIG.bestStatHighlightColor));
         }

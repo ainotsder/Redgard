@@ -5,6 +5,9 @@ import de.redstonia.ravengard.item.attribute.RavengardAttribute;
 import de.redstonia.ravengard.item.tag.ItemType;
 import de.redstonia.ravengard.item.type.*;
 
+import java.util.List;
+import java.util.Set;
+
 public class ItemEvaluation {
     private static RavengardSlot bestMeleeWeaponSlot;
     private static RavengardSlot bestRangedWeaponSlot;
@@ -23,8 +26,24 @@ public class ItemEvaluation {
 
     private static void updateItemEvaluation() {
         RavengardContainerMenu menu = RavengardContainerMenu.getContainerMenu();
-        final var selectedClass = InventoryButtons.getSelectedDisplayClass();
         final var slots = menu.slots();
+        findBestEquipmentSlots(slots);
+    }
+
+    private static int compareAttributes(RavengardItem item1, RavengardItem item2, RavengardAttribute attribute) {
+        return (int) Math.signum(item1.getAttributes().get(attribute).value() - item2.getAttributes().get(attribute).value());
+    }
+
+    private static int compareArmor(Armor armorItem1, Armor armorItem2) {
+        return (int) Math.signum(armorItem1.getDefense() - armorItem2.getDefense());
+    }
+
+    private static int compareDamage(Weapon weaponItem1, Weapon weaponItem2) {
+        return (int) Math.signum(weaponItem1.getDps() - weaponItem2.getDps());
+    }
+
+    private static void findBestEquipmentSlots(List<RavengardSlot> slots) {
+        final var selectedClass = InventoryButtons.getSelectedDisplayClass();
         bestMeleeWeaponSlot = slots.stream()
                 .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof MeleeWeapon)
                 .max((slot1, slot2) -> compareDamage((Weapon) slot1.item(), (Weapon) slot2.item()))
@@ -67,16 +86,19 @@ public class ItemEvaluation {
                 .orElse(RavengardSlot.EMPTY);
     }
 
-    private static int compareAttributes(RavengardItem item1, RavengardItem item2, RavengardAttribute attribute) {
-        return (int) Math.signum(item1.getAttributes().get(attribute).value() - item2.getAttributes().get(attribute).value());
-    }
-
-    private static int compareArmor(Armor armorItem1, Armor armorItem2) {
-        return (int) Math.signum(armorItem1.getDefense() - armorItem2.getDefense());
-    }
-
-    private static int compareDamage(Weapon weaponItem1, Weapon weaponItem2) {
-        return (int) Math.signum(weaponItem1.getDps() - weaponItem2.getDps());
+    public static Set<RavengardSlot> getBestEquipmentSlots() {
+        return Set.of(
+                getBestMeleeWeaponSlot(),
+                getBestRangedWeaponSlot(),
+                getBestShieldSlot(),
+                getBestChestplateSlot(),
+                getBestLeggingsSlot(),
+                getBestBootsSlot(),
+                getBestNecklaceSlot(),
+                getBestEarringSlot(),
+                getBestBeltSlot(),
+                getBestRingSlot()
+        );
     }
 
     public static RavengardSlot getBestMeleeWeaponSlot() {
