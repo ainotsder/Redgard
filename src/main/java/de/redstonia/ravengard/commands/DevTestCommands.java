@@ -12,6 +12,7 @@ import de.redstonia.ravengard.item.type.RavengardItem;
 import de.redstonia.ravengard.team.Players;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -60,7 +61,6 @@ public class DevTestCommands {
         var listTeamPlayers = ClientCommands.literal("listTeamPlayers")
                 .executes(DevTestCommands::listTeamPlayers);
         var listNearbyPlayers = ClientCommands.literal("listNearbyPlayers")
-                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .executes(DevTestCommands::listNearbyPlayers);
 
         debugCategory.then(devtestCommand);
@@ -71,9 +71,10 @@ public class DevTestCommands {
         debugCategory.then(printInventory);
         debugCategory.then(parseHandItem);
         debugCategory.then(toggleShowParserExceptions);
-        debugCategory.then(listTeamPlayers);
-        debugCategory.then(listNearbyPlayers);
-
+        if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
+            debugCategory.then(listTeamPlayers);
+            debugCategory.then(listNearbyPlayers);
+        }
         headCategory.then(debugCategory);
 
         dispatcher.register(headCategory);

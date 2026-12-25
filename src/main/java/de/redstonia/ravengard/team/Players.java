@@ -17,6 +17,14 @@ public class Players {
         return players;
     }
 
+    public static List<RavengardPlayer> getTeamPlayers() {
+        return getPlayers().stream()
+                .filter(LivingEntity::isCurrentlyGlowing)
+                .map(player -> new RavengardPlayer(player, true))
+                .toList();
+    }
+
+    @Deprecated
     public static List<RavengardPlayer> getNearbyPlayers() {
         return getPlayers().stream()
                 .filter(player ->
@@ -28,13 +36,7 @@ public class Players {
                 .toList();
     }
 
-    public static List<RavengardPlayer> getTeamPlayers() {
-        return getPlayers().stream()
-                .filter(LivingEntity::isCurrentlyGlowing)
-                .map(player -> new RavengardPlayer(player, true))
-                .toList();
-    }
-
+    @Deprecated
     public static List<RavengardPlayer> getTeamAndNearbyPlayers() {
         return Stream.concat(Players.getTeamPlayers().stream(), Players.getNearbyPlayers().stream()).toList();
     }
