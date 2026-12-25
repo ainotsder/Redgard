@@ -59,8 +59,10 @@ public class DevTestCommands {
                 .then(ClientCommands.argument("enable", BoolArgumentType.bool())
                         .executes(DevTestCommands::toggleShowParserExceptions));
         var listTeamPlayers = ClientCommands.literal("listTeamPlayers")
+                .requires(_ -> FabricLoader.getInstance().isDevelopmentEnvironment())
                 .executes(DevTestCommands::listTeamPlayers);
         var listNearbyPlayers = ClientCommands.literal("listNearbyPlayers")
+                .requires(_ -> FabricLoader.getInstance().isDevelopmentEnvironment())
                 .executes(DevTestCommands::listNearbyPlayers);
 
         debugCategory.then(devtestCommand);
@@ -71,10 +73,9 @@ public class DevTestCommands {
         debugCategory.then(printInventory);
         debugCategory.then(parseHandItem);
         debugCategory.then(toggleShowParserExceptions);
-        if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
-            debugCategory.then(listTeamPlayers);
-            debugCategory.then(listNearbyPlayers);
-        }
+        debugCategory.then(listTeamPlayers);
+        debugCategory.then(listNearbyPlayers);
+
         headCategory.then(debugCategory);
 
         dispatcher.register(headCategory);
