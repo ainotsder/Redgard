@@ -59,6 +59,12 @@ public class GeneralCategory {
                         .binding(defaults.displayStarrableUpgradesInItemTooltip, () -> config.displayStarrableUpgradesInItemTooltip, newValue -> config.displayStarrableUpgradesInItemTooltip = newValue)
                         .controller(opt -> BooleanControllerBuilder.create(opt).onOffFormatter().coloured(true))
                         .build())
+                .option(Option.<Boolean>createBuilder()
+                        .name(Component.translatable("redgard.config.general.item_tooltips.display_teammate_upgrade_tooltip"))
+                        .description(OptionDescription.of(Component.translatable("redgard.config.general.item_tooltips.display_teammate_upgrade_tooltip.description")))
+                        .binding(defaults.displayTeammateUpgradesInItemTooltip, () -> config.displayTeammateUpgradesInItemTooltip, newValue -> config.displayTeammateUpgradesInItemTooltip = newValue)
+                        .controller(opt -> BooleanControllerBuilder.create(opt).onOffFormatter().coloured(true))
+                        .build())
                 .build();
     }
 

@@ -46,7 +46,11 @@ public class RavengardPlayer {
     }
 
     public List<RavengardItem> getEquippedItems() {
-        return List.of(getHelmetItem(), getChestplateItem(), getLeggingsItem(), getBootsItem(), getShieldItem());
+        return List.of(getMainhandItem(), getChestplateItem(), getLeggingsItem(), getBootsItem(), getShieldItem());
+    }
+
+    public RavengardItem getMainhandItem() {
+        return RavengardItem.getOfOrDummy(player.getItemBySlot(EquipmentSlot.MAINHAND));
     }
 
     public RavengardItem getHelmetItem() {

@@ -43,6 +43,12 @@ public class HighlightsCategory {
                         .binding(defaults.bestStarrableHighlightColor, () -> config.bestStarrableHighlightColor, newValue -> config.bestStarrableHighlightColor = newValue)
                         .controller(opt -> ColorControllerBuilder.create(opt).allowAlpha(false))
                         .build())
+                .option(Option.<Color>createBuilder()
+                        .name(Component.translatable("redgard.config.highlights.item_upgrades.best_teammate_upgrades"))
+                        .description(OptionDescription.of(Component.translatable("redgard.config.highlights.item_upgrades.best_teammate_upgrades.description")))
+                        .binding(defaults.bestTeammateUpgradeHighlightColor, () -> config.bestTeammateUpgradeHighlightColor, newValue -> config.bestTeammateUpgradeHighlightColor = newValue)
+                        .controller(opt -> ColorControllerBuilder.create(opt).allowAlpha(false))
+                        .build())
                 .build();
     }
 

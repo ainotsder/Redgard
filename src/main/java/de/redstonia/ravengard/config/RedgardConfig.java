@@ -21,6 +21,9 @@ public class RedgardConfig {
     public boolean displayStarrableUpgradesInItemTooltip = true;
 
     @SerialEntry
+    public boolean displayTeammateUpgradesInItemTooltip = true;
+
+    @SerialEntry
     public boolean enableBestStatHighlighter = true;
 
     @SerialEntry
@@ -28,6 +31,9 @@ public class RedgardConfig {
 
     @SerialEntry
     public Color bestStarrableHighlightColor = new Color(0xAA, 0x00, 0xAA);
+
+    @SerialEntry
+    public Color bestTeammateUpgradeHighlightColor = new Color(0x55, 0xFF, 0xFF);
 
     @SerialEntry
     public boolean enableCrownValueHighlighter = true;
