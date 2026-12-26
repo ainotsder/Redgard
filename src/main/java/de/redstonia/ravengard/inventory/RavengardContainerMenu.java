@@ -10,9 +10,11 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static de.redstonia.ravengard.Redgard.CLIENT;
+import static de.redstonia.ravengard.Redgard.LOGGER;
 import static net.minecraft.world.entity.player.Inventory.NOT_FOUND_INDEX;
 
 public class RavengardContainerMenu {
@@ -107,7 +109,7 @@ public class RavengardContainerMenu {
     }
 
     public Slot getMcSlot(int globalSlotId) {
-        return this.underlyingMenu.getSlot(globalSlotId);
+        return globalSlotId != NOT_FOUND_INDEX ? this.underlyingMenu.getSlot(globalSlotId) : null;
     }
 
     public synchronized List<RavengardItem> items() {

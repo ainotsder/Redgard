@@ -11,8 +11,10 @@ public record RavengardSlot(RavengardContainerMenu menu, int slotId, RavengardIt
     public static final RavengardSlot EMPTY = new RavengardSlot(null, NOT_FOUND_INDEX, RavengardItem.getOfOrDummy(ItemStack.EMPTY));
 
     public boolean isPlayerInventory() {
-        assert CLIENT.player != null;
-        return CLIENT.player.getInventory().equals(getAsMcSlot().container);
+        Slot slot = getAsMcSlot();
+        if (slot == null || CLIENT.player == null)
+            return false;
+        return CLIENT.player.getInventory().equals(slot.container);
     }
 
     public boolean isEmpty() {
@@ -24,6 +26,9 @@ public record RavengardSlot(RavengardContainerMenu menu, int slotId, RavengardIt
     }
 
     public int getLocalSlotId() {
-        return getAsMcSlot().getContainerSlot();
+        Slot slot = getAsMcSlot();
+        if (slot == null)
+            return NOT_FOUND_INDEX;
+        return slot.getContainerSlot();
     }
 }

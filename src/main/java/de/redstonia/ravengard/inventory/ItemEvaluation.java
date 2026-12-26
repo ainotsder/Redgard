@@ -55,75 +55,77 @@ public class ItemEvaluation {
     }
 
     private static Map<EquipmentSlots, RavengardSlot> findBestEquipmentSlots(List<RavengardSlot> slots, RavengardClass selectedClass) {
+        slots = slots.reversed().stream().filter(slot -> slot.item().isFor(selectedClass)).toList();
         return Map.of(
                 EquipmentSlots.MELEE,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof MeleeWeapon)
+                        .filter(slot -> slot.item() instanceof MeleeWeapon)
                         .max(weaponComparator).orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.RANGE,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof RangedWeapon)
+                        .filter(slot -> slot.item() instanceof RangedWeapon)
                         .max(weaponComparator).orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.CHESTPLATE,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.CHESTPLATE))
+                        .filter(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.CHESTPLATE))
                         .max(armorComparator).orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.LEGGINGS,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.LEGGINGS))
+                        .filter(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.LEGGINGS))
                         .max(armorComparator).orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.BOOTS,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.BOOTS))
+                        .filter(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.BOOTS))
                         .max(armorComparator).orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.SHIELD,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof Shield)
+                        .filter(slot -> slot.item() instanceof Shield)
                         .max(armorComparator).orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.NECKLACE,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof Accessory && slot.item().isOf(ItemType.NECKLACE))
+                        .filter(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.NECKLACE))
                         .max((slot1, slot2) -> compareAttributes(slot1, slot2, RavengardAttribute.STAMINA_REGEN))
                         .orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.EARRING,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof Accessory && slot.item().isOf(ItemType.EARRING))
+                        .filter(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.EARRING))
                         .max((slot1, slot2) -> compareAttributes(slot1, slot2, RavengardAttribute.ABILITY_COOLDOWN_REDUCTION))
                         .orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.BELT,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof Accessory && slot.item().isOf(ItemType.BELT))
+                        .filter(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.BELT))
                         .max((slot1, slot2) -> compareAttributes(slot1, slot2, RavengardAttribute.DEFENSE))
                         .orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.RING,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof Accessory && slot.item().isOf(ItemType.RING))
+                        .filter(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.RING))
                         .max((slot1, slot2) -> compareAttributes(slot1, slot2, RavengardAttribute.ATTACK_DAMAGE))
                         .orElse(RavengardSlot.EMPTY)
         );
     }
 
     private static Map<EquipmentSlots, RavengardSlot> findBestStarrableUpgrades(List<RavengardSlot> slots, RavengardClass selectedClass) {
+        slots = slots.reversed().stream().filter(slot -> slot.item().isFor(selectedClass)).toList();
         return Map.of(
                 EquipmentSlots.MELEE,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof MeleeWeapon)
+                        .filter(slot -> slot.item() instanceof MeleeWeapon)
                         .max(starrableWeaponComparator).orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.RANGE,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof RangedWeapon)
+                        .filter(slot -> slot.item() instanceof RangedWeapon)
                         .max(starrableWeaponComparator).orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.CHESTPLATE,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.CHESTPLATE))
+                        .filter(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.CHESTPLATE))
                         .max(starrableArmorComparator).orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.LEGGINGS,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.LEGGINGS))
+                        .filter(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.LEGGINGS))
                         .max(starrableArmorComparator).orElse(RavengardSlot.EMPTY),
                 EquipmentSlots.BOOTS,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.BOOTS))
+                        .filter(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.BOOTS))
                         .max(starrableArmorComparator).orElse(RavengardSlot.EMPTY)
         );
     }
@@ -132,40 +134,38 @@ public class ItemEvaluation {
         Map<EquipmentSlots, RavengardSlot> possibleUpgrades = new HashMap<>();
         slots = Stream.concat(
                         player.getEquippedItems().stream().map(item -> new RavengardSlot(null, NOT_FOUND_INDEX, item)),
-                        slots.stream().filter(slot -> !(getBestEquipmentSlots().containsValue(slot) && getBestStarrableUpgradeSlots().containsValue(slot)))
+                        slots.stream().filter(slot -> slot.item().isFor(player.getSelectedClass()) && !(getBestEquipmentSlots().containsValue(slot) && getBestStarrableUpgradeSlots().containsValue(slot)))
                 ).toList();
-        RavengardClass selectedClass = player.getSelectedClass();
         if (player.getMainhandItem() instanceof Weapon)
             possibleUpgrades.put(
                     player.getMainhandItem() instanceof MeleeWeapon ? EquipmentSlots.MELEE : EquipmentSlots.RANGE,
                     slots.stream()
-                            .filter(slot -> slot.item().isFor(selectedClass) &&
-                                    ((player.getMainhandItem() instanceof MeleeWeapon && slot.item() instanceof MeleeWeapon) || (player.getMainhandItem() instanceof RangedWeapon && slot.item() instanceof RangedWeapon)))
+                            .filter(slot -> ((player.getMainhandItem() instanceof MeleeWeapon && slot.item() instanceof MeleeWeapon) || (player.getMainhandItem() instanceof RangedWeapon && slot.item() instanceof RangedWeapon)))
                             .max(weaponComparator).orElse(RavengardSlot.EMPTY)
             );
         possibleUpgrades.put(
                 EquipmentSlots.CHESTPLATE,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.CHESTPLATE))
+                        .filter(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.CHESTPLATE))
                         .max(armorComparator).orElse(RavengardSlot.EMPTY)
         );
         possibleUpgrades.put(
                 EquipmentSlots.LEGGINGS,
                 slots.stream()
-                        .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.LEGGINGS))
+                        .filter(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.LEGGINGS))
                         .max(armorComparator).orElse(RavengardSlot.EMPTY)
         );
         possibleUpgrades.put(
                 EquipmentSlots.BOOTS,
                 slots.stream()
-                .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.BOOTS))
+                .filter(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.BOOTS))
                 .max(armorComparator).orElse(RavengardSlot.EMPTY)
         );
-        if (selectedClass == RavengardClass.KNIGHT)
+        if (player.getSelectedClass() == RavengardClass.KNIGHT)
             possibleUpgrades.put(
                     EquipmentSlots.SHIELD,
                     slots.stream()
-                            .filter(slot -> slot.item().isFor(selectedClass) && slot.item() instanceof Shield)
+                            .filter(slot -> slot.item() instanceof Shield)
                             .max(armorComparator).orElse(RavengardSlot.EMPTY)
             );
 
