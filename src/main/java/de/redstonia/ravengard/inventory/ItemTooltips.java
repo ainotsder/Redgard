@@ -66,8 +66,8 @@ public class ItemTooltips {
             return;
         if (!(item instanceof Starrable))
             return;
-        for (RavengardSlot slot : ItemEvaluation.getBestStarrableUpgradeSlots()) {
-            if (!item.getItemStack().equals(slot.item().getItemStack()) || ItemEvaluation.getBestEquipmentSlots().contains(slot))
+        for (RavengardSlot slot : ItemEvaluation.getBestStarrableUpgradeSlots().values()) {
+            if (!item.getItemStack().equals(slot.item().getItemStack()) || ItemEvaluation.getBestEquipmentSlots().containsValue(slot))
                 continue;
             lore.add(lineNumber, getStarUpgradeTooltip());
             lineNumber++;

@@ -15,12 +15,12 @@ public class BestItemsHighlighter implements SlotHighlighter {
     @Override
     public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
         if (CONFIG.enableBestStatHighlighter)
-            for (RavengardSlot slot : ItemEvaluation.getBestEquipmentSlots()) {
+            for (RavengardSlot slot : ItemEvaluation.getBestEquipmentSlots().values()) {
                 if (!slot.isEmpty())
                     highlights.add(new SlotHighlight(slot.slotId(), CONFIG.bestStatHighlightColor));
             }
         if (CONFIG.displayStarrableUpgradesInItemTooltip)
-            for (RavengardSlot slot : ItemEvaluation.getBestStarrableUpgradeSlots()) {
+            for (RavengardSlot slot : ItemEvaluation.getBestStarrableUpgradeSlots().values()) {
                 if (!slot.isEmpty() && !getAlreadyHighlightedSlotIds(highlights).contains(slot.slotId()))
                     highlights.add(new SlotHighlight(slot.slotId(), CONFIG.bestStarrableHighlightColor));
             }
