@@ -1,4 +1,4 @@
-- Inventory buttons now show the selected class of team players
-- Several improvements and bugfixes for the item highlighters
-  - Fixed wrong highlight when having the best weapon in slot 0
-  - Added support for parsing blueprint items and highlight them
+- Added a highlighter for showing items which are better than current ones after applying a star
+- Added a highlighter for items which might be an upgrade for a teammate
+- Added a highlighter for trinkets in sell GUIs
+- Fixed some issues and refactored lots of internal stuff
