@@ -21,7 +21,7 @@ public class ZeroCrownHighlighter implements SlotHighlighter {
                 .filter(slot ->
                         slot.isPlayerInventory() && !ItemProtection.isItemProtected(slot.item()) && !slot.item().isDummy() && !slot.item().isOf(ItemCategory.CONSUMABLES) && !highlightedIds.contains(slot.slotId()) && slot.item().getCrownValue() <= 0)
                 .toList();
-        for(var slot : zeroCrownSlots)
+        for (var slot : zeroCrownSlots)
             highlights.add(new SlotHighlight(slot.slotId(), CONFIG.zeroCrownsColor));
         if (!zeroCrownSlots.isEmpty() || !menu.isPlayerInventory())
             return;

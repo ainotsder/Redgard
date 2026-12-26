@@ -18,26 +18,23 @@ public class HealingHighlighter implements SlotHighlighter {
         if (!CONFIG.enableConsumablesHighlighter)
             return;
         var healingSlots = getHealingSlots(menu);
-        if(healingSlots.isEmpty())
+        if (healingSlots.isEmpty())
             return;
-        if(menu.isShopGUI()) {
+        if (menu.isShopGUI()) {
             highlights.add(new SlotHighlight(healingSlots.getFirst(), CONFIG.bestHealColor));
             return;
         }
-        for(int i = 0; i < healingSlots.size(); i++) {
+        for (int i = 0; i < healingSlots.size(); i++) {
             var healingSlot = healingSlots.get(i);
-            if(i < 3)
-                highlights.add(new SlotHighlight(healingSlot, CONFIG.bestHealColor));
-            else
-                highlights.add(new SlotHighlight(healingSlot, CONFIG.healColor));
+            highlights.add(new SlotHighlight(healingSlot, i < 3 ? CONFIG.bestHealColor : CONFIG.healColor));
         }
     }
 
     public List<Integer> getHealingSlots(RavengardContainerMenu menu) {
         List<Integer> healingSlots = new ArrayList<>(3);
-        for(int slotId = 0; slotId < menu.size(); slotId++) {
+        for (int slotId = 0; slotId < menu.size(); slotId++) {
             if (menu.getItem(slotId) instanceof Consumable consumable)
-                if(consumable.isHealing())
+                if (consumable.isHealing())
                     healingSlots.add(slotId);
         }
         healingSlots.sort(Comparator.comparingDouble(index -> ((Consumable) menu.getItem((int)index)).healing.getHealingEffectiveness()).reversed());
