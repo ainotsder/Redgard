@@ -39,7 +39,7 @@ public class CrownSwapHighlighter implements SlotHighlighter {
                     highlights.add(new SlotHighlight(playerSlot.slotId(), CONFIG.swapCrownsColor));
             }
         } else if (menu.isShopGUI())
-            for (RavengardSlot slot : menu.slots().stream().filter(slot -> !highlightedIds.contains(slot.slotId()) && slot.isPlayerInventory() && !slot.item().isOf(ItemType.TRINKET)).toList())
+            for (RavengardSlot slot : menu.slots().stream().filter(slot -> !highlightedIds.contains(slot.slotId()) && slot.isPlayerInventory() && slot.item().isOf(ItemType.TRINKET)).toList())
                 highlights.add(new SlotHighlight(slot.slotId(), CONFIG.swapCrownsColor));
     }
 }
