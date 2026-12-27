@@ -26,7 +26,6 @@ public class BestItemsHighlighter implements SlotHighlighter {
                 if (!slot.isEmpty() && !getAlreadyHighlightedSlotIds(highlights).contains(slot.slotId()))
                     highlights.add(new SlotHighlight(slot.slotId(), CONFIG.bestStarrableHighlightColor));
             }
-
         if (CONFIG.displayTeammateUpgradesInItemTooltip && Redgard.getSelectedClass().equals(InventoryButtons.getSelectedDisplayClass()))
             for (Map.Entry<RavengardPlayer, Map<EquipmentSlots, RavengardSlot>> player : ItemEvaluation.getTeammateEquipmentUpgradeSlots().entrySet()) {
                 for (RavengardSlot slot : player.getValue().values()) {

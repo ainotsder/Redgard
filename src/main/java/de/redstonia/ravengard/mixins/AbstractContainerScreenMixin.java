@@ -75,6 +75,7 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     )
     private void redgard$onContainerOpen(AbstractContainerMenu menu, Inventory inventory, Component title, int imageWidth, int imageHeight, CallbackInfo ci) {
         ContainerEvents.ON_CONTAINER_CHANGE.invoker().onContainerChange(menu, inventory, title);
+        ContainerEvents.ON_CONTAINER_UPDATE.invoker().onContainerUpdate();
     }
 
     @Inject(
@@ -118,7 +119,8 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
                 return;
             if (DevTestCommands.renderContainerInfo)
                 redgard$renderContainerInfo(graphics);
-            SlotHighlighterManager.render(graphics, this.menu, super.getTitle());
+            if (RavengardContainerMenu.isContainerMenuOpen())
+                SlotHighlighterManager.render(graphics, this.menu, super.getTitle());
         } catch (Exception e) {
             Redgard.LOGGER.error("Prevented UI crash: ", e);
         }

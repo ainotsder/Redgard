@@ -4,17 +4,16 @@ import de.redstonia.ravengard.events.ContainerEvents;
 import de.redstonia.ravengard.item.type.RavengardItem;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static de.redstonia.ravengard.Redgard.CLIENT;
-import static de.redstonia.ravengard.Redgard.LOGGER;
 import static net.minecraft.world.entity.player.Inventory.NOT_FOUND_INDEX;
 
 public class RavengardContainerMenu {
@@ -58,13 +57,21 @@ public class RavengardContainerMenu {
         updateMenu();
     }
 
-    public synchronized void updateMenu() {
-        this.slots = new RavengardSlot[this.underlyingMenu.slots.size()];
+    private synchronized void updateMenu() {
+        this.slots = new RavengardSlot[this.underlyingMenu.slots.size() + (!isPlayerInventory() ? 5 : 0)];
         this.items = new RavengardItem[this.slots.length];
         for (int i = 0; i < this.underlyingMenu.slots.size(); i++) {
             Slot slot = this.underlyingMenu.slots.get(i);
             items[i] = RavengardItem.getOfOrDummy(slot.getItem());
             slots[i] = new RavengardSlot(this, i, items[i]);
+        }
+        // TODO There has to be a better solution for including equipment in non player inventory screens than this
+        if (!isPlayerInventory()) {
+            var equipmentSlots = new EquipmentSlot[]{EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD, EquipmentSlot.OFFHAND};
+            for (int i = 0; i < 5; i++) {
+                items[i + this.underlyingMenu.slots.size()] = RavengardItem.getOfOrDummy(playerInventory.player.getItemBySlot(equipmentSlots[i]));
+                slots[i + this.underlyingMenu.slots.size()] = new RavengardSlot(this, NOT_FOUND_INDEX, items[i + this.underlyingMenu.slots.size()]);
+            }
         }
     }
 
