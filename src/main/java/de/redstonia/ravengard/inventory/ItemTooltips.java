@@ -17,7 +17,6 @@ import net.minecraft.resources.Identifier;
 
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 
 import static de.redstonia.ravengard.Redgard.CONFIG;
 import static net.minecraft.world.entity.player.Inventory.NOT_FOUND_INDEX;
@@ -91,11 +90,11 @@ public class ItemTooltips {
     private static void addTeammateUpgradesToTooltip(RavengardItem item, List<Component> lore) {
         if (!Redgard.isInsideRavengard() || !CONFIG.displayTeammateUpgradesInItemTooltip)
             return;
-        for (Map.Entry<RavengardPlayer, Map<EquipmentSlots, RavengardSlot>> player : ItemEvaluation.getTeammateEquipmentUpgradeSlots().entrySet()) {
-            for (RavengardSlot slot : player.getValue().values()) {
+        for (ItemEvaluation.TeammateUpgrades player : ItemEvaluation.getTeammateEquipmentUpgradeSlots()) {
+            for (RavengardSlot slot : player.upgrades().values()) {
                 if (slot.slotId() == NOT_FOUND_INDEX || !item.getItemStack().equals(slot.item().getItemStack()) || ItemEvaluation.getBestEquipmentSlots().containsValue(slot))
                     continue;
-                lore.add(lineNumber, getTeammateUpgradeTooltip(player.getKey()));
+                lore.add(lineNumber, getTeammateUpgradeTooltip(player.player()));
                 lineNumber++;
                 return;
             }
