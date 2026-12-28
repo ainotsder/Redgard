@@ -102,16 +102,16 @@ public class ItemEvaluation {
                 new BestItemFinder(slot -> slot.item() instanceof RangedWeapon, weaponComparator).find(slots),
                 EquipmentSlots.CHESTPLATE,
                 new BestItemFinder(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.CHESTPLATE), armorComparator)
-                        .find(slots, new RavengardSlot(null, NOT_FOUND_INDEX, menu.getChestplateItem())),
+                        .find(slots, menu.isPlayerInventory() ? RavengardSlot.EMPTY : new RavengardSlot(null, NOT_FOUND_INDEX, menu.getChestplateItem())),
                 EquipmentSlots.LEGGINGS,
                 new BestItemFinder(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.LEGGINGS), armorComparator)
-                        .find(slots, new RavengardSlot(null, NOT_FOUND_INDEX, menu.getLeggingsItem())),
+                        .find(slots, menu.isPlayerInventory() ? RavengardSlot.EMPTY : new RavengardSlot(null, NOT_FOUND_INDEX, menu.getLeggingsItem())),
                 EquipmentSlots.BOOTS,
                 new BestItemFinder(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.BOOTS), armorComparator)
-                        .find(slots, new RavengardSlot(null, NOT_FOUND_INDEX, menu.getBootsItem())),
+                        .find(slots, menu.isPlayerInventory() ? RavengardSlot.EMPTY : new RavengardSlot(null, NOT_FOUND_INDEX, menu.getBootsItem())),
                 EquipmentSlots.SHIELD,
                 new BestItemFinder(slot -> slot.item() instanceof Shield, armorComparator)
-                        .find(slots, new RavengardSlot(null, NOT_FOUND_INDEX, menu.getShieldItem())),
+                        .find(slots, menu.isPlayerInventory() ? RavengardSlot.EMPTY : new RavengardSlot(null, NOT_FOUND_INDEX, menu.getShieldItem())),
                 EquipmentSlots.NECKLACE,
                 new BestItemFinder(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.NECKLACE), staminaRegenAttributeComparator).find(slots),
                 EquipmentSlots.EARRING,
@@ -124,6 +124,7 @@ public class ItemEvaluation {
     }
 
     private static Map<EquipmentSlots, RavengardSlot> findBestStarrableUpgrades(List<RavengardSlot> slots, RavengardClass selectedClass) {
+        RavengardContainerMenu menu = RavengardContainerMenu.getContainerMenu();
         slots = slots.reversed().stream().filter(slot -> slot.item().isFor(selectedClass)).toList();
         return Map.of(
                 EquipmentSlots.MELEE,
@@ -131,11 +132,14 @@ public class ItemEvaluation {
                 EquipmentSlots.RANGE,
                 new BestItemFinder(slot -> slot.item() instanceof RangedWeapon, starrableWeaponComparator).find(slots),
                 EquipmentSlots.CHESTPLATE,
-                new BestItemFinder(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.CHESTPLATE), starrableArmorComparator).find(slots),
+                new BestItemFinder(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.CHESTPLATE), starrableArmorComparator)
+                        .find(slots, menu.isPlayerInventory() ? RavengardSlot.EMPTY : new RavengardSlot(null, NOT_FOUND_INDEX, menu.getChestplateItem())),
                 EquipmentSlots.LEGGINGS,
-                new BestItemFinder(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.LEGGINGS), starrableArmorComparator).find(slots),
+                new BestItemFinder(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.LEGGINGS), starrableArmorComparator)
+                        .find(slots, menu.isPlayerInventory() ? RavengardSlot.EMPTY : new RavengardSlot(null, NOT_FOUND_INDEX, menu.getLeggingsItem())),
                 EquipmentSlots.BOOTS,
-                new BestItemFinder(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.BOOTS), starrableArmorComparator).find(slots)
+                new BestItemFinder(slot -> slot.item() instanceof ArmorPiece && slot.item().isOf(ItemType.BOOTS), starrableArmorComparator)
+                        .find(slots, menu.isPlayerInventory() ? RavengardSlot.EMPTY : new RavengardSlot(null, NOT_FOUND_INDEX, menu.getBootsItem()))
                 );
     }
 
