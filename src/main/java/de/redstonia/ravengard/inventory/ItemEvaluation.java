@@ -115,11 +115,11 @@ public class ItemEvaluation {
                 EquipmentSlots.NECKLACE,
                 new BestItemFinder(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.NECKLACE), staminaRegenAttributeComparator).find(slots),
                 EquipmentSlots.EARRING,
-                new BestItemFinder(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.NECKLACE), cooldownReductionAttributeComparator).find(slots),
+                new BestItemFinder(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.EARRING), cooldownReductionAttributeComparator).find(slots),
                 EquipmentSlots.BELT,
-                new BestItemFinder(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.NECKLACE), defenseAttributeComparator).find(slots),
+                new BestItemFinder(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.BELT), defenseAttributeComparator).find(slots),
                 EquipmentSlots.RING,
-                new BestItemFinder(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.NECKLACE), attackDamageAttributeComparator).find(slots)
+                new BestItemFinder(slot -> slot.item() instanceof Accessory && slot.item().isOf(ItemType.RING), attackDamageAttributeComparator).find(slots)
         );
     }
 
