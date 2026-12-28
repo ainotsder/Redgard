@@ -2,6 +2,7 @@ package de.redstonia.ravengard.inventory;
 
 import de.redstonia.ravengard.events.ContainerEvents;
 import de.redstonia.ravengard.item.type.RavengardItem;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -231,7 +232,7 @@ public class RavengardContainerMenu {
     }
 
     public boolean isPlayerInventory() {
-        return CLIENT.gui.screen() instanceof InventoryScreen;
+        return CLIENT.gui.screen() instanceof InventoryScreen || CLIENT.gui.screen() instanceof CreativeModeInventoryScreen;
     }
 
     public boolean isInventoryFull() {
