@@ -22,9 +22,10 @@ import static de.redstonia.ravengard.Redgard.CONFIG;
 public class BestStatHighlighter implements SlotHighlighter {
 
     @Override
-    public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
+    public void appendHighlights(List<SlotHighlight> highlights) {
         if (!CONFIG.enableBestStatHighlighter)
             return;
+        var menu = RavengardContainerMenu.getContainerMenu();
         final var selectedClass = InventoryButtons.getSelectedDisplayClass();
         var bestItems = getBestItemHandlers(menu);
 

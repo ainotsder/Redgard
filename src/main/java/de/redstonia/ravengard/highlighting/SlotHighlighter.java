@@ -1,14 +1,13 @@
 package de.redstonia.ravengard.highlighting;
 
-import de.redstonia.ravengard.inventory.RavengardContainerMenu;
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 
 public interface SlotHighlighter {
-    void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights);
+
+    void appendHighlights(List<SlotHighlight> highlights);
 
     default Set<Integer> getAlreadyHighlightedSlotIds(List<SlotHighlight> highlights) {
         final Set<Integer> alreadyHighlighted = new HashSet<>(highlights.size());

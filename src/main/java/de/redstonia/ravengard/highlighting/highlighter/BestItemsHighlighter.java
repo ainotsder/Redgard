@@ -4,10 +4,8 @@ import de.redstonia.ravengard.Redgard;
 import de.redstonia.ravengard.highlighting.SlotHighlight;
 import de.redstonia.ravengard.highlighting.SlotHighlighter;
 import de.redstonia.ravengard.inventory.*;
-import de.redstonia.ravengard.team.RavengardPlayer;
 
 import java.util.List;
-import java.util.Map;
 
 import static de.redstonia.ravengard.Redgard.CONFIG;
 import static net.minecraft.world.entity.player.Inventory.NOT_FOUND_INDEX;
@@ -15,7 +13,7 @@ import static net.minecraft.world.entity.player.Inventory.NOT_FOUND_INDEX;
 public class BestItemsHighlighter implements SlotHighlighter {
 
     @Override
-    public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
+    public void appendHighlights(List<SlotHighlight> highlights) {
         if (CONFIG.enableBestStatHighlighter)
             for (RavengardSlot slot : ItemEvaluation.getBestEquipmentSlots().values()) {
                 if (!slot.isEmpty())
@@ -27,8 +25,8 @@ public class BestItemsHighlighter implements SlotHighlighter {
                     highlights.add(new SlotHighlight(slot.slotId(), CONFIG.bestStarrableHighlightColor));
             }
         if (CONFIG.displayTeammateUpgradesInItemTooltip && Redgard.getSelectedClass().equals(InventoryButtons.getSelectedDisplayClass()))
-            for (Map.Entry<RavengardPlayer, Map<EquipmentSlots, RavengardSlot>> player : ItemEvaluation.getTeammateEquipmentUpgradeSlots().entrySet()) {
-                for (RavengardSlot slot : player.getValue().values()) {
+            for (ItemEvaluation.TeammateUpgrades player : ItemEvaluation.getTeammateEquipmentUpgradeSlots()) {
+                for (RavengardSlot slot : player.upgrades().values()) {
                     if (!slot.isEmpty() && !(slot.slotId() == NOT_FOUND_INDEX) && !getAlreadyHighlightedSlotIds(highlights).contains(slot.slotId()))
                         highlights.add(new SlotHighlight(slot.slotId(), CONFIG.bestTeammateUpgradeHighlightColor));
                 }

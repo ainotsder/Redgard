@@ -33,7 +33,7 @@ public class RavengardContainerMenu {
         return instance != null;
     }
 
-    public final AbstractContainerMenu underlyingMenu;
+    private final AbstractContainerMenu underlyingMenu;
     private final Component title;
     private final Inventory playerInventory;
     private RavengardSlot[] slots;
@@ -64,7 +64,7 @@ public class RavengardContainerMenu {
         for (int i = 0; i < this.underlyingMenu.slots.size(); i++) {
             Slot slot = this.underlyingMenu.slots.get(i);
             items[i] = RavengardItem.getOfOrDummy(slot.getItem());
-            slots[i] = new RavengardSlot(this, i, items[i]);
+            slots[i] = new RavengardSlot(i, items[i]);
         }
     }
 

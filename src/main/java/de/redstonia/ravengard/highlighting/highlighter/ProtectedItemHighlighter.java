@@ -10,15 +10,17 @@ import java.util.List;
 import static de.redstonia.ravengard.Redgard.CONFIG;
 
 public class ProtectedItemHighlighter implements SlotHighlighter {
+
     @Override
-    public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
+    public void appendHighlights(List<SlotHighlight> highlights) {
         if (!CONFIG.enableCrownValueHighlighter)
             return;
+        var menu = RavengardContainerMenu.getContainerMenu();
         var protectedSlots = menu.slots().stream()
                 .filter(slot ->
                         ItemProtection.isItemProtected(slot.item()) && !slot.item().isDummy())
                 .toList();
-        for(var slot : protectedSlots)
+        for (var slot : protectedSlots)
             highlights.add(new SlotHighlight(slot.slotId(), CONFIG.protectedItemColor));
     }
 }

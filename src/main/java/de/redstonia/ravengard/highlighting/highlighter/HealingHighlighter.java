@@ -14,9 +14,10 @@ import static de.redstonia.ravengard.Redgard.CONFIG;
 public class HealingHighlighter implements SlotHighlighter {
 
     @Override
-    public void appendHighlights(RavengardContainerMenu menu, List<SlotHighlight> highlights) {
+    public void appendHighlights(List<SlotHighlight> highlights) {
         if (!CONFIG.enableConsumablesHighlighter)
             return;
+        var menu = RavengardContainerMenu.getContainerMenu();
         var healingSlots = getHealingSlots(menu);
         if (healingSlots.isEmpty())
             return;
