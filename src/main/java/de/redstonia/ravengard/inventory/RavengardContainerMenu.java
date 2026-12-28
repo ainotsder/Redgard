@@ -58,20 +58,12 @@ public class RavengardContainerMenu {
     }
 
     private synchronized void updateMenu() {
-        this.slots = new RavengardSlot[this.underlyingMenu.slots.size() + (!isPlayerInventory() ? 5 : 0)];
+        this.slots = new RavengardSlot[this.underlyingMenu.slots.size()];
         this.items = new RavengardItem[this.slots.length];
         for (int i = 0; i < this.underlyingMenu.slots.size(); i++) {
             Slot slot = this.underlyingMenu.slots.get(i);
             items[i] = RavengardItem.getOfOrDummy(slot.getItem());
             slots[i] = new RavengardSlot(this, i, items[i]);
-        }
-        // TODO There has to be a better solution for including equipment in non player inventory screens than this
-        if (!isPlayerInventory()) {
-            var equipmentSlots = new EquipmentSlot[]{EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD, EquipmentSlot.OFFHAND};
-            for (int i = 0; i < 5; i++) {
-                items[i + this.underlyingMenu.slots.size()] = RavengardItem.getOfOrDummy(playerInventory.player.getItemBySlot(equipmentSlots[i]));
-                slots[i + this.underlyingMenu.slots.size()] = new RavengardSlot(this, NOT_FOUND_INDEX, items[i + this.underlyingMenu.slots.size()]);
-            }
         }
     }
 
@@ -168,7 +160,7 @@ public class RavengardContainerMenu {
     }
 
     public RavengardItem getHelmetItem() {
-        return this.getHelmetSlotId() != NOT_FOUND_INDEX ? this.getItem(this.getHelmetSlotId()) : RavengardItem.getOfOrDummy(playerInventory.getItem(39));
+        return RavengardItem.getOfOrDummy(playerInventory.player.getItemBySlot(EquipmentSlot.HEAD));
     }
 
     public int getChestplateSlotId() {
@@ -176,7 +168,7 @@ public class RavengardContainerMenu {
     }
 
     public RavengardItem getChestplateItem() {
-        return this.getChestplateSlotId() != NOT_FOUND_INDEX ? this.getItem(this.getChestplateSlotId()) : RavengardItem.getOfOrDummy(playerInventory.getItem(38));
+        return RavengardItem.getOfOrDummy(playerInventory.player.getItemBySlot(EquipmentSlot.CHEST));
     }
 
     public int getLeggingsSlotId() {
@@ -184,7 +176,7 @@ public class RavengardContainerMenu {
     }
 
     public RavengardItem getLeggingsItem() {
-        return this.getLeggingsSlotId() != NOT_FOUND_INDEX ? this.getItem(this.getLeggingsSlotId()) : RavengardItem.getOfOrDummy(playerInventory.getItem(37));
+        return RavengardItem.getOfOrDummy(playerInventory.player.getItemBySlot(EquipmentSlot.LEGS));
     }
 
     public int getBootsSlotId() {
@@ -192,7 +184,7 @@ public class RavengardContainerMenu {
     }
 
     public RavengardItem getBootsItem() {
-        return this.getBootsSlotId() != NOT_FOUND_INDEX ? this.getItem(this.getBootsSlotId()) : RavengardItem.getOfOrDummy(playerInventory.getItem(36));
+        return RavengardItem.getOfOrDummy(playerInventory.player.getItemBySlot(EquipmentSlot.FEET));
     }
 
     public int getShieldSlotId() {
@@ -200,7 +192,7 @@ public class RavengardContainerMenu {
     }
 
     public RavengardItem getShieldItem() {
-        return this.getShieldSlotId() != NOT_FOUND_INDEX ? this.getItem(this.getShieldSlotId()) : RavengardItem.getOfOrDummy(playerInventory.getItem(40));
+        return RavengardItem.getOfOrDummy(playerInventory.player.getItemBySlot(EquipmentSlot.OFFHAND));
     }
     public boolean isShopGUI() {
         return !isPlayerInventory() && this.underlyingMenu.getSlot(36).getItem().getHoverName().getString().endsWith("Sell");
