@@ -12,9 +12,7 @@ public class Players {
     private static final int NEARBY_PLAYERS_MAX_DISTANCE = 4;
 
     private static List<AbstractClientPlayer> getPlayers() {
-        List<AbstractClientPlayer> players = CLIENT.level.players();
-        players.remove(CLIENT.player);
-        return players;
+        return CLIENT.level.players().stream().filter(player -> !player.equals(CLIENT.player)).toList();
     }
 
     public static List<RavengardPlayer> getTeamPlayers() {
